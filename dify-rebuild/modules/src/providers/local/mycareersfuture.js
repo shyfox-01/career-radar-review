@@ -162,7 +162,10 @@ export function createMyCareersFutureSearch({ fetchImpl = fetch, timeoutMs = 20_
         );
       const body = await response.json();
       if (!Array.isArray(body?.results))
-        throw new SourceAdapterError("source_api_failed", "MyCareersFuture returned no result list");
+        throw new SourceAdapterError(
+          "source_api_failed",
+          "MyCareersFuture returned no result list",
+        );
       // A failed detail read keeps the listing, without a description.
       const detailRecords = details
         ? await mapLimited(body.results, DETAIL_CONCURRENCY, (result) => detail(result?.uuid))

@@ -4,7 +4,7 @@ cd /d "%~dp0"
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo Career Radar needs Node.js 22 or later.
+  echo Career Radar needs Node.js 24 or later.
   echo Install Node.js, then double-click this file again.
   pause
   exit /b 1

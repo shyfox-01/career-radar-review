@@ -120,7 +120,7 @@ ollama pull qwen3.5:9b
 
 ## 运行
 
-需要 Node.js 22 或更高版本：
+需要 Node.js 24 或更高版本：
 
 ```powershell
 npm install

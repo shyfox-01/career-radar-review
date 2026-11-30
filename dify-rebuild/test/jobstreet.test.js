@@ -153,7 +153,9 @@ test("screening runs in the background while the next page is read, once per car
     await gate;
     return simulateWorkflow(inputs);
   };
-  await readNext(db, "bg", async (url) => page(url, 0, second), slow, "sg-jobstreet", { background: true });
+  await readNext(db, "bg", async (url) => page(url, 0, second), slow, "sg-jobstreet", {
+    background: true,
+  });
   assert.equal(isScreening("bg"), true);
   const afterSecond = await readNext(
     db,
@@ -174,7 +176,10 @@ test("screening runs in the background while the next page is read, once per car
     false,
   );
   const screens = db.prepare("SELECT * FROM timings WHERE workspace='bg' AND kind='screen'").all();
-  assert.equal(screens.reduce((total, row) => total + row.screened, 0), 40);
+  assert.equal(
+    screens.reduce((total, row) => total + row.screened, 0),
+    40,
+  );
 });
 
 test("a failing workflow stops the background screener and leaves cards pending", async (t) => {

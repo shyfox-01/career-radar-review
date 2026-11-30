@@ -324,8 +324,8 @@ export function startWorkbench({ readSource, readFixture } = {}) {
             : result.modelUnanswered
               ? `本轮处理 ${result.processed} 个职位，模型未给出 ${result.modelUnanswered} 条结论，已保留待判断。`
               : result.processed
-              ? `本轮处理 ${result.processed} 个唯一职位或待判断职位。`
-              : "已有筛选结论。";
+                ? `本轮处理 ${result.processed} 个唯一职位或待判断职位。`
+                : "已有筛选结论。";
         } catch {
           response.statusCode = 500;
           notice = "本机清单写入失败。";

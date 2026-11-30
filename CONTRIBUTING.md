@@ -294,7 +294,7 @@ aliases and keywords remain reviewable in curation, including engineering degree
 
 ## Conventions
 
-- Node 22+, ES modules, no build step. Runtime dependencies are limited to resume parsing
+- Node 24+ (the Node in Electron 44), ES modules, no build step. Runtime dependencies are limited to resume parsing
   and the installed app's updater (`electron-updater`).
 - Tests use `node:test` and never touch the network.
 - Prettier formats the code (`.prettierrc.json`); Markdown and HTML are left as written.

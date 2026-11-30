@@ -44,7 +44,7 @@ versions in this snapshot:
 
 ## Run the tests
 
-Node.js 22.13 or later.
+Node.js 24 or later (the Node in Electron 44).
 
 ```
 npm ci

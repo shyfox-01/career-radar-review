@@ -188,7 +188,7 @@ everything except the AI screening and the MyCareersFuture search works.
 
 ## Run it
 
-With Node.js 22 or later:
+With Node.js 24 or later:
 
 ```powershell
 npm install

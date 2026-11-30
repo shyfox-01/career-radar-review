@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 import { emptyAnswerBank, putFact } from "../src/apply/answer-bank.js";
 
@@ -27,6 +27,8 @@ export function bankWith(input = {}) {
 }
 export async function temporaryRoot(t) {
   const parent = path.resolve("agent-notes");
+  // agent-notes is not in git, so a fresh checkout (CI) does not have it yet.
+  await mkdir(parent, { recursive: true });
   const dir = await mkdtemp(path.join(parent, "apply-test-"));
   t.after(async () => {
     if (path.dirname(dir) !== parent || !path.basename(dir).startsWith("apply-test-"))

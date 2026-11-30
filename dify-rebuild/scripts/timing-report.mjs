@@ -36,7 +36,8 @@ for (const [source, list] of bySource) {
     const length = (row.read_ms ?? 0) + (row.save_ms ?? 0) + (row.screen_ms ?? 0);
     return [end - length, end];
   });
-  const wall = Math.max(...spans.map(([, end]) => end)) - Math.min(...spans.map(([start]) => start));
+  const wall =
+    Math.max(...spans.map(([, end]) => end)) - Math.min(...spans.map(([start]) => start));
   table.push({
     source,
     pages: pages.length,

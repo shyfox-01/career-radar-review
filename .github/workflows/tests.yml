@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Electron 44 runs Node 24. On Node 22, signals combined with AbortSignal.any can
+          # miss an abort, which fails the stop and timeout tests.
+          node-version: 24
           cache: npm
       - name: Install dependencies
         run: npm ci
