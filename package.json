@@ -1,0 +1,127 @@
+{
+  "name": "career-radar",
+  "version": "0.12.0",
+  "private": true,
+  "productName": "Career Radar",
+  "author": "shyfox-01",
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "src/desktop/main.js",
+  "type": "module",
+  "description": "A private local-first job search workspace for Singapore, mainland China, and Hong Kong.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "pretest": "node -e \"require('node:fs').mkdirSync('.career-radar-data',{recursive:true})\"",
+    "test": "node --test",
+    "test:pages": "electron scripts/test-apply-pages.mjs",
+    "test:apply-runner": "electron scripts/test-apply-runner.mjs",
+    "test:real-pages": "electron scripts/test-apply-real-pages.mjs",
+    "test:entry-hold": "electron scripts/test-entry-hold.mjs",
+    "test:window-hide": "electron scripts/test-window-hide.mjs",
+    "check": "node --check src/server.js && prettier --check . && npm test",
+    "format": "prettier --write .",
+    "acceptance:final": "electron scripts/final-acceptance.mjs",
+    "check:sources": "electron scripts/probe-live-sources.mjs",
+    "eval:collect": "node eval/collect.mjs",
+    "eval:label": "node eval/label.mjs",
+    "eval:run": "node eval/run.mjs",
+    "roles:collect": "electron scripts/collect-role-samples.mjs",
+    "roles:stats": "node scripts/role-stats.mjs",
+    "roles:build": "node scripts/build-role-catalog.mjs",
+    "desktop": "electron .",
+    "package:win": "node scripts/package-windows.mjs --win nsis portable --x64",
+    "package:dir": "node scripts/package-windows.mjs --dir --win --x64",
+    "package:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11",
+    "entities": "9.0.0",
+    "jsonrepair": "3.15.0",
+    "jszip": "3.10.1",
+    "mammoth": "1.12.2",
+    "tldts": "7.5.5",
+    "unpdf": "2.2.2"
+  },
+  "devDependencies": {
+    "docx": "9.7.1",
+    "electron": "44.2.0",
+    "electron-builder": "26.15.3",
+    "pdfkit": "0.20.2",
+    "prettier": "3.3.3"
+  },
+  "build": {
+    "appId": "io.github.shyfox01.careerradar",
+    "productName": "Career Radar",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      "package.json",
+      "README.md",
+      "README.zh-CN.md",
+      "START_HERE_USER.md",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "!**/*.test.*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "CareerRadar-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "license": "LICENSE",
+      "guid": "deb85154-ca59-50ed-9621-de7ab870fafb"
+    },
+    "portable": {
+      "artifactName": "CareerRadar-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "dmg": {
+      "artifactName": "CareerRadar-${version}-mac-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "shyfox-01",
+        "repo": "career-radar",
+        "releaseType": "draft"
+      }
+    ]
+  }
+}

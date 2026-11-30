@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invented menu the site draws itself</title>
+<style>[role=listbox]{border:1px solid #999;margin:0;padding:0;list-style:none}[role=option]{padding:2px 6px}</style>
+<form onsubmit="event.preventDefault(); window.submits++">
+  <label for="name">Full name</label><input id="name" name="name">
+  <label id="country-label">Country of residence</label>
+  <button type="button" id="country" aria-haspopup="listbox" aria-labelledby="country-label" aria-controls="country-menu" aria-expanded="false">Select one</button>
+  <ul role="listbox" id="country-menu" hidden>
+    <li role="option">Singapore</li><li role="option">Malaysia</li><li role="option">Indonesia</li><li role="option">Other</li>
+  </ul>
+  <input type="submit" value="Send">
+</form>
+<script>
+  window.submits = 0;
+  window.opened = 0;
+  const button = document.getElementById("country");
+  const menu = document.getElementById("country-menu");
+  const close = () => { menu.hidden = true; button.setAttribute("aria-expanded", "false"); };
+  button.addEventListener("click", () => {
+    const open = menu.hidden;
+    menu.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    if (open) window.opened++;
+  });
+  button.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  menu.addEventListener("click", (e) => {
+    const option = e.target.closest("[role=option]");
+    if (!option) return;
+    button.textContent = option.textContent;
+    close();
+  });
+</script></html>

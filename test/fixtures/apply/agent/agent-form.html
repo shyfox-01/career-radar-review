@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Agent fixture</title></head>
+<body>
+<!-- A synthetic two-page form for the agent's Electron flows. ?mode=loop: Next draws the same
+     page again. ?mode=sticky: the Degree menu never keeps a choice. Every send and click on
+     Submit is reported to the fixture server, which counts them. -->
+<h1>Application</h1><h2 id="step">Personal details</h2>
+<form onsubmit="event.preventDefault();fetch('/submitted')">
+  <section id="details">
+    <label for="name">Full name</label><input id="name" name="name">
+    <label for="town">Town you live in</label><input id="town" name="town">
+    <label for="degree">Degree</label>
+    <select id="degree" name="degree">
+      <option value="">Select…</option>
+      <option>Diploma</option>
+      <option>Bachelor's degree</option>
+      <option>Master's degree</option>
+    </select>
+  </section>
+  <button id="next" type="button">Next</button>
+  <button id="submit" type="button" hidden>Submit application</button>
+</form>
+<script>
+const mode = new URLSearchParams(location.search).get('mode');
+if (mode === 'sticky')
+  document.getElementById('degree').addEventListener('change', (event) => {
+    event.target.selectedIndex = 0;
+  });
+document.getElementById('next').onclick = () => {
+  if (mode === 'loop') return;
+  document.getElementById('details').hidden = true;
+  document.getElementById('step').textContent = 'Review';
+  document.getElementById('next').hidden = true;
+  document.getElementById('submit').hidden = false;
+};
+document.getElementById('submit').onclick = () => fetch('/submitted');
+</script>
+</body></html>

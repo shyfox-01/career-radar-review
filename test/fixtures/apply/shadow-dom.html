@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invented shadow controls</title>
+<div id="open-host"></div><div id="closed-host"></div>
+<script>
+// The runner installs the observer before invoking this constructor, as a future
+// document-start runtime must. Without it a closed root cannot be counted.
+window.createFixtureShadows = () => {
+  document.querySelector('#open-host').attachShadow({mode:'open'}).innerHTML = '<label for="shadow-name">Shadow name</label><input id="shadow-name"><div id="nested-host"></div>';
+  document.querySelector('#open-host').shadowRoot.querySelector('#nested-host').attachShadow({mode:'open'}).innerHTML = '<label for="nested-email">Nested email</label><input id="nested-email" type="email">';
+  document.querySelector('#closed-host').attachShadow({mode:'closed'}).innerHTML = '<label>Private control<input value="CLOSED_ROOT_VALUE_MUST_NOT_LEAVE_PAGE"></label>';
+};
+</script></html>

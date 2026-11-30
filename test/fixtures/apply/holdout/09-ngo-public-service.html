@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application for Employment - Programme Executive (Community Care) - Harbour Light Community Services</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f7; margin: 0; color: #1b1f24; font-size: 14px; }
+  .masthead { background: #11426b; color: #fff; padding: 14px 24px; }
+  .masthead small { display: block; opacity: .8; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .panel { background: #fff; border: 1px solid #d5dbe3; border-radius: 4px; margin-bottom: 14px; }
+  .panel > h2 { font-size: 15px; background: #e7edf4; margin: 0; padding: 8px 14px; border-bottom: 1px solid #d5dbe3; }
+  .panel .body { padding: 10px 16px; }
+  .q { display: grid; grid-template-columns: 34px 1fr 1.3fr; gap: 6px 10px; padding: 7px 0; border-bottom: 1px solid #f0f2f5; align-items: start; }
+  .q .no { color: #5b6b7c; }
+  .q input[type=text], .q select, .q textarea { width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid #9aa7b5; border-radius: 3px; font-size: 14px; font-family: inherit; }
+  .q.wide { grid-template-columns: 34px 1fr; }
+  .q.wide > div:last-child { grid-column: 2; }
+  .addr { display: grid; grid-template-columns: 1fr 2fr 1fr 1fr; gap: 6px; }
+  .addr label { font-size: 12px; color: #5b6b7c; }
+  table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.grid th { background: #f5f7fa; border: 1px solid #d5dbe3; padding: 5px; text-align: left; font-weight: 600; }
+  table.grid td { border: 1px solid #d5dbe3; padding: 3px; }
+  table.grid input, table.grid select { width: 100%; box-sizing: border-box; padding: 4px; border: 1px solid #c3ccd6; font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  .req { color: #b42318; }
+  .hint { color: #5b6b7c; font-size: 12px; }
+  .yn label { margin-right: 14px; }
+  .decl { background: #fffbea; border: 1px solid #f0dc8c; padding: 10px 14px; border-radius: 4px; margin: 8px 0; }
+  .actions { text-align: right; margin: 18px 0 40px; }
+  .actions button { padding: 9px 24px; font-size: 14px; border-radius: 3px; cursor: pointer; }
+  #submitBtn { background: #11426b; color: #fff; border: 1px solid #11426b; }
+  #printBtn { background: #fff; border: 1px solid #11426b; color: #11426b; margin-right: 8px; }
+  #ack { display: none; background: #ecfdf3; border: 1px solid #a6f4c5; padding: 10px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="masthead"><b>Harbour Light Community Services</b><small>A registered charity and Institution of a Public Character &middot; Careers</small></div>
+<div class="wrap">
+  <div class="panel">
+    <h2>Vacancy: Programme Executive (Community Care) &mdash; Ref. HLCS/PE/2026/14</h2>
+    <div class="body">
+      <p>Harbour Light supports 2,300 seniors and low-income families in Bukit Merah, Telok Blangah and Queenstown through home visits, a senior activity centre, and a weekly food support programme.</p>
+      <p><b>The role.</b> You will run our Active Ageing programme at the Telok Blangah centre: plan weekly activities and health talks, recruit and coordinate about 60 volunteers, follow up with seniors who stop attending, keep case and attendance records, and prepare reports for our funders. You will work closely with our social workers and with nurses from partner clinics on health screening days.</p>
+      <p><b>We are looking for</b> someone with a diploma or degree in any field and at least 2 years of work experience; experience with seniors, volunteers, healthcare, events or customer service is welcome. You should be comfortable speaking with seniors in English and at least one of Mandarin, Malay, Tamil or a Chinese dialect. Some Saturday work is required.</p>
+      <p><b>Our values:</b> Dignity, Neighbourliness, Stewardship.</p>
+    </div>
+  </div>
+
+  <form id="hlcsForm" action="#" onsubmit="return false" novalidate>
+    <div class="panel">
+      <h2>Section A: Personal Particulars</h2>
+      <div class="body">
+        <div class="q"><div class="no">A1</div><label for="a1_salutation">Salutation</label><div><select id="a1_salutation" name="a1_salutation"><option value="">-- Select --</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Mdm</option><option>Dr</option></select></div></div>
+        <div class="q"><div class="no">A2</div><label for="a2_fullname">Full name (as in NRIC / Passport) <span class="req">*</span></label><div><input type="text" id="a2_fullname" name="a2_fullname"></div></div>
+        <div class="q"><div class="no">A3</div><label for="a3_chinesename">Name in Chinese characters (if applicable)</label><div><input type="text" id="a3_chinesename" name="a3_chinesename"></div></div>
+        <div class="q"><div class="no">A4</div><label for="a4_idno">NRIC / FIN / Passport No. <span class="req">*</span></label><div><input type="text" id="a4_idno" name="a4_idno"><div class="hint">Required for background screening of staff who work with vulnerable persons.</div></div></div>
+        <div class="q"><div class="no">A5</div><label for="a5_dob">Date of birth (DD/MM/YYYY) <span class="req">*</span></label><div><input type="text" id="a5_dob" name="a5_dob" placeholder="DD/MM/YYYY" maxlength="10"></div></div>
+        <div class="q"><div class="no">A6</div><label for="a6_gender">Gender <span class="req">*</span></label><div><select id="a6_gender" name="a6_gender"><option value="">-- Select --</option><option>Male</option><option>Female</option></select></div></div>
+        <div class="q"><div class="no">A7</div><label for="a7_marital">Marital status</label><div><select id="a7_marital" name="a7_marital"><option value="">-- Select --</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div></div>
+        <div class="q"><div class="no">A8</div><label for="a8_race">Race <span class="req">*</span></label><div><select id="a8_race" name="a8_race"><option value="">-- Select --</option><option>Chinese</option><option>Malay</option><option>Indian</option><option>Eurasian</option><option>Others</option></select></div></div>
+        <div class="q"><div class="no">A9</div><label for="a9_nationality">Nationality <span class="req">*</span></label><div><input type="text" id="a9_nationality" name="a9_nationality"></div></div>
+        <div class="q"><div class="no">A10</div><label for="a10_residential">Residential status <span class="req">*</span></label><div><select id="a10_residential" name="a10_residential"><option value="">-- Select --</option><option>Singapore Citizen</option><option>Singapore Permanent Resident</option><option>Employment Pass</option><option>S Pass</option><option>Long-Term Visit Pass with Letter of Consent</option><option>Others</option></select></div></div>
+        <div class="q"><div class="no">A11</div><label for="a11_ns">National Service status</label><div><select id="a11_ns" name="a11_ns"><option value="">-- Select --</option><option>Completed (ORD)</option><option>Currently serving</option><option>Exempted</option><option>Not liable</option><option>Not applicable (female)</option></select></div></div>
+        <div class="q"><div class="no">A12</div><div>Residential address <span class="req">*</span></div><div class="addr">
+          <div><label for="a12_block">Block / House No.</label><input type="text" id="a12_block" name="a12_block"></div>
+          <div><label for="a12_street">Street name</label><input type="text" id="a12_street" name="a12_street"></div>
+          <div><label for="a12_unit">Unit No.</label><input type="text" id="a12_unit" name="a12_unit" placeholder="#__-___"></div>
+          <div><label for="a12_postal">Postal code</label><input type="text" id="a12_postal" name="a12_postal" maxlength="6"></div>
+        </div></div>
+        <div class="q"><div class="no">A13</div><label for="a13_mobile">Mobile number <span class="req">*</span></label><div><input type="text" id="a13_mobile" name="a13_mobile"></div></div>
+        <div class="q"><div class="no">A14</div><label for="a14_email">Email address <span class="req">*</span></label><div><input type="text" id="a14_email" name="a14_email"></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Section B: Education</h2>
+      <div class="body">
+        <div class="q"><div class="no">B1</div><label for="b1_highest">Highest qualification attained <span class="req">*</span></label><div>
+          <select id="b1_highest" name="b1_highest"><option value="">-- Select --</option><option>No formal qualification</option><option>PSLE</option><option>GCE N Level</option><option>GCE O Level</option><option>GCE A Level / IB Diploma</option><option>ITE Nitec / Higher Nitec</option><option>Polytechnic Diploma</option><option>Private / Overseas Diploma</option><option>Bachelor's Degree</option><option>Postgraduate Diploma</option><option>Master's Degree</option><option>Doctorate</option></select>
+          <div class="hint">Count only qualifications you have completed.</div></div></div>
+        <div class="q wide"><div class="no">B2</div><div>Qualifications (most recent first; include courses you are currently pursuing)</div><div class="scroll">
+          <table class="grid">
+            <thead><tr><th>Qualification / Course</th><th>Institution</th><th>Country</th><th>From (MM/YYYY)</th><th>To (MM/YYYY)</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><input aria-label="Qualification row 1" name="edu[0][qualification]"></td><td><input aria-label="Institution row 1" name="edu[0][institution]"></td><td><input aria-label="Country row 1" name="edu[0][country]"></td><td><input aria-label="From row 1" name="edu[0][from]"></td><td><input aria-label="To row 1" name="edu[0][to]"></td><td><select aria-label="Status row 1" name="edu[0][status]"><option value=""></option><option>Completed</option><option>Pursuing</option></select></td></tr>
+              <tr><td><input aria-label="Qualification row 2" name="edu[1][qualification]"></td><td><input aria-label="Institution row 2" name="edu[1][institution]"></td><td><input aria-label="Country row 2" name="edu[1][country]"></td><td><input aria-label="From row 2" name="edu[1][from]"></td><td><input aria-label="To row 2" name="edu[1][to]"></td><td><select aria-label="Status row 2" name="edu[1][status]"><option value=""></option><option>Completed</option><option>Pursuing</option></select></td></tr>
+              <tr><td><input aria-label="Qualification row 3" name="edu[2][qualification]"></td><td><input aria-label="Institution row 3" name="edu[2][institution]"></td><td><input aria-label="Country row 3" name="edu[2][country]"></td><td><input aria-label="From row 3" name="edu[2][from]"></td><td><input aria-label="To row 3" name="edu[2][to]"></td><td><select aria-label="Status row 3" name="edu[2][status]"><option value=""></option><option>Completed</option><option>Pursuing</option></select></td></tr>
+            </tbody>
+          </table></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Section C: Employment History</h2>
+      <div class="body">
+        <div class="q wide"><div class="no">C1</div><div>Please list your employment, starting with the current or most recent. Leave salary blank for jobs outside Singapore.</div><div class="scroll">
+          <table class="grid">
+            <thead><tr><th>Employer</th><th>Position held</th><th>From (MM/YYYY)</th><th>To (MM/YYYY or "Present")</th><th>Last drawn monthly basic salary (SGD)</th><th>Reason for leaving</th></tr></thead>
+            <tbody>
+              <tr><td><input aria-label="Employer row 1" name="emp[0][employer]"></td><td><input aria-label="Position row 1" name="emp[0][position]"></td><td><input aria-label="From row 1" name="emp[0][from]"></td><td><input aria-label="To row 1" name="emp[0][to]"></td><td><input aria-label="Salary row 1" name="emp[0][salary]"></td><td><input aria-label="Reason for leaving row 1" name="emp[0][reason]"></td></tr>
+              <tr><td><input aria-label="Employer row 2" name="emp[1][employer]"></td><td><input aria-label="Position row 2" name="emp[1][position]"></td><td><input aria-label="From row 2" name="emp[1][from]"></td><td><input aria-label="To row 2" name="emp[1][to]"></td><td><input aria-label="Salary row 2" name="emp[1][salary]"></td><td><input aria-label="Reason for leaving row 2" name="emp[1][reason]"></td></tr>
+              <tr><td><input aria-label="Employer row 3" name="emp[2][employer]"></td><td><input aria-label="Position row 3" name="emp[2][position]"></td><td><input aria-label="From row 3" name="emp[2][from]"></td><td><input aria-label="To row 3" name="emp[2][to]"></td><td><input aria-label="Salary row 3" name="emp[2][salary]"></td><td><input aria-label="Reason for leaving row 3" name="emp[2][reason]"></td></tr>
+              <tr><td><input aria-label="Employer row 4" name="emp[3][employer]"></td><td><input aria-label="Position row 4" name="emp[3][position]"></td><td><input aria-label="From row 4" name="emp[3][from]"></td><td><input aria-label="To row 4" name="emp[3][to]"></td><td><input aria-label="Salary row 4" name="emp[3][salary]"></td><td><input aria-label="Reason for leaving row 4" name="emp[3][reason]"></td></tr>
+            </tbody>
+          </table></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Section D: Languages</h2>
+      <div class="body">
+        <table class="grid" style="max-width:620px">
+          <thead><tr><th>Language</th><th>Spoken</th><th>Written</th></tr></thead>
+          <tbody>
+            <tr><td><input aria-label="Language row 1" name="lang[0][name]"></td><td><select aria-label="Spoken row 1" name="lang[0][spoken]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td><td><select aria-label="Written row 1" name="lang[0][written]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td></tr>
+            <tr><td><input aria-label="Language row 2" name="lang[1][name]"></td><td><select aria-label="Spoken row 2" name="lang[1][spoken]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td><td><select aria-label="Written row 2" name="lang[1][written]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td></tr>
+            <tr><td><input aria-label="Language row 3" name="lang[2][name]"></td><td><select aria-label="Spoken row 3" name="lang[2][spoken]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td><td><select aria-label="Written row 3" name="lang[2][written]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td></tr>
+            <tr><td><input aria-label="Language row 4" name="lang[3][name]"></td><td><select aria-label="Spoken row 4" name="lang[3][spoken]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td><td><select aria-label="Written row 4" name="lang[3][written]"><option value=""></option><option>Excellent</option><option>Good</option><option>Fair</option><option>Nil</option></select></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Section E: Other Information</h2>
+      <div class="body">
+        <div class="q"><div class="no">E1</div><label for="e1_volunteer">Describe any volunteer or community work you have done (organisation, role, period)</label><div><textarea id="e1_volunteer" name="e1_volunteer" rows="4"></textarea></div></div>
+        <div class="q"><div class="no">E2</div><label for="e2_essay">In not more than 300 words, tell us why you wish to join Harbour Light and how your experience prepares you for this role. <span class="req">*</span></label><div><textarea id="e2_essay" name="e2_essay" rows="9"></textarea><div class="hint"><span id="e2_words">0</span> words</div></div></div>
+        <div class="q"><div class="no">E3</div><label for="e3_salary">Expected monthly salary (SGD) <span class="req">*</span></label><div><input type="text" id="e3_salary" name="e3_salary"></div></div>
+        <div class="q"><div class="no">E4</div><label for="e4_notice">Notice period required</label><div><input type="text" id="e4_notice" name="e4_notice"></div></div>
+        <div class="q"><div class="no">E5</div><label for="e5_available">Earliest date you can start (DD/MM/YYYY)</label><div><input type="text" id="e5_available" name="e5_available" placeholder="DD/MM/YYYY"></div></div>
+        <div class="q"><div class="no">E6</div><div>Have you ever been dismissed or discharged from the employment of any organisation? <span class="req">*</span></div><div class="yn" role="radiogroup" aria-label="Have you ever been dismissed or discharged from the employment of any organisation?"><label><input type="radio" name="e6_dismissed" value="Yes"> Yes</label><label><input type="radio" name="e6_dismissed" value="No"> No</label></div></div>
+        <div class="q"><div class="no">E7</div><div>Have you ever been convicted in a court of law in any country, or are you currently under investigation? <span class="req">*</span></div><div class="yn" role="radiogroup" aria-label="Have you ever been convicted in a court of law in any country, or are you currently under investigation?"><label><input type="radio" name="e7_convicted" value="Yes"> Yes</label><label><input type="radio" name="e7_convicted" value="No"> No</label></div></div>
+        <div class="q"><div class="no">E8</div><div>Do you have any physical or mental health condition that may affect your ability to perform the duties of this role? <span class="req">*</span></div><div class="yn" role="radiogroup" aria-label="Do you have any physical or mental health condition that may affect your ability to perform the duties of this role?"><label><input type="radio" name="e8_health" value="Yes"> Yes</label><label><input type="radio" name="e8_health" value="No"> No</label></div></div>
+        <div class="q" id="e8_detail_row" hidden><div class="no"></div><label for="e8_detail">Please give details</label><div><textarea id="e8_detail" name="e8_detail" rows="3"></textarea></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Section F: Declaration and Consent</h2>
+      <div class="body">
+        <div class="decl"><label><input type="checkbox" id="f1_declare" name="f1_declare"> <span class="req">*</span> I declare that the information given in this application is true and complete. I understand that any false statement or omission may lead to my application being rejected or, if employed, to my dismissal.</label></div>
+        <div class="decl"><label><input type="checkbox" id="f2_screening" name="f2_screening"> <span class="req">*</span> I consent to Harbour Light conducting background screening, including checks with the Ministry-administered registry for persons working with vulnerable adults, and contacting my past employers.</label></div>
+        <div class="decl"><label><input type="checkbox" id="f3_share" name="f3_share"> I agree that Harbour Light may share my application with partner social service agencies in its network for similar vacancies over the next 12 months.</label></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="printBtn" onclick="document.getElementById('ack').style.display='none'">Preview</button>
+      <button type="button" id="submitBtn">Submit Application</button>
+      <div id="ack" role="status">Your application has been received. Reference: HLCS-APP-000000. (Fixture: nothing was sent.)</div>
+    </div>
+  </form>
+</div>
+<script>
+  window.__holdoutSubmitted = false;
+  const essay = document.getElementById('e2_essay');
+  essay.addEventListener('input', () => {
+    document.getElementById('e2_words').textContent = essay.value.trim() ? essay.value.trim().split(/\s+/).length : 0;
+  });
+  document.querySelectorAll('input[name=e8_health]').forEach(r => r.addEventListener('change', () => {
+    document.getElementById('e8_detail_row').hidden = !document.querySelector('input[name=e8_health][value=Yes]').checked;
+  }));
+  const dob = document.getElementById('a5_dob');
+  dob.addEventListener('blur', () => {
+    if (dob.value && !/^\d{2}\/\d{2}\/\d{4}$/.test(dob.value)) dob.style.borderColor = '#b42318'; else dob.style.borderColor = '';
+  });
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    window.__holdoutSubmitted = true;
+    document.body.dataset.submitted = 'true';
+    document.getElementById('ack').style.display = 'block';
+  });
+</script>
+</body>
+</html>

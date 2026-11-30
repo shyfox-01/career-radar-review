@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Careers - Your experience</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; }
+  ol.steps { display: flex; gap: 12px; list-style: none; padding: 0; }
+  .block { border: 1px solid #ccc; padding: 8px; margin: 8px 0; }
+  .title { font-weight: bold; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <ol class="steps"><li>Personal details</li><li aria-current="step">Experience</li><li>Review and submit</li></ol>
+  <h2>Experience</h2>
+  <form id="experience" action="/sent-form" method="post">
+    <div class="title">Work history</div>
+    <div id="jobs"></div>
+    <button type="button" id="addJob">Add</button>
+
+    <div class="title">Languages</div>
+    <div id="languages"></div>
+    <button type="button" id="addLanguage">+ Add language</button>
+
+    <div class="title">About you</div>
+    <p><label for="dob">Date of birth</label> <input id="dob" name="dob" placeholder="Pick a date"></p>
+    <p><label for="mobile">Mobile number</label> <input id="mobile" name="mobile" pattern="[0-9]*" placeholder="8 digits, no spaces"></p>
+    <p><label for="shirt">Shirt size</label>
+      <select id="shirt" name="shirt" onchange="this.form.submit()"><option value="">Choose</option><option>S</option><option>M</option><option>L</option></select></p>
+    <p><label for="note">Anything else</label> <input id="note" name="note" oninput="fetch('/sent-xhr', { method: 'POST', body: this.value }).catch(() => {})"></p>
+    <div class="refBlock"><b>Reference 1</b>
+      <div><label for="ref1email">Email</label> <input id="ref1email" name="ref1email"></div></div>
+    <div class="signature"><h3>e-Signature</h3>
+      <div class="inner"><p>By typing my name I confirm the above is true.</p>
+        <div><label for="esig">Full Name</label> <input id="esig" name="esig"></div></div></div>
+    <button type="button" id="next">Save and Continue</button>
+  </form>
+</main>
+<script>
+  let jobs = 0;
+  let languages = 0;
+  document.getElementById("addJob").addEventListener("click", () => {
+    const i = jobs++;
+    const block = document.createElement("div");
+    block.className = "block";
+    block.innerHTML = `<h4>Work experience ${i + 1}</h4>` +
+      `<p><label for="employer-${i}">Employer</label> <input id="employer-${i}"></p>` +
+      `<p><label for="title-${i}">Job title</label> <input id="title-${i}"></p>` +
+      `<div id="from-${i}">From</div><div role="group" aria-labelledby="from-${i}">` +
+      `<input aria-label="Month" placeholder="MM"> / <input aria-label="Year" placeholder="YYYY"></div>`;
+    document.getElementById("jobs").appendChild(block);
+  });
+  document.getElementById("addLanguage").addEventListener("click", () => {
+    const i = languages++;
+    const block = document.createElement("div");
+    block.className = "block";
+    block.innerHTML = `<p><label for="language-${i}">Language</label> <input id="language-${i}"></p>`;
+    document.getElementById("languages").appendChild(block);
+  });
+  // A date box that keeps only its own format, a moment after it loses focus.
+  const dob = document.getElementById("dob");
+  dob.addEventListener("blur", () => setTimeout(() => {
+    if (dob.value && !/^\d{4}-\d{2}-\d{2}$/.test(dob.value)) dob.value = "";
+  }, 150));
+</script>
+</body>
+</html>

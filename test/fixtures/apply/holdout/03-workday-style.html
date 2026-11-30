@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Operations Executive - Meridian Careers</title>
+<style>
+  body { font-family: "Roboto", Arial, sans-serif; margin: 0; background: #f6f7f8; color: #333; font-size: 14px; }
+  header.wd-header { background: #fff; border-bottom: 1px solid #ddd; padding: 14px 24px; font-weight: bold; color: #0875e1; }
+  main { max-width: 860px; margin: 0 auto; padding: 18px 16px 90px; }
+  h2.job-title { font-size: 22px; margin: 8px 0 18px; }
+  ol.progress { display: flex; list-style: none; padding: 0; margin: 0 0 20px; gap: 6px; flex-wrap: wrap; }
+  ol.progress li { flex: 1; min-width: 110px; font-size: 12px; color: #777; border-top: 4px solid #ddd; padding-top: 6px; }
+  ol.progress li.active { color: #0875e1; border-color: #0875e1; font-weight: bold; }
+  ol.progress li.done { color: #333; border-color: #78b9f5; }
+  section.step { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px 26px; }
+  section.step h3 { font-size: 20px; margin-top: 0; }
+  .formField { margin: 16px 0; max-width: 520px; }
+  .formField > label, .formField > .fieldLabel { display: block; font-weight: 500; margin-bottom: 6px; }
+  .formField input[type=text], .formField textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #a0a0a0; border-radius: 4px; font-size: 14px; }
+  abbr.req { color: #de2e21; text-decoration: none; margin-left: 2px; }
+  .wd-dropdown { position: relative; }
+  .wd-dropdown > button { width: 100%; text-align: left; background: #fff; border: 1px solid #a0a0a0; border-radius: 4px; padding: 8px 10px; font-size: 14px; cursor: pointer; }
+  .wd-dropdown > button::after { content: "\25BE"; float: right; color: #666; }
+  ul[role=listbox] { position: absolute; z-index: 20; left: 0; right: 0; background: #fff; border: 1px solid #bbb; border-radius: 4px; margin: 2px 0 0; padding: 4px 0; list-style: none; max-height: 220px; overflow-y: auto; box-shadow: 0 4px 10px rgba(0,0,0,.12); }
+  ul[role=listbox] li { padding: 7px 12px; cursor: pointer; }
+  ul[role=listbox] li:hover, ul[role=listbox] li[aria-selected=true] { background: #e6f1fc; }
+  .date-pair { display: flex; gap: 6px; align-items: center; }
+  .date-pair input { width: 64px !important; }
+  .date-pair input.year { width: 80px !important; }
+  .panel { border: 1px solid #e3e3e3; border-radius: 6px; padding: 10px 18px; margin: 12px 0; position: relative; }
+  .panel h4 { margin: 6px 0; }
+  .panel .delete { position: absolute; right: 12px; top: 10px; background: none; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; }
+  button.add { background: #fff; border: 1px solid #0875e1; color: #0875e1; border-radius: 16px; padding: 6px 18px; cursor: pointer; }
+  .section-title { font-size: 16px; font-weight: bold; margin: 26px 0 6px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  .radio-row label { margin-right: 18px; font-weight: normal; }
+  .error-banner { background: #fdecea; border: 1px solid #f5c2bd; color: #a3261b; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+  .field-error { color: #de2e21; font-size: 12px; margin-top: 4px; }
+  footer.wd-footer { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #ddd; padding: 12px 24px; display: flex; justify-content: flex-end; gap: 10px; }
+  footer.wd-footer button { border-radius: 18px; padding: 9px 22px; font-size: 14px; cursor: pointer; }
+  #backBtn { background: #fff; border: 1px solid #888; }
+  #nextBtn, #submitBtn { background: #0875e1; color: #fff; border: 0; }
+  .source-prompt { border: 1px solid #a0a0a0; border-radius: 4px; padding: 6px; }
+  .source-prompt .chips span { display: inline-block; background: #e6f1fc; border-radius: 12px; padding: 2px 10px; margin: 2px; font-size: 12px; }
+  .source-list { max-height: 180px; overflow-y: auto; border-top: 1px solid #eee; margin-top: 6px; }
+  .source-list label { display: block; padding: 4px; font-weight: normal; }
+  .source-list .group { font-size: 12px; color: #777; padding: 6px 4px 2px; text-transform: uppercase; }
+  dl.review dt { font-weight: bold; margin-top: 10px; }
+  dl.review dd { margin-left: 0; color: #444; }
+  #submittedBanner { display: none; background: #e8f5e9; padding: 12px; border-radius: 4px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<header class="wd-header">Meridian Consumer Goods &middot; Careers</header>
+<main>
+  <h2 class="job-title" data-automation-id="jobPostingHeader">Customer Operations Executive</h2>
+  <details style="margin-bottom:16px">
+    <summary>Job description</summary>
+    <p>Location: Singapore (Tuas Distribution Centre and Mapletree Business City office) &middot; Full time &middot; Req ID: R-0042817</p>
+    <p>Meridian makes household and personal-care brands sold in 14 markets. Our Customer Operations team makes sure the 600 retailers we serve in Singapore and Malaysia get the right stock on time: we take orders, solve delivery problems, and look after key accounts day to day.</p>
+    <ul>
+      <li>Manage orders and deliveries for an assigned group of retail customers in SAP</li>
+      <li>Be the first contact for customer issues: short deliveries, damaged stock, pricing disputes</li>
+      <li>Track service levels (on-time in-full) and report weekly to the Customer Operations Manager</li>
+      <li>Work with warehouse, transport and sales teams to fix problems quickly</li>
+    </ul>
+    <p>We are looking for a diploma or degree holder with 0-3 years of experience in customer service, operations, logistics or any role where you solved problems for customers. Strong Excel, clear communication and a calm approach matter more than background.</p>
+  </details>
+
+  <ol class="progress" id="progress">
+    <li data-step="1">My Information</li>
+    <li data-step="2">My Experience</li>
+    <li data-step="3">Application Questions</li>
+    <li data-step="4">Voluntary Disclosures</li>
+    <li data-step="5">Review</li>
+  </ol>
+  <div id="errorHost"></div>
+  <form id="applyFlow" onsubmit="return false" novalidate>
+    <div id="stepHost"></div>
+  </form>
+  <div id="submittedBanner" role="status">Application submitted. (Fixture: nothing was sent.)</div>
+</main>
+<footer class="wd-footer">
+  <button type="button" id="backBtn" data-automation-id="bottom-navigation-back-button">Back</button>
+  <button type="button" id="nextBtn" data-automation-id="bottom-navigation-next-button">Save and Continue</button>
+  <button type="button" id="submitBtn" data-automation-id="bottom-navigation-submit-button" hidden>Submit</button>
+</footer>
+
+<template id="tpl-step-1">
+  <section class="step" data-automation-id="applyFlowMyInfoPage">
+    <h3>My Information</h3>
+    <div class="formField" data-automation-id="formField-source">
+      <div class="fieldLabel" id="source-label">How Did You Hear About Us?</div>
+      <div class="source-prompt" role="group" aria-labelledby="source-label">
+        <div class="chips" id="source-chips"></div>
+        <input type="text" id="source--source" data-automation-id="searchBox" placeholder="Search" aria-labelledby="source-label" style="width:100%;box-sizing:border-box;border:0;padding:6px">
+        <input type="hidden" id="source--value" name="source">
+        <div class="source-list" id="source-list"></div>
+      </div>
+    </div>
+    <div class="formField" data-automation-id="formField-candidateIsPreviousWorker">
+      <div class="fieldLabel" id="prevWorker-label">Have you previously been employed by Meridian or any of its affiliates?<abbr class="req" title="required">*</abbr></div>
+      <div class="radio-row" role="radiogroup" aria-labelledby="prevWorker-label">
+        <label><input type="radio" name="candidateIsPreviousWorker" value="true"> Yes</label>
+        <label><input type="radio" name="candidateIsPreviousWorker" value="false"> No</label>
+      </div>
+    </div>
+    <div class="formField" data-automation-id="formField-country">
+      <label for="country--country">Country<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Malaysia|Philippines|Singapore|Thailand|Vietnam|Indonesia|China|Hong Kong" data-hidden="country--countryValue">
+        <button type="button" id="country--country" aria-haspopup="listbox" data-required="true">Select One</button>
+      </div>
+      <input type="hidden" id="country--countryValue" name="country">
+    </div>
+    <div class="section-title">Legal Name</div>
+    <div class="formField"><label for="name--legalName--firstName">First Name<abbr class="req" title="required">*</abbr></label><input type="text" id="name--legalName--firstName" data-required="true"></div>
+    <div class="formField"><label for="name--legalName--middleName">Middle Name</label><input type="text" id="name--legalName--middleName"></div>
+    <div class="formField"><label for="name--legalName--lastName">Last Name<abbr class="req" title="required">*</abbr></label><input type="text" id="name--legalName--lastName" data-required="true"></div>
+    <div class="formField"><label><input type="checkbox" id="name--preferredCheck"> I have a preferred name</label></div>
+    <div id="preferredNameBlock" hidden>
+      <div class="formField"><label for="name--preferredName--firstName">Preferred First Name<abbr class="req" title="required">*</abbr></label><input type="text" id="name--preferredName--firstName" data-required-if="name--preferredCheck"></div>
+      <div class="formField"><label for="name--preferredName--lastName">Preferred Last Name</label><input type="text" id="name--preferredName--lastName"></div>
+    </div>
+    <div class="section-title">Address</div>
+    <div class="formField"><label for="address--addressLine1">Address Line 1<abbr class="req" title="required">*</abbr></label><input type="text" id="address--addressLine1" data-required="true"></div>
+    <div class="formField"><label for="address--city">City<abbr class="req" title="required">*</abbr></label><input type="text" id="address--city" data-required="true"></div>
+    <div class="formField"><label for="address--postalCode">Postal Code<abbr class="req" title="required">*</abbr></label><input type="text" id="address--postalCode" data-required="true"></div>
+    <div class="section-title">Phone</div>
+    <div class="formField">
+      <label for="phoneNumber--phoneType">Phone Device Type<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Mobile|Home|Work" data-hidden="phoneNumber--phoneTypeValue">
+        <button type="button" id="phoneNumber--phoneType" aria-haspopup="listbox" data-required="true">Select One</button>
+      </div>
+      <input type="hidden" id="phoneNumber--phoneTypeValue">
+    </div>
+    <div class="formField">
+      <label for="phoneNumber--countryPhoneCode">Country Phone Code<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="China (+86)|Hong Kong (+852)|Indonesia (+62)|Malaysia (+60)|Philippines (+63)|Singapore (+65)|Thailand (+66)|Vietnam (+84)" data-hidden="phoneNumber--countryPhoneCodeValue">
+        <button type="button" id="phoneNumber--countryPhoneCode" aria-haspopup="listbox" data-required="true">Select One</button>
+      </div>
+      <input type="hidden" id="phoneNumber--countryPhoneCodeValue">
+    </div>
+    <div class="formField"><label for="phoneNumber--phoneNumber">Phone Number<abbr class="req" title="required">*</abbr></label><input type="text" id="phoneNumber--phoneNumber" data-required="true"></div>
+    <div class="formField"><label for="phoneNumber--extension">Phone Extension</label><input type="text" id="phoneNumber--extension"></div>
+  </section>
+</template>
+
+<template id="tpl-step-2">
+  <section class="step" data-automation-id="applyFlowMyExpPage">
+    <h3>My Experience</h3>
+    <div class="section-title">Work Experience</div>
+    <div id="workHost"></div>
+    <button type="button" class="add" data-automation-id="add-button" data-add="work">Add</button>
+    <div class="section-title">Education</div>
+    <div id="eduHost"></div>
+    <button type="button" class="add" data-add="edu">Add</button>
+    <div class="section-title">Languages</div>
+    <div id="langHost"></div>
+    <button type="button" class="add" data-add="lang">Add</button>
+    <div class="section-title">Websites</div>
+    <div id="webHost"></div>
+    <button type="button" class="add" data-add="web">Add</button>
+    <div class="section-title">Resume/CV</div>
+    <div class="formField">
+      <label for="resumeAttachments--attachments">Upload a file (5MB max)</label>
+      <input type="file" id="resumeAttachments--attachments" data-automation-id="file-upload-input-ref">
+    </div>
+  </section>
+</template>
+
+<template id="tpl-step-3">
+  <section class="step" data-automation-id="applyFlowPrimaryQuestionsPage">
+    <h3>Application Questions</h3>
+    <div class="formField">
+      <label for="primaryQuestionnaire--q1">Are you legally authorized to work in Singapore without Meridian sponsoring a work pass?<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Yes|No" data-hidden="primaryQuestionnaire--q1Value"><button type="button" id="primaryQuestionnaire--q1" aria-haspopup="listbox" data-required="true">Select One</button></div>
+      <input type="hidden" id="primaryQuestionnaire--q1Value">
+    </div>
+    <div class="formField">
+      <label for="primaryQuestionnaire--q2">Are you at least 18 years of age?<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Yes|No" data-hidden="primaryQuestionnaire--q2Value"><button type="button" id="primaryQuestionnaire--q2" aria-haspopup="listbox" data-required="true">Select One</button></div>
+      <input type="hidden" id="primaryQuestionnaire--q2Value">
+    </div>
+    <div class="formField">
+      <label for="primaryQuestionnaire--q3">What is your notice period?<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Immediately available|Less than 2 weeks|1 month|2 months|3 months or more" data-hidden="primaryQuestionnaire--q3Value"><button type="button" id="primaryQuestionnaire--q3" aria-haspopup="listbox" data-required="true">Select One</button></div>
+      <input type="hidden" id="primaryQuestionnaire--q3Value">
+    </div>
+    <div class="formField">
+      <label for="primaryQuestionnaire--q4">Expected annual base salary in SGD, excluding bonuses (numbers only)<abbr class="req" title="required">*</abbr></label>
+      <input type="text" inputmode="numeric" id="primaryQuestionnaire--q4" data-required="true" data-numeric="true">
+    </div>
+    <div class="formField">
+      <label for="primaryQuestionnaire--q5">Our Tuas Distribution Centre runs a rotating 5-day week that includes Saturdays. Are you able to work this pattern?<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Yes|No" data-hidden="primaryQuestionnaire--q5Value"><button type="button" id="primaryQuestionnaire--q5" aria-haspopup="listbox" data-required="true">Select One</button></div>
+      <input type="hidden" id="primaryQuestionnaire--q5Value">
+    </div>
+    <div class="formField">
+      <label for="primaryQuestionnaire--q6">Do you have any relatives currently working at Meridian?<abbr class="req" title="required">*</abbr></label>
+      <div class="wd-dropdown" data-options="Yes|No" data-hidden="primaryQuestionnaire--q6Value"><button type="button" id="primaryQuestionnaire--q6" aria-haspopup="listbox" data-required="true">Select One</button></div>
+      <input type="hidden" id="primaryQuestionnaire--q6Value">
+    </div>
+    <div class="formField" id="relativesBlock" hidden>
+      <label for="primaryQuestionnaire--q6Detail">Please give their name, department and relationship to you<abbr class="req" title="required">*</abbr></label>
+      <textarea id="primaryQuestionnaire--q6Detail" rows="3"></textarea>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-step-4">
+  <section class="step" data-automation-id="applyFlowVoluntaryDisclosuresPage">
+    <h3>Voluntary Disclosures</h3>
+    <p>Meridian collects the following information to monitor fairness in hiring. Providing it is voluntary and will not affect your application.</p>
+    <div class="formField">
+      <label for="personalInfoPerson--gender">Gender</label>
+      <div class="wd-dropdown" data-options="Female|Male|I do not wish to disclose" data-hidden="personalInfoPerson--genderValue"><button type="button" id="personalInfoPerson--gender" aria-haspopup="listbox">Select One</button></div>
+      <input type="hidden" id="personalInfoPerson--genderValue">
+    </div>
+    <div class="formField">
+      <label for="personalInfoPerson--ethnicity">Ethnicity</label>
+      <div class="wd-dropdown" data-options="Chinese|Malay|Indian|Eurasian|Filipino|Other|I do not wish to disclose" data-hidden="personalInfoPerson--ethnicityValue"><button type="button" id="personalInfoPerson--ethnicity" aria-haspopup="listbox">Select One</button></div>
+      <input type="hidden" id="personalInfoPerson--ethnicityValue">
+    </div>
+    <div class="formField" style="max-width:none">
+      <p>Please read the <a href="#" onclick="return false">Meridian Candidate Privacy Notice</a>. It explains how we use your personal data, including transfer to our regional HR team in Kuala Lumpur.</p>
+      <label><input type="checkbox" id="termsAndConditions--acceptTermsAndAgreements" data-required="true"> I have read and consent to the terms and conditions<abbr class="req" title="required">*</abbr></label>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-step-5">
+  <section class="step" data-automation-id="applyFlowReviewPage">
+    <h3>Review</h3>
+    <p>Check your application before you submit. Use Back to make changes.</p>
+    <dl class="review" id="reviewList"></dl>
+  </section>
+</template>
+
+<script>
+(function () {
+  window.__holdoutSubmitted = false;
+  const host = document.getElementById('stepHost');
+  const steps = {};
+  let current = 1;
+  const counters = { work: 0, edu: 0, lang: 0, web: 0 };
+
+  const schools = [
+    "Nanyang Technological University", "National University of Singapore", "Singapore Management University",
+    "Singapore Institute of Technology", "Singapore University of Technology and Design", "Ngee Ann Polytechnic",
+    "Temasek Polytechnic", "Republic Polytechnic", "Nanyang Polytechnic", "Singapore Polytechnic",
+    "Institute of Technical Education", "Kaplan Higher Education Academy", "PSB Academy", "James Cook University Singapore",
+    "University of Malaya", "Universiti Sains Malaysia", "Taylor's University", "Sunway University",
+    "University of the Philippines Diliman", "University of Santo Tomas", "Ateneo de Manila University", "De La Salle University",
+    "Chulalongkorn University", "Monash University", "RMIT University", "University of London", "Other"
+  ];
+  const fields = [
+    "Accounting", "Banking and Finance", "Business Administration", "Business Analytics", "Communications",
+    "Culinary Arts", "Economics", "Finance", "Food Science", "Hospitality Management", "Logistics and Supply Chain Management",
+    "Marketing", "Nursing", "Psychology", "Tourism Management", "Other"
+  ];
+  const languages = ["Bahasa Indonesia", "Cantonese", "English", "Filipino", "Hokkien", "Malay", "Mandarin", "Tamil", "Thai", "Vietnamese"];
+  const levels = "Beginner|Intermediate|Advanced|Fluent";
+
+  function closeAllListboxes(except) {
+    document.querySelectorAll('ul[role=listbox]').forEach(l => { if (l !== except) l.remove(); });
+  }
+  document.addEventListener('mousedown', e => {
+    if (!e.target.closest('.wd-dropdown') && !e.target.closest('.wd-combo')) closeAllListboxes();
+  });
+
+  function wireDropdowns(root) {
+    root.querySelectorAll('.wd-dropdown').forEach(dd => {
+      if (dd.dataset.wired) return;
+      dd.dataset.wired = '1';
+      const btn = dd.querySelector('button');
+      const hidden = document.getElementById(dd.dataset.hidden) || dd.parentElement.querySelector('input[type=hidden]');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const open = dd.querySelector('ul[role=listbox]');
+        if (open) { open.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+        closeAllListboxes();
+        const ul = document.createElement('ul');
+        ul.setAttribute('role', 'listbox');
+        ul.id = btn.id + '-listbox';
+        btn.setAttribute('aria-controls', ul.id);
+        dd.dataset.options.split('|').forEach(opt => {
+          const li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.textContent = opt;
+          li.setAttribute('aria-selected', String(hidden.value === opt));
+          li.addEventListener('click', () => {
+            hidden.value = opt; btn.textContent = opt; btn.value = opt;
+            ul.remove(); btn.setAttribute('aria-expanded', 'false');
+            btn.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+          ul.appendChild(li);
+        });
+        dd.appendChild(ul);
+        btn.setAttribute('aria-expanded', 'true');
+      });
+    });
+  }
+
+  function combo(input, hidden, options, onPick) {
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('autocomplete', 'off');
+    const wrap = input.parentElement;
+    wrap.classList.add('wd-combo');
+    wrap.style.position = 'relative';
+    function show() {
+      closeAllListboxes();
+      const q = input.value.trim().toLowerCase();
+      let matches = options.filter(o => o !== 'Other' && o.toLowerCase().includes(q));
+      const ul = document.createElement('ul');
+      ul.setAttribute('role', 'listbox');
+      ul.id = input.id + '-listbox';
+      input.setAttribute('aria-controls', ul.id);
+      if (!matches.length) {
+        const none = document.createElement('li');
+        none.textContent = 'No Items.';
+        none.setAttribute('aria-disabled', 'true');
+        ul.appendChild(none);
+      }
+      if (options.includes('Other')) matches = matches.concat(['Other']);
+      matches.slice(0, 12).forEach(o => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.textContent = o;
+        li.addEventListener('mousedown', e => {
+          e.preventDefault();
+          input.value = o; hidden.value = o; ul.remove();
+          input.setAttribute('aria-expanded', 'false');
+          if (onPick) onPick(o);
+        });
+        ul.appendChild(li);
+      });
+      wrap.appendChild(ul);
+      input.setAttribute('aria-expanded', 'true');
+    }
+    input.addEventListener('focus', show);
+    input.addEventListener('input', () => { hidden.value = ''; if (onPick) onPick(''); show(); });
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const first = wrap.querySelector('ul[role=listbox] li[role=option]');
+      if (first) first.dispatchEvent(new MouseEvent('mousedown'));
+    });
+    input.addEventListener('blur', () => setTimeout(() => {
+      const ul = wrap.querySelector('ul[role=listbox]');
+      if (ul) ul.remove();
+      input.setAttribute('aria-expanded', 'false');
+      if (!hidden.value) input.value = '';
+    }, 120));
+  }
+
+  function datePair(prefix, label, required) {
+    return `<div class="formField"><div class="fieldLabel" id="${prefix}-label">${label}${required ? '<abbr class="req" title="required">*</abbr>' : ''}</div>
+      <div class="date-pair" role="group" aria-labelledby="${prefix}-label">
+        <input type="text" role="spinbutton" aria-label="Month" aria-valuemin="1" aria-valuemax="12" placeholder="MM" maxlength="2" id="${prefix}-dateSectionMonth-input" ${required ? 'data-required="true"' : ''}>
+        <span>/</span>
+        <input type="text" class="year" role="spinbutton" aria-label="Year" placeholder="YYYY" maxlength="4" id="${prefix}-dateSectionYear-input" ${required ? 'data-required="true"' : ''}>
+      </div></div>`;
+  }
+
+  function addWork() {
+    const n = ++counters.work;
+    const p = `workExperience-${n}`;
+    const div = document.createElement('div');
+    div.className = 'panel';
+    div.dataset.automationId = p;
+    div.innerHTML = `<h4>Work Experience ${n}</h4><button type="button" class="delete" aria-label="Delete Work Experience ${n}">Delete</button>
+      <div class="formField"><label for="${p}--jobTitle">Job Title<abbr class="req" title="required">*</abbr></label><input type="text" id="${p}--jobTitle" data-required="true"></div>
+      <div class="formField"><label for="${p}--companyName">Company<abbr class="req" title="required">*</abbr></label><input type="text" id="${p}--companyName" data-required="true"></div>
+      <div class="formField"><label for="${p}--location">Location</label><input type="text" id="${p}--location"></div>
+      <div class="formField"><label><input type="checkbox" id="${p}--currentlyWorkHere"> I currently work here</label></div>
+      ${datePair(p + '--startDate', 'From', true)}
+      <div id="${p}--endDateBlock">${datePair(p + '--endDate', 'To', true)}</div>
+      <div class="formField"><label for="${p}--roleDescription">Role Description</label><textarea id="${p}--roleDescription" rows="4"></textarea></div>`;
+    document.getElementById('workHost').appendChild(div);
+    div.querySelector('.delete').onclick = () => div.remove();
+    const cur = div.querySelector(`#${CSS.escape(p + '--currentlyWorkHere')}`);
+    cur.addEventListener('change', () => { document.getElementById(p + '--endDateBlock').hidden = cur.checked; });
+  }
+
+  function addEdu() {
+    const n = ++counters.edu;
+    const p = `education-${n}`;
+    const div = document.createElement('div');
+    div.className = 'panel';
+    div.innerHTML = `<h4>Education ${n}</h4><button type="button" class="delete" aria-label="Delete Education ${n}">Delete</button>
+      <div class="formField"><label for="${p}--school">School or University<abbr class="req" title="required">*</abbr></label><div><input type="text" id="${p}--school" placeholder="Search" data-required="true"></div><input type="hidden" id="${p}--schoolValue"></div>
+      <div class="formField" id="${p}--schoolOtherBlock" hidden><label for="${p}--schoolOther">School name (if not listed)<abbr class="req" title="required">*</abbr></label><input type="text" id="${p}--schoolOther"></div>
+      <div class="formField"><label for="${p}--degree">Degree<abbr class="req" title="required">*</abbr></label>
+        <div class="wd-dropdown" data-options="Secondary / High School|Certificate|Diploma|Specialist / Advanced Diploma|Bachelor's Degree|Master's Degree|Doctorate|Other" data-hidden="${p}--degreeValue"><button type="button" id="${p}--degree" aria-haspopup="listbox" data-required="true">Select One</button></div>
+        <input type="hidden" id="${p}--degreeValue"></div>
+      <div class="formField"><label for="${p}--fieldOfStudy">Field of Study</label><div><input type="text" id="${p}--fieldOfStudy" placeholder="Search"></div><input type="hidden" id="${p}--fieldOfStudyValue"></div>
+      <div class="formField"><label for="${p}--gradeAverage">Overall Result (GPA)</label><input type="text" id="${p}--gradeAverage"></div>
+      <div class="formField"><label for="${p}--firstYearAttended">From</label><input type="text" id="${p}--firstYearAttended" placeholder="YYYY" maxlength="4" style="width:90px"></div>
+      <div class="formField"><label for="${p}--lastYearAttended">To (Actual or Expected)</label><input type="text" id="${p}--lastYearAttended" placeholder="YYYY" maxlength="4" style="width:90px"></div>`;
+    document.getElementById('eduHost').appendChild(div);
+    div.querySelector('.delete').onclick = () => div.remove();
+    combo(div.querySelector(`#${CSS.escape(p + '--school')}`), div.querySelector(`#${CSS.escape(p + '--schoolValue')}`), schools, v => {
+      document.getElementById(p + '--schoolOtherBlock').hidden = v !== 'Other';
+    });
+    combo(div.querySelector(`#${CSS.escape(p + '--fieldOfStudy')}`), div.querySelector(`#${CSS.escape(p + '--fieldOfStudyValue')}`), fields);
+    wireDropdowns(div);
+  }
+
+  function addLang() {
+    const n = ++counters.lang;
+    const p = `language-${n}`;
+    const div = document.createElement('div');
+    div.className = 'panel';
+    div.innerHTML = `<h4>Languages ${n}</h4><button type="button" class="delete" aria-label="Delete Languages ${n}">Delete</button>
+      <div class="formField"><label for="${p}--language">Language<abbr class="req" title="required">*</abbr></label>
+        <div class="wd-dropdown" data-options="${languages.join('|')}" data-hidden="${p}--languageValue"><button type="button" id="${p}--language" aria-haspopup="listbox" data-required="true">Select One</button></div><input type="hidden" id="${p}--languageValue"></div>
+      <div class="formField"><label><input type="checkbox" id="${p}--native"> I am fluent in this language</label></div>
+      ${['reading', 'speaking', 'writing'].map(k => `<div class="formField"><label for="${p}--${k}">${k[0].toUpperCase() + k.slice(1)}</label>
+        <div class="wd-dropdown" data-options="${levels}" data-hidden="${p}--${k}Value"><button type="button" id="${p}--${k}" aria-haspopup="listbox">Select One</button></div><input type="hidden" id="${p}--${k}Value"></div>`).join('')}`;
+    document.getElementById('langHost').appendChild(div);
+    div.querySelector('.delete').onclick = () => div.remove();
+    wireDropdowns(div);
+  }
+
+  function addWeb() {
+    const n = ++counters.web;
+    const p = `webAddress-${n}`;
+    const div = document.createElement('div');
+    div.className = 'panel';
+    div.innerHTML = `<h4>Websites ${n}</h4><button type="button" class="delete" aria-label="Delete Websites ${n}">Delete</button>
+      <div class="formField"><label for="${p}--url">URL<abbr class="req" title="required">*</abbr></label><input type="text" id="${p}--url" data-required="true"></div>`;
+    document.getElementById('webHost').appendChild(div);
+    div.querySelector('.delete').onclick = () => div.remove();
+  }
+
+  function initStep(n, section) {
+    wireDropdowns(section);
+    if (n === 1) {
+      const sources = [
+        ['Job Board', ['JobStreet', 'LinkedIn', 'MyCareersFuture', 'Indeed']],
+        ['Meridian', ['Meridian Careers Website', 'Meridian Employee Referral', 'Career Fair / Campus Event']],
+        ['Other', ['Recruitment Agency', 'Social Media', 'Other']]
+      ];
+      const list = section.querySelector('#source-list');
+      const hidden = section.querySelector('#source--value');
+      const chips = section.querySelector('#source-chips');
+      sources.forEach(([g, items]) => {
+        const gh = document.createElement('div'); gh.className = 'group'; gh.textContent = g; list.appendChild(gh);
+        items.forEach(it => {
+          const l = document.createElement('label');
+          l.innerHTML = `<input type="checkbox" value="${it}"> ${it}`;
+          list.appendChild(l);
+        });
+      });
+      list.addEventListener('change', () => {
+        const vals = [...list.querySelectorAll('input:checked')].map(i => i.value);
+        hidden.value = vals.join(';');
+        chips.innerHTML = vals.map(v => `<span>${v}</span>`).join('');
+      });
+      section.querySelector('#source--source').addEventListener('input', e => {
+        const q = e.target.value.toLowerCase();
+        list.querySelectorAll('label').forEach(l => { l.hidden = !l.textContent.toLowerCase().includes(q); });
+      });
+      const pc = section.querySelector('#name--preferredCheck');
+      pc.addEventListener('change', () => { section.querySelector('#preferredNameBlock').hidden = !pc.checked; });
+    }
+    if (n === 2) {
+      section.querySelectorAll('button[data-add]').forEach(b => b.addEventListener('click', () => {
+        ({ work: addWork, edu: addEdu, lang: addLang, web: addWeb })[b.dataset.add]();
+      }));
+    }
+    if (n === 3) {
+      section.querySelector('#primaryQuestionnaire--q6').addEventListener('change', () => {
+        section.querySelector('#relativesBlock').hidden = section.querySelector('#primaryQuestionnaire--q6Value').value !== 'Yes';
+      });
+    }
+  }
+
+  function valueOf(el) {
+    if (el.tagName === 'BUTTON') {
+      const dd = el.closest('.wd-dropdown');
+      const h = document.getElementById(dd.dataset.hidden);
+      return h ? h.value : '';
+    }
+    if (el.type === 'checkbox') return el.checked ? 'yes' : '';
+    return el.value.trim();
+  }
+
+  function validate(section) {
+    const errors = [];
+    section.querySelectorAll('[data-required="true"]').forEach(el => {
+      if (el.closest('[hidden]')) return;
+      if (!valueOf(el)) errors.push(el);
+    });
+    section.querySelectorAll('[data-required-if]').forEach(el => {
+      const dep = document.getElementById(el.dataset.requiredIf);
+      if (dep && dep.checked && !el.value.trim()) errors.push(el);
+    });
+    if (section.querySelector('input[name=candidateIsPreviousWorker]') && !section.querySelector('input[name=candidateIsPreviousWorker]:checked')) {
+      errors.push(section.querySelector('input[name=candidateIsPreviousWorker]'));
+    }
+    section.querySelectorAll('[data-numeric]').forEach(el => {
+      if (el.value.trim() && !/^\d+$/.test(el.value.trim())) errors.push(el);
+    });
+    section.querySelectorAll('[role=spinbutton]').forEach(el => {
+      if (el.closest('[hidden]') || !el.value.trim()) return;
+      const v = Number(el.value);
+      if (el.getAttribute('aria-label') === 'Month' ? !(v >= 1 && v <= 12) : !(v >= 1950 && v <= 2035)) errors.push(el);
+    });
+    section.querySelectorAll('.field-error').forEach(e => e.remove());
+    errors.forEach(el => {
+      const msg = document.createElement('div');
+      msg.className = 'field-error';
+      msg.textContent = 'Error: The field is required or the value is not valid.';
+      (el.closest('.formField') || el.parentElement).appendChild(msg);
+    });
+    const eh = document.getElementById('errorHost');
+    eh.innerHTML = errors.length ? `<div class="error-banner" role="alert">Errors Found: ${errors.length}</div>` : '';
+    return errors.length === 0;
+  }
+
+  function buildReview(section) {
+    const dl = section.querySelector('#reviewList');
+    dl.innerHTML = '';
+    document.querySelectorAll('section.step').forEach(s => {
+      if (s === section) return;
+      s.querySelectorAll('label[for]').forEach(l => {
+        const el = document.getElementById(l.htmlFor);
+        if (!el) return;
+        const v = valueOf(el);
+        if (!v) return;
+        const dt = document.createElement('dt'); dt.textContent = l.textContent.replace('*', '');
+        const dd = document.createElement('dd'); dd.textContent = v;
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+    });
+  }
+
+  function show(n) {
+    Object.values(steps).forEach(s => { s.hidden = true; });
+    if (!steps[n]) {
+      const frag = document.getElementById('tpl-step-' + n).content.cloneNode(true);
+      host.appendChild(frag);
+      steps[n] = host.lastElementChild;
+      initStep(n, steps[n]);
+    }
+    steps[n].hidden = false;
+    if (n === 5) buildReview(steps[n]);
+    current = n;
+    document.querySelectorAll('#progress li').forEach(li => {
+      const s = Number(li.dataset.step);
+      li.className = s === n ? 'active' : s < n ? 'done' : '';
+    });
+    document.getElementById('backBtn').hidden = n === 1;
+    document.getElementById('nextBtn').hidden = n === 5;
+    document.getElementById('submitBtn').hidden = n !== 5;
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    if (!validate(steps[current])) return;
+    show(current + 1);
+  });
+  document.getElementById('backBtn').addEventListener('click', () => {
+    document.getElementById('errorHost').innerHTML = '';
+    show(current - 1);
+  });
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    window.__holdoutSubmitted = true;
+    document.body.dataset.submitted = 'true';
+    document.getElementById('submittedBanner').style.display = 'block';
+  });
+  show(1);
+})();
+</script>
+</body>
+</html>

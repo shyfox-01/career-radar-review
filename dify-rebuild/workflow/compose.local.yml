@@ -1,0 +1,34 @@
+services:
+  nginx:
+    ports: !override
+      - "127.0.0.1:4329:80"
+    restart: "no"
+  plugin_daemon:
+    ports: !reset []
+    restart: "no"
+  api:
+    restart: "no"
+  api_websocket:
+    restart: "no"
+  worker:
+    restart: "no"
+  worker_beat:
+    restart: "no"
+  web:
+    restart: "no"
+  db_postgres:
+    restart: "no"
+  redis:
+    restart: "no"
+  sandbox:
+    restart: "no"
+  local_sandbox:
+    restart: "no"
+  agent_backend:
+    restart: "no"
+  agent_ssrf_proxy:
+    restart: "no"
+  ssrf_proxy:
+    restart: "no"
+  weaviate:
+    restart: "no"

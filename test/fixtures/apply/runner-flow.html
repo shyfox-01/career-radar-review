@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Application fixture</title></head>
+<body>
+<h1>Application</h1><h2 id="step">Personal details</h2>
+<form onsubmit="event.preventDefault()">
+  <section id="details">
+    <label for="name">Full name</label><input id="name" name="name">
+    <label for="constellation">Your favourite constellation?</label><input id="constellation" name="constellation">
+    <label for="resume">Resume</label><input id="resume" name="resume" type="file">
+  </section>
+  <section id="declaration" hidden>
+    <label><input id="truth" name="truth" type="checkbox">I certify that the information is true</label>
+  </section>
+  <button id="next" type="button">Next</button>
+  <button id="submit" type="button" hidden>Submit application</button>
+</form>
+<script>
+let stage = 0;
+document.getElementById('next').onclick = () => {
+  stage++;
+  document.getElementById('details').hidden = stage === 1;
+  document.getElementById('declaration').hidden = false;
+  document.getElementById('step').textContent = stage === 1 ? 'Declaration' : 'Review';
+  if (stage === 2) {
+    document.getElementById('next').hidden = true;
+    document.getElementById('submit').hidden = false;
+  }
+};
+document.getElementById('submit').onclick = () => {
+  location.href = location.search.includes('error=1') ? '/runner-submit-error.html' : '/runner-confirmation.html';
+};
+</script>
+</body></html>

@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="面向新加坡、中国大陆和中国香港的本地优先求职搜索与投递管理工具。" />
+    <title>Career Radar</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body data-view="jobs">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-radar" viewBox="0 0 16 16"><path d="M8 8l3.9-3.9"/><path d="M13.75 8A5.75 5.75 0 1 1 8 2.25"/><path d="M10.75 8A2.75 2.75 0 1 1 8 5.25"/><circle cx="8" cy="8" r="1" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 16 16"><path d="M4.5 8h7"/></symbol>
+        <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol>
+        <symbol id="i-chev-down" viewBox="0 0 16 16"><path d="M4.5 6.25L8 9.75l3.5-3.5"/></symbol>
+        <symbol id="i-chev-right" viewBox="0 0 16 16"><path d="M6.25 4.5L9.75 8l-3.5 3.5"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 16 16"><path d="M12.5 8h-9"/><path d="M7 4.5L3.5 8 7 11.5"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M3.5 8h9"/><path d="M9 4.5L12.5 8 9 11.5"/></symbol>
+        <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M6.3 6.4a1.75 1.75 0 0 1 3.4.55c0 1.15-1.7 1.4-1.7 2.45"/><circle cx="8" cy="11.4" r=".75" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v4"/><circle cx="8" cy="5" r=".75" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.25" y="7.25" width="9.5" height="6.5" rx="1.5"/><path d="M5.25 7.25V5.5a2.75 2.75 0 0 1 5.5 0v1.75"/></symbol>
+        <symbol id="i-eye-off" viewBox="0 0 16 16"><path d="M2.25 2.25l11.5 11.5"/><path d="M6.6 6.6a2 2 0 0 0 2.8 2.8"/><path d="M4.4 4.5C2.75 5.6 1.75 8 1.75 8s2.25 4.25 6.25 4.25c1.25 0 2.35-.42 3.25-1"/><path d="M7 3.85c.33-.07.66-.1 1-.1 4 0 6.250 4.25 6.25 4.25s-.5.95-1.45 2"/></symbol>
+        <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.4v9.2l7.5-4.6z" fill="currentColor"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M6.6 6v4M9.4 6v4"/></symbol>
+        <symbol id="i-route" viewBox="0 0 16 16"><circle cx="3.75" cy="12.25" r="1.5"/><circle cx="12.25" cy="3.75" r="1.5"/><path d="M5.25 12.25h5a2.25 2.25 0 0 0 0-4.5h-4.5a2.25 2.25 0 0 1 0-4.5h4.5"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 16 16"><rect x="2.25" y="4.75" width="11.5" height="8.5" rx="1.5"/><path d="M5.75 4.75V3.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v1.25"/><path d="M2.25 8.75h11.5"/></symbol>
+        <symbol id="i-send" viewBox="0 0 16 16"><path d="M13.75 2.25L7.1 8.9"/><path d="M13.75 2.25l-4.4 11.5-2.25-4.85L2.25 6.65z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.75l5 1.9v3.7c0 3.050-2.1 5.5-5 6.9-2.9-1.4-5-3.85-5-6.9v-3.7z"/><path d="M5.75 8.1l1.6 1.6 2.9-3.2"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.75 8s2.25-4.25 6.25-4.25S14.25 8 14.25 8 12 12.25 8 12.25 1.75 8 1.75 8z"/><circle cx="8" cy="8" r="2"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 16 16"><path d="M3 3.25h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8.5L5.25 13.5v-2.25H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 16 16"><path d="M4.25 2.25h7.5v11.5L8 11.1l-3.75 2.65z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 2.25l1.75 3.6 3.95.55-2.85 2.75.7 3.9L8 11.2l-3.55 1.85.7-3.9L2.3 6.4l3.95-.55z"/></symbol>
+        <symbol id="i-ban" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M3.6 12.4l8.8-8.8"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.25v9.5M3.25 8h9.5"/></symbol>
+        <symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 10V2.75"/><path d="M5.25 5.25L8 2.5l2.75 2.75"/><path d="M2.75 10.25v2a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1v-2"/></symbol>
+        <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.75V10"/><path d="M5.25 7.5L8 10.25l2.75-2.75"/><path d="M2.75 10.25v2a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1v-2"/></symbol>
+        <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.75 2.75h3.5v3.5"/><path d="M13.25 2.75L7.75 8.25"/><path d="M11.75 9.5v2.75a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1H6.5"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 16 16"><path d="M8 2.25l1.2 3.4a1 1 0 0 0 .6.6l3.45 1.25-3.45 1.25a1 1 0 0 0-.6.6L8 12.75l-1.2-3.4a1 1 0 0 0-.6-.6L2.75 7.5l3.45-1.25a1 1 0 0 0 .6-.6z"/></symbol>
+        <symbol id="i-swap" viewBox="0 0 16 16"><path d="M3 5.5h9.5"/><path d="M10 3l2.5 2.5L10 8"/><path d="M13 10.5H3.5"/><path d="M6 8l-2.5 2.5L6 13"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.25 4.5v3h-3"/><path d="M12.9 7.5A5.25 5.25 0 1 0 11.5 11.9"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.75 4.25h10.5"/><path d="M6.25 4.25V3a.75.75 0 0 1 .75-.75h2a.75.75 0 0 1 .75.75v1.25"/><path d="M4.25 4.25l.6 8.6a1 1 0 0 0 1 .9h4.3a1 1 0 0 0 1-.9l.6-8.6"/></symbol>
+      </defs>
+    </svg>
+
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="#/jobs" aria-label="Career Radar 首页">
+          <span class="logo" aria-hidden="true"><svg class="i"><use href="#i-radar" /></svg></span>
+          <span class="brand-name">Career Radar</span>
+        </a>
+        <a class="profile" id="resume-pill" href="#/profile" aria-label="简历">
+          <span class="avatar" id="resume-avatar" aria-hidden="true">简</span>
+          <span class="profile-name" id="resume-pill-name">未导入简历</span>
+          <span class="profile-meta" id="resume-pill-meta">点击导入</span>
+        </a>
+        <div class="spacer"></div>
+        <div class="topbar-ai">
+          <button class="ai-chip" id="account-pill" type="button" aria-expanded="false" aria-controls="ai-popover">
+            <span class="live" aria-hidden="true"></span>
+            <span class="ai-ring" id="ai-ring" aria-hidden="true" hidden></span>
+            <span class="ai-name" id="ai-pill-label">正在检查 AI…</span>
+            <span class="vsep" aria-hidden="true"></span>
+            <span class="ai-usage" id="ai-pill-usage"></span>
+            <svg class="i sm chev" aria-hidden="true"><use href="#i-chev-down" /></svg>
+          </button>
+          <a class="btn-frame change-ai" id="change-ai" href="#/ai"><svg class="i sm" aria-hidden="true"><use href="#i-swap" /></svg>更换 AI</a>
+          <div class="ai-popover" id="ai-popover" role="dialog" aria-label="AI 状态" hidden>
+            <div class="ai-pop-wallet" id="ai-pop-wallet" hidden></div>
+            <span class="pop-label" id="ai-pop-label">当前 AI</span>
+            <strong class="ai-pop-name" id="ai-pop-name">—</strong>
+            <p class="ai-pop-detail" id="ai-pop-detail"></p>
+            <p class="ai-pop-usage" id="ai-pop-usage"></p>
+            <div class="ai-pop-actions">
+              <button class="btn btn-outline sm" id="ai-pop-budget" type="button" hidden>额度设置</button>
+              <button class="btn btn-outline sm" id="ai-pop-stop" type="button">停止 AI</button>
+              <a class="btn btn-primary sm" id="ai-pop-change" href="#/ai">更换 AI</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="sidebar" aria-label="准备与跟进">
+        <div class="side-label"><span>准备</span><span class="side-meta" id="setup-progress">0 / 3 完成</span></div>
+        <ol class="stepper">
+          <li class="step" id="step-profile">
+            <a class="step-link" href="#/profile" data-view-link="profile">
+              <span class="node" aria-hidden="true"><span class="node-no">1</span><svg class="i"><use href="#i-check" /></svg></span>
+              <span class="step-body">
+                <span class="step-row"><span class="step-title">简历</span><span class="edit">修改</span></span>
+                <span class="step-sum" id="nav-profile">未导入</span>
+                <span class="step-sum soft" id="nav-profile-note"></span>
+              </span>
+            </a>
+          </li>
+          <li class="step" id="step-targets">
+            <a class="step-link" href="#/targets" data-view-link="targets">
+              <span class="node" aria-hidden="true"><span class="node-no">2</span><svg class="i"><use href="#i-check" /></svg></span>
+              <span class="step-body">
+                <span class="step-row"><span class="step-title">方向</span><span class="edit">修改</span></span>
+                <span class="step-sum" id="nav-targets">未确认岗位</span>
+                <span class="step-sum" id="nav-targets-roles"></span>
+              </span>
+            </a>
+          </li>
+          <li class="step" id="step-sources">
+            <a class="step-link" href="#/sources" data-view-link="sources">
+              <span class="node" aria-hidden="true"><span class="node-no">3</span><svg class="i"><use href="#i-check" /></svg></span>
+              <span class="step-body">
+                <span class="step-row"><span class="step-title">渠道</span><span class="edit">修改</span></span>
+                <span class="step-sum" id="nav-sources">未生成路线</span>
+              </span>
+            </a>
+          </li>
+          <li class="step home" id="step-jobs">
+            <a class="step-link" href="#/jobs" data-view-link="jobs">
+              <span class="node" aria-hidden="true"><i></i></span>
+              <span class="step-body">
+                <span class="step-row"><span class="step-title">搜索与跟进</span><span class="tag">每日</span></span>
+                <span class="step-sum" id="nav-jobs">0 个职位</span>
+              </span>
+            </a>
+          </li>
+          <li class="step home" id="step-apply">
+            <a class="step-link" href="#/apply" data-view-link="apply">
+              <span class="node" aria-hidden="true"><svg class="i"><use href="#i-send" /></svg></span>
+              <span class="step-body"><span class="step-row"><span class="step-title">申请</span><span class="cnt" id="nav-apply-count" data-feature="apply-helper" hidden>0</span></span></span>
+            </a>
+          </li>
+        </ol>
+
+        <div class="side-label gap-top"><span>按状态</span></div>
+        <ul class="status-nav" id="status-nav">
+          <li><button type="button" data-status="new" aria-pressed="false"><span class="glyph g-new" aria-hidden="true"><i></i></span>新职位<span class="cnt" data-count="new">0</span></button></li>
+          <li><button type="button" data-status="viewed" aria-pressed="false"><span class="glyph g-viewed" aria-hidden="true"><svg class="i"><use href="#i-eye" /></svg></span>已查看<span class="cnt" data-count="viewed">0</span></button></li>
+          <li><button type="button" data-status="saved" aria-pressed="false"><span class="glyph g-saved" aria-hidden="true"><svg class="i"><use href="#i-bookmark" /></svg></span>已收藏<span class="cnt" data-count="saved">0</span></button></li>
+          <li><button type="button" data-status="applied" aria-pressed="false"><span class="glyph g-applied" aria-hidden="true"><svg class="i"><use href="#i-send" /></svg></span>已投递<span class="cnt" data-count="applied">0</span></button></li>
+          <li><button type="button" data-status="interview" aria-pressed="false"><span class="glyph g-interview" aria-hidden="true"><svg class="i"><use href="#i-chat" /></svg></span>面试中<span class="cnt" data-count="interview">0</span></button></li>
+          <li><button type="button" data-status="offer" aria-pressed="false"><span class="glyph g-offer" aria-hidden="true"><svg class="i"><use href="#i-star" /></svg></span>已获 Offer<span class="cnt" data-count="offer">0</span></button></li>
+          <li><button type="button" data-status="rejected" aria-pressed="false"><span class="glyph g-rejected" aria-hidden="true"><svg class="i"><use href="#i-ban" /></svg></span>未通过<span class="cnt" data-count="rejected">0</span></button></li>
+        </ul>
+
+        <div class="side-foot"><svg class="i sm" aria-hidden="true"><use href="#i-lock" /></svg>数据存储在本地</div>
+      </nav>
+
+      <main class="main" id="top">
+        <section class="view" id="view-apply" data-view="apply" hidden>
+          <section class="card" id="apply-intro" hidden>
+            <div class="card-head">
+              <div><h2>申请助手（实验）</h2><p class="card-sub">自动填写网申表，答过的题存入答案库下次复用；提交前由你批准。</p></div>
+            </div>
+            <div class="form-body">
+              <p class="note-line">开启后会使用所选 AI 的额度。可随时在「简历」页底部关闭，关闭后数据保留。</p>
+              <div><button class="btn btn-primary" id="apply-enable" type="button">开启</button></div>
+            </div>
+          </section>
+          <div id="apply-content"></div>
+        </section>
+        <!-- AI settings; on first launch it is also the welcome. -->
+        <section class="view" id="view-ai" data-view="ai" hidden>
+          <div class="onboarding" id="ai-onboarding" hidden>
+            <span class="eyebrow">新加坡 · 中国大陆 · 中国香港</span>
+            <h1 id="hero-title" tabindex="-1" data-view-heading>从简历出发，找到适合你的职位</h1>
+            <p class="hero-copy">规划搜索、核验岗位、筛选机会并记录投递状态。<span data-feature="apply-helper" hidden>申请助手只在你批准后提交，不会绕过网站限制。</span></p>
+            <p class="onboarding-step"><svg class="i" aria-hidden="true"><use href="#i-sparkle" /></svg>选择用于判断职位匹配的 AI，之后可在右上角更换。</p>
+          </div>
+          <header class="page-head" id="ai-view-head">
+            <div>
+              <a class="back-link" id="ai-back" href="#/jobs"><svg class="i sm" aria-hidden="true"><use href="#i-arrow-left" /></svg>返回</a>
+              <h1 class="view-title" tabindex="-1">AI 连接</h1>
+              <p class="page-sub">选择用哪个 AI 判断职位是否匹配，并设置用量上限。</p>
+            </div>
+          </header>
+          <section class="card" id="providers-panel">
+            <div class="card-head">
+              <div>
+                <h2>连接方式</h2>
+                <p class="card-sub" id="ai-intro">正在读取 AI 设置…</p>
+              </div>
+              <div class="card-tools">
+                <span class="privacy-chip" id="ai-privacy"></span>
+                <button class="btn btn-ghost sm" id="refresh-providers" type="button"><svg class="i" aria-hidden="true"><use href="#i-refresh" /></svg>重新检测</button>
+              </div>
+            </div>
+            <form id="ai-form" class="ai-form form-body" autocomplete="off">
+              <div class="field-grid two-columns">
+                <label class="field">
+                  <span class="field-label">连接方式</span>
+                  <select id="ai-provider"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label">模型</span>
+                  <input id="ai-model" list="ai-model-options" spellcheck="false" />
+                  <datalist id="ai-model-options"></datalist>
+                </label>
+                <label class="field" id="ai-key-field">
+                  <span class="field-label">API key</span>
+                  <input id="ai-key" type="password" spellcheck="false" />
+                </label>
+                <label class="field" id="ai-base-field">
+                  <span class="field-label">服务地址</span>
+                  <input id="ai-base-url" type="url" spellcheck="false" placeholder="https://example.com/v1" />
+                </label>
+                <label class="field" id="ai-mode-field">
+                  <span class="field-label">本地模式</span>
+                  <select id="ai-ollama-mode">
+                    <option value="screen">批量筛选，更省额度（推荐）</option>
+                    <option value="agent">模型自行搜索（更慢）</option>
+                  </select>
+                </label>
+              </div>
+              <p class="ai-form-note" id="ai-note"></p>
+              <details class="fold">
+                <summary><svg class="i sm" aria-hidden="true"><use href="#i-chev-right" /></svg>用量上限<span class="fold-hint">付费 AI 达到任一上限即停止；本地模型不受限</span></summary>
+                <div class="field-grid four-columns">
+                  <label class="field"><span class="field-label">每次搜索调用次数</span><input id="limit-perSearchCalls" type="number" min="0" step="1" /></label>
+                  <label class="field"><span class="field-label">每次搜索 token</span><input id="limit-perSearchTokens" type="number" min="0" step="1000" /></label>
+                  <label class="field"><span class="field-label">每日调用次数</span><input id="limit-perDayCalls" type="number" min="0" step="1" /></label>
+                  <label class="field"><span class="field-label">每日 token</span><input id="limit-perDayTokens" type="number" min="0" step="1000" /></label>
+                </div>
+              </details>
+              <div class="form-actions">
+                <button class="btn btn-primary" id="ai-save" type="submit">保存</button>
+                <button class="btn btn-outline" id="ai-test" type="button">测试连接（不耗额度）</button>
+                <button class="btn btn-ghost" id="ai-stop" type="button">停止 AI</button>
+                <a class="text-link" id="ai-key-link" target="_blank" rel="noopener noreferrer" hidden>获取 key<svg class="i sm" aria-hidden="true"><use href="#i-external" /></svg></a>
+              </div>
+            </form>
+            <div id="provider-list" class="provider-list empty">正在检测 AI 连接…</div>
+          </section>
+          <section class="card budget-panel" id="apply-budget-panel" data-feature="apply-helper" hidden>
+            <div class="card-head">
+              <div>
+                <h2 id="apply-budget-title" tabindex="-1">申请助手的模型和额度</h2>
+                <p class="card-sub">基础模型填写大部分题目，无法确定的改用高级模型。同一会员或 API key 共用额度，达到上限时自动暂停。</p>
+              </div>
+            </div>
+            <div class="form-body" id="apply-budget"><p class="card-sub">正在读取额度设置…</p></div>
+          </section>
+        </section>
+
+        <!-- Step 1: resume and preferences. -->
+        <section class="view" id="view-profile" data-view="profile" hidden>
+          <header class="page-head">
+            <div>
+              <span class="step-count">第 1 步，共 3 步</span>
+              <h1 class="view-title" tabindex="-1">简历</h1>
+              <p class="page-sub">导入简历，检查联系方式是否已隐藏。补充信息可选。</p>
+            </div>
+            <a class="btn btn-primary step-next" id="profile-next" href="#/targets"><span class="step-next-label">下一步：方向</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </header>
+          <section class="card" id="profile-panel">
+            <div class="card-head">
+              <div><h2>简历</h2><p class="card-sub" id="resume-state">未导入</p></div>
+            </div>
+            <div class="resume-grid">
+              <label class="drop-zone" id="drop-zone">
+                <input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md" />
+                <span class="drop-icon" aria-hidden="true"><svg class="i"><use href="#i-upload" /></svg></span>
+                <strong>拖入文件或点击选择</strong>
+                <small>PDF、DOCX、TXT、Markdown，最大 10 MB</small>
+              </label>
+              <div class="paste-zone">
+                <label class="field-label" for="resume-text">或者粘贴简历文字</label>
+                <textarea id="resume-text" rows="5" placeholder="只粘贴你愿意用于分析的内容"></textarea>
+                <button class="btn btn-outline" id="paste-resume" type="button">导入</button>
+              </div>
+            </div>
+            <details class="fold preview-box" id="resume-preview-box">
+              <summary><svg class="i sm" aria-hidden="true"><use href="#i-chev-right" /></svg><span id="resume-preview-summary">预览发给 AI 的简历（已隐藏联系方式）</span></summary>
+              <pre id="resume-preview">尚未导入任何内容。</pre>
+            </details>
+            <p class="note-line" id="resume-privacy-line">默认隐藏邮箱、电话、个人主页等联系方式。AI 筛选在本地完成，招聘网站只会收到搜索关键词。</p>
+          </section>
+
+          <section class="card" id="preferences-panel">
+            <div class="card-head">
+              <div><h2>补充信息</h2><p class="card-sub">与简历分开保存，仅用于推荐岗位、判断入职时间是否合适和生成搜索路线。</p></div>
+              <span class="badge" id="preferences-state">可选</span>
+            </div>
+            <form id="preferences-form" class="form-body">
+              <div class="field-grid two-columns">
+                <label class="field"><span class="field-label">关注的公司（每行一个，最多50家）</span><textarea name="preferredCompanies" rows="3"></textarea></label>
+                <label class="field"><span class="field-label">不看的公司（每行一个，最多50家）</span><textarea name="excludedCompanies" rows="3"></textarea></label>
+                <label class="field"><span class="field-label">投递清单职位数</span><select name="shortlistSize"><option>50</option><option selected>100</option><option>150</option><option>200</option></select></label>
+                <label class="field"><span class="field-label">每家公司最多</span><select name="companyCap"><option value="0">不限</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+                <label class="field"><span class="field-label">毕业前的全职岗位</span><select name="fullTimeBeforeGraduation"><option value="graduate_only">仅限应届生岗位</option><option value="all">全部</option><option value="none">不看</option></select></label>
+              </div>
+              <div class="field-grid two-columns">
+                <label class="field"><span class="field-label">毕业日期</span><input name="graduationDate" type="date" /></label>
+                <label class="field"><span class="field-label">最早可开始实习</span><input name="internshipAvailableFrom" type="date" /></label>
+                <label class="field"><span class="field-label">行业</span><textarea name="industries" rows="2" placeholder="金融科技、医疗、互联网"></textarea></label>
+                <label class="field"><span class="field-label">意向岗位</span><textarea name="roleInterests" rows="2" placeholder="AI Engineer, Data Scientist, Product Manager"></textarea></label>
+                <label class="field"><span class="field-label">重点技能</span><textarea name="emphasizedSkills" rows="2" placeholder="Python, SQL, LLM, data preprocessing"></textarea></label>
+                <label class="field"><span class="field-label">不考虑的方向</span><textarea name="excludedWork" rows="2" placeholder="只填明确不考虑的方向"></textarea></label>
+              </div>
+              <label class="field"><span class="field-label">其他说明</span><textarea name="careerNote" rows="3" placeholder="只写与求职有关、但简历中没有说明的信息"></textarea></label>
+              <div class="form-actions">
+                <button class="btn btn-outline" type="submit">保存</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card" id="features-panel">
+            <div class="card-head">
+              <div><h2>实验功能</h2><p class="card-sub">默认关闭，关闭后数据保留。</p></div>
+            </div>
+            <div class="form-body">
+              <label class="choice feature-choice"><input type="checkbox" id="feature-apply-helper" /><span><b><svg class="i" aria-hidden="true"><use href="#i-send" /></svg></b><strong>申请助手（实验）</strong><small>自动填写网申表，答过的题存入答案库下次复用；提交前由你批准。</small><i class="feature-state" id="feature-apply-helper-state">已关闭</i></span></label>
+            </div>
+          </section>
+        </section>
+
+        <!-- Step 2: markets, roles and employment type. -->
+        <section class="view" id="view-targets" data-view="targets" hidden>
+          <header class="page-head">
+            <div>
+              <span class="step-count">第 2 步，共 3 步</span>
+              <h1 class="view-title" tabindex="-1">方向</h1>
+              <p class="page-sub">选择地区和工作类型，确认要找的岗位。只搜索已确认的岗位。</p>
+            </div>
+            <a class="btn btn-primary step-next" id="targets-next" href="#/sources"><span class="step-next-label">下一步：渠道</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+          </header>
+          <section class="card" id="markets-panel">
+            <form id="criteria-form" class="form-body">
+              <fieldset class="group">
+                <legend class="group-title">地区</legend>
+                <div class="choice-grid">
+                  <label class="choice"><input type="checkbox" name="markets" value="SG" checked /><span><b>SG</b><strong>新加坡</strong><small>英语岗位 · 区域总部</small></span></label>
+                  <label class="choice"><input type="checkbox" name="markets" value="CN" /><span><b>CN</b><strong>中国大陆</strong><small>中文岗位 · 主要城市</small></span></label>
+                  <label class="choice"><input type="checkbox" name="markets" value="HK" /><span><b>HK</b><strong>中国香港</strong><small>英语 / 中文岗位</small></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="group" id="city-group" hidden>
+                <legend class="group-title">城市</legend>
+                <p class="group-hint">只看所选城市的中国大陆职位，不选就是不限。其他城市的职位收进「已收起」，不删除；写着全国、远程或认不出城市的照常显示。</p>
+                <div class="city-chips" id="city-chips"></div>
+                <div class="city-picker">
+                  <label class="field"><span class="field-label">添加城市</span><input id="city-search" type="search" autocomplete="off" placeholder="输入城市名或拼音，如 苏州、suzhou" aria-controls="city-options" /></label>
+                  <div class="city-options" id="city-options" role="listbox" aria-label="城市" hidden></div>
+                </div>
+              </fieldset>
+              <fieldset class="group" id="pay-group">
+                <legend class="group-title">最低月薪</legend>
+                <p class="group-hint">按各地货币填写，不填就是不限。明显低于它的职位收进「已收起」，不删除；面议或没写工资的照常显示。</p>
+                <div class="pay-fields">
+                  <label class="field"><span class="field-label">新加坡（新元）</span><input type="number" data-pay-market="SG" min="1" max="100000" step="any" inputmode="numeric" placeholder="不限" /></label>
+                  <label class="field"><span class="field-label">中国大陆（人民币）</span><input type="number" data-pay-market="CN" min="1" max="500000" step="any" inputmode="numeric" placeholder="不限" /></label>
+                  <label class="field"><span class="field-label">中国香港（港币）</span><input type="number" data-pay-market="HK" min="1" max="500000" step="any" inputmode="numeric" placeholder="不限" /></label>
+                </div>
+                <p class="note-line inline" id="pay-state" role="status"></p>
+              </fieldset>
+              <fieldset class="group" id="residency-group">
+                <legend class="group-title">你在新加坡的身份</legend>
+                <p class="group-hint">选新加坡需先选身份。部分网站（如 MyCareersFuture）只接受公民和永久居民，身份不符的网站会跳过。</p>
+                <div class="chip-row">
+                  <label class="chip"><input type="radio" name="singaporeResidency" value="citizen" /><span>新加坡公民</span></label>
+                  <label class="chip"><input type="radio" name="singaporeResidency" value="pr" /><span>永久居民（PR）</span></label>
+                  <label class="chip"><input type="radio" name="singaporeResidency" value="pass" /><span>持准证（学生、工作或家属准证）</span></label>
+                  <label class="chip"><input type="radio" name="singaporeResidency" value="none" /><span>都没有，需要雇主办准证</span></label>
+                </div>
+                <p class="note-line inline" id="residency-state" role="status"></p>
+              </fieldset>
+              <fieldset class="group">
+                <legend class="group-title">工作类型</legend>
+                <div class="chip-row">
+                  <label class="chip"><input type="checkbox" name="employment" value="internship" checked /><span>实习</span></label>
+                  <label class="chip"><input type="checkbox" name="employment" value="full_time" /><span>全职</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="group">
+                <div class="group-head role-group-head">
+                  <legend class="group-title">岗位</legend>
+                  <div class="role-actions">
+                    <button class="btn btn-outline sm" id="suggest-roles" type="button"><svg class="i" aria-hidden="true"><use href="#i-sparkle" /></svg><span>生成岗位建议</span></button>
+                    <button class="btn btn-outline sm" id="select-all-roles" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>全选</span></button>
+                    <button class="btn btn-outline sm" id="refresh-roles" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-refresh" /></svg><span>刷新未勾选</span><small class="role-refresh-count"></small></button>
+                  </div>
+                </div>
+                <p class="group-hint">根据简历和补充信息，最多推荐 12 个岗位。勾选后点「确认所选岗位」才会用于搜索。</p>
+                <p class="note-line inline">每次搜索最多 12 个岗位，新结果会合并到职位表。</p>
+                <div id="role-suggestions" class="role-suggestions empty">导入简历或填写补充信息后，点「生成岗位建议」。</div>
+                <details class="fold"><summary>已搜过的岗位</summary><div id="searched-roles" class="searched-roles"></div></details>
+                <p class="note-line inline" id="role-suggestion-note" role="status" hidden></p>
+                <div class="role-approval">
+                  <label class="field"><span class="field-label">添加其他岗位</span><input id="custom-roles" placeholder="如 AI Product Manager，用逗号分隔" /></label>
+                  <button class="btn btn-primary" id="approve-roles" type="button">确认所选岗位</button>
+                </div>
+                <p class="note-line inline" id="approved-roles-state">未确认岗位</p>
+              </fieldset>
+            </form>
+          </section>
+        </section>
+
+        <!-- Step 3: sources, search routes and company pages. -->
+        <section class="view" id="view-sources" data-view="sources" hidden>
+          <header class="page-head">
+            <div>
+              <span class="step-count">第 3 步，共 3 步</span>
+              <h1 class="view-title" tabindex="-1">渠道</h1>
+              <p class="page-sub">选择要搜索的网站，需要登录的先连接；选好后生成搜索路线。</p>
+            </div>
+            <button class="btn btn-primary" id="generate-plan" type="submit" form="criteria-form"><svg class="i" aria-hidden="true"><use href="#i-route" /></svg>生成搜索路线</button>
+          </header>
+          <section class="card" id="sources-panel">
+            <div class="card-head">
+              <div><h2>招聘渠道</h2><p class="card-sub">默认勾选已验证的网站。</p></div>
+              <details class="coverage-banner source-session-help">
+                <summary><svg class="i sm" aria-hidden="true"><use href="#i-info" /></svg>登录说明</summary>
+                <div class="help-pop">
+                  <p>点“登录”会打开该网站的窗口，登录后窗口自动隐藏。登录不会开始搜索，需在“搜索与跟进”里点“开始搜索”。</p>
+                  <p>在 Windows 上，网站可能让系统弹出“选择通行密钥”窗口，挡住登录表单。点取消即可继续用邮箱和密码登录。</p>
+                  <p>导出的 Excel 含职位表和「搜索覆盖」表。需要登录、遇到验证码、达到批次上限或页面不支持的网站，会标为“未完成”。</p>
+                </div>
+              </details>
+            </div>
+            <div id="source-catalog" class="source-catalog empty">正在加载招聘网站…</div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div><h2>搜索路线</h2><p class="card-sub">由已确认岗位、地区、工作类型和所选渠道组合而成。</p></div>
+            </div>
+            <div id="search-plan" class="route-list empty">暂无搜索路线</div>
+          </section>
+
+          <section class="card company-watchlist">
+            <div class="card-head">
+              <div><h2>企业官网</h2><p class="card-sub">填写公司名称和地区，招聘官网可选。</p></div>
+            </div>
+            <form id="company-form" class="company-form">
+              <input name="name" required placeholder="公司名称" aria-label="公司名称" />
+              <div class="company-markets" role="group" aria-label="地区">
+                <label class="chip"><input type="checkbox" name="companyMarkets" value="SG" checked /><span>SG</span></label>
+                <label class="chip"><input type="checkbox" name="companyMarkets" value="CN" /><span>CN</span></label>
+                <label class="chip"><input type="checkbox" name="companyMarkets" value="HK" /><span>HK</span></label>
+              </div>
+              <input name="careersUrl" type="url" placeholder="招聘官网（可选）https://…" aria-label="招聘官网" />
+              <button class="btn btn-outline" type="submit"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>添加企业</button>
+            </form>
+            <div id="company-list" class="company-list empty">暂无企业官网</div>
+          </section>
+        </section>
+
+        <!-- Daily: search and follow-up. -->
+        <section class="view" id="view-jobs" data-view="jobs">
+          <header class="page-head" id="search-panel">
+            <div>
+              <h1 class="view-title" tabindex="-1">搜索与跟进</h1>
+              <div class="run-line">
+                <span class="run-chip" id="run-chip" hidden></span>
+                <span id="scan-progress" aria-live="polite">尚未搜索</span>
+                <span class="dot-sep" aria-hidden="true"></span>
+                <span id="queue-state">暂无搜索任务</span>
+              </div>
+              <p class="diagnostics" id="search-diagnostics" aria-live="polite" hidden></p>
+              <details class="fold ai-screening" id="ai-screening" hidden>
+                <summary><svg class="i sm" aria-hidden="true"><use href="#i-chev-right" /></svg><span id="ai-screening-summary"></span></summary>
+                <p class="note-line inline warn" id="ai-screening-alert" hidden></p>
+                <p class="ai-screening-note" id="ai-screening-note"></p>
+                <ul class="ai-screening-list" id="ai-screening-list"></ul>
+              </details>
+            </div>
+            <div class="run-actions">
+              <label class="switch" title="最多自动连续搜索 10 批，可随时暂停；需要登录或页面出错时会停止。"><input type="checkbox" id="auto-continue-search" checked /><span class="track" aria-hidden="true"></span>自动继续</label>
+              <label class="switch" id="auto-apply-switch" data-feature="apply-helper" hidden title="投递清单里的职位自动加入申请并开始填写，填到待批准为止，不会提交。"><input type="checkbox" id="auto-apply" /><span class="track" aria-hidden="true"></span>自动填写申请</label>
+              <button class="btn btn-outline" id="cancel-search" type="button" hidden><svg class="i" aria-hidden="true"><use href="#i-pause" /></svg>暂停</button>
+              <button class="btn btn-primary" id="discover" type="button"><svg class="i" aria-hidden="true"><use href="#i-play" /></svg><span id="discover-label">开始搜索</span></button>
+            </div>
+          </header>
+
+          <section class="update-panel card" aria-label="手动更新">
+            <div class="update-actions"><button class="btn btn-outline" id="update-search" type="button">一键更新</button><span id="update-search-count"></span><small>会消耗 AI 额度</small></div>
+            <label>更新提醒 <select id="update-reminder-days"><option value="0">关闭</option><option value="3" selected>每 3 天</option><option value="7">每 7 天</option></select></label>
+            <div id="update-reminder" role="status" hidden><span id="update-reminder-text"></span> <button class="btn btn-outline sm" id="update-reminder-search" type="button">一键更新</button></div>
+            <p class="note-line inline" id="search-plan-notice" role="status" hidden></p>
+          </section>
+          <section class="kpis" aria-label="概览">
+            <a class="kpi" href="#/sources">
+              <span class="kpi-label"><svg class="i" aria-hidden="true"><use href="#i-route" /></svg>搜索路线</span>
+              <span class="kpi-row"><span class="kpi-num" id="metric-plan">0</span><span class="kpi-meta" id="metric-plan-meta"></span></span>
+            </a>
+            <div class="kpi">
+              <span class="kpi-label"><svg class="i" aria-hidden="true"><use href="#i-briefcase" /></svg>职位</span>
+              <span class="kpi-row"><span class="kpi-num" id="metric-jobs">0</span><span class="kpi-meta" id="metric-jobs-meta"></span></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label"><svg class="i" aria-hidden="true"><use href="#i-send" /></svg>已投递</span>
+              <span class="kpi-row"><span class="kpi-num" id="metric-applied">0</span><span class="kpi-meta" id="metric-applied-meta"></span></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label"><svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>来源已核验<button class="help" type="button" aria-label="什么是来源核验" data-tip-align="end" data-tip="标题、公司和链接直接取自招聘网站，不是 AI 生成的"><svg class="i"><use href="#i-help" /></svg></button></span>
+              <span class="kpi-row"><span class="kpi-num" id="metric-verified">0</span><span class="kpi-meta" id="metric-verified-meta"></span></span>
+            </div>
+          </section>
+
+          <section class="jobs card" id="jobs-panel" aria-label="职位">
+            <div class="shortlist-controls"><div class="seg" role="group" aria-label="职位范围"><button id="mode-shortlist" type="button" data-job-mode="shortlist" aria-pressed="true">投递清单</button><button id="mode-all" type="button" data-job-mode="all" aria-pressed="false">全部</button></div><button class="btn btn-outline sm" type="button" id="apply-shortlist" data-feature="apply-helper" hidden>全部加入申请（0）</button><button class="btn btn-ghost sm" type="button" id="company-filter" hidden></button><button class="btn btn-ghost sm" type="button" id="outside-filter" hidden>只看：未入清单 · 清除</button><p class="shortlist-summary" id="shortlist-summary"></p><p class="role-change-note" id="role-change-note" role="status" hidden></p></div>
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="按匹配筛选" id="fit-filter">
+                <button type="button" data-fit="all" aria-pressed="true">全部<span class="n" data-fit-count="all">0</span></button>
+                <button type="button" data-fit="strong" aria-pressed="false">强匹配<span class="n" data-fit-count="strong">0</span></button>
+                <button type="button" data-fit="adjacent" aria-pressed="false">较匹配<span class="n" data-fit-count="adjacent">0</span></button>
+                <button type="button" data-fit="broad" aria-pressed="false">可尝试<span class="n" data-fit-count="broad">0</span></button>
+              </div>
+              <span class="vdiv" aria-hidden="true"></span>
+              <div class="seg" role="group" aria-label="按类型筛选" id="type-filter">
+                <button type="button" data-type="all" aria-pressed="true">全部类型<span class="n" data-type-count="all">0</span></button>
+                <button type="button" data-type="internship" aria-pressed="false">实习<span class="n" data-type-count="internship">0</span></button>
+                <button type="button" data-type="full_time" aria-pressed="false">全职<span class="n" data-type-count="full_time">0</span></button>
+                <button type="button" data-type="part_time" aria-pressed="false" hidden>兼职<span class="n" data-type-count="part_time">0</span></button>
+                <button type="button" data-type="unknown" aria-pressed="false" hidden>未标注<span class="n" data-type-count="unknown">0</span></button>
+              </div>
+              <span class="vdiv" aria-hidden="true"></span>
+              <label class="switch"><input id="show-needs-review" type="checkbox" /><span class="track" aria-hidden="true"></span>显示待复核</label>
+              <button class="help" type="button" aria-label="什么是待复核" data-tip="缺少标题、公司或链接的职位归入待复核，默认收起；其他小问题不影响显示。"><svg class="i"><use href="#i-help" /></svg></button>
+              <span class="ai-dropped-toggle" id="ai-dropped-toggle" hidden><label class="switch"><input id="show-ai-dropped" type="checkbox" /><span class="track" aria-hidden="true"></span>显示不匹配</label><button class="help" type="button" aria-label="什么是不匹配" data-tip="AI 或筛选条件判为不匹配的职位。AI 只看标题、公司和简介，可能判错，因此默认收起、不删除；改过投递状态的职位始终显示。"><svg class="i"><use href="#i-help" /></svg></button></span>
+              <label class="switch" id="unavailable-toggle" hidden><input id="show-unavailable" type="checkbox" /><span class="track" aria-hidden="true"></span><span id="unavailable-count"></span>（含已截止）</label>
+              <button class="status-filter" id="status-filter" type="button" hidden></button>
+              <div class="tools-right">
+                <label class="btn btn-ghost csv-import-button"><svg class="i" aria-hidden="true"><use href="#i-upload" /></svg>导入 CSV / Excel<input id="jobs-csv-file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" /></label>
+                <a class="btn btn-ghost" id="import-audit-link" href="/api/workspaces/default/import-audit.csv" download hidden>导入记录</a>
+                <div class="btn-group" role="group" aria-label="导出">
+                  <a class="btn" href="/api/workspaces/default/export.xlsx" download><svg class="i" aria-hidden="true"><use href="#i-download" /></svg>导出 Excel</a>
+                  <a class="btn" href="/api/workspaces/default/export.csv" download aria-label="导出 CSV">CSV</a>
+                </div>
+                <button class="btn btn-outline" id="add-job-toggle" type="button" aria-expanded="false" aria-controls="manual-job-panel"><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>添加职位</button>
+              </div>
+            </div>
+            <div class="manual-panel" id="manual-job-panel" hidden>
+              <p class="manual-hint">添加朋友推荐、企业官网或其他渠道的职位。</p>
+              <form class="manual-form" id="manual-job-form">
+                <input name="title" required placeholder="职位名称" aria-label="职位名称" />
+                <input name="company" required placeholder="公司" aria-label="公司" />
+                <input name="location" placeholder="地点" aria-label="地点" />
+                <input name="url" type="url" placeholder="招聘页面网址 https://…" aria-label="招聘页面网址" />
+                <button class="btn btn-primary" type="submit">添加</button>
+              </form>
+            </div>
+            <div class="table-wrap">
+              <table class="job-table">
+                <colgroup>
+                  <col class="c-title" /><col class="c-company" /><col class="c-type" /><col class="c-source" /><col class="c-fit" /><col class="c-status" /><col class="c-toggle" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">职位</th>
+                    <th scope="col">公司</th>
+                    <th scope="col">类型<button class="help" type="button" aria-label="类型说明" data-tip="职位未注明类型时，按你搜索时选的类型显示（虚线框），请打开原帖确认。"><svg class="i"><use href="#i-help" /></svg></button></th>
+                    <th scope="col">来源</th>
+                    <th scope="col">匹配<button class="help" type="button" aria-label="匹配等级说明" data-tip="强匹配：职位名称或描述与目标岗位直接相符；较匹配：方向相关；可尝试：相关度较低。"><svg class="i"><use href="#i-help" /></svg></button></th>
+                    <th scope="col">状态</th>
+                    <th scope="col"><span class="sr-only">展开</span></th>
+                  </tr>
+                </thead>
+                <tbody id="jobs-body" class="job-ledger-list">
+                  <tr><td colspan="7" class="table-empty">还没有职位。可以开始搜索，或手动添加。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span id="job-quality-summary">共 0 个职位</span>
+              <span id="incremental-state">本机记录已自动保存</span>
+              <span class="foot-note"><svg class="i sm" aria-hidden="true"><use href="#i-info" /></svg>具体实习时长、出勤天数、开始日期和灵活安排仍需与雇主确认。</span>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

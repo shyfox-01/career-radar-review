@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>筛选评测标注</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --line:#e2e8f0; --ink:#141b2b; --ink2:#475569; --ink3:#94a3b8; --accent:#3559e6; --keep:#15803d; --keep-t:#dcfce7; --drop:#b91c1c; --drop-t:#fee2e2; --either:#a16207; --either-t:#fef3c7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  .progress { flex: 1; min-width: 160px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--accent); }
+  button, select, input { font: inherit; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 12px; color: var(--ink); }
+  button:hover { border-color: var(--ink3); }
+  button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { max-width: 920px; margin: 20px auto; padding: 0 16px 80px; display: grid; gap: 16px; }
+  .resume { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 6px; }
+  .resume-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .resume-head strong { flex: 1; }
+  .resume-sum { margin: 0; color: var(--accent); font-weight: 600; }
+  .resume pre { white-space: pre-wrap; margin: 0; font: inherit; color: var(--ink2); }
+  .resume.folded pre { display: none; }
+  .zh { display: grid; gap: 6px; }
+  .zh h3 { margin: 4px 0 0; font-size: 13px; color: var(--ink3); font-weight: 600; }
+  .zh ul { margin: 0; padding-left: 20px; }
+  .zh p { margin: 0; }
+  .notes { color: var(--either); }
+  .orig-title { color: var(--ink3); font-size: 13px; }
+  .orig-title a { color: inherit; }
+  details.orig summary { cursor: pointer; color: var(--ink2); }
+  details.orig .desc { margin-top: 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: var(--accent); }
+  .chip.muted { background: #f1f5f9; color: var(--ink2); }
+  .chip.warn { background: var(--either-t); color: var(--either); }
+  h2 { margin: 0; font-size: 18px; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  .meta { color: var(--ink2); }
+  .desc { white-space: pre-wrap; max-height: 300px; overflow: auto; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fbfdff; color: var(--ink2); }
+  .suggest { display: grid; gap: 6px; }
+  .s { display: flex; gap: 8px; align-items: baseline; }
+  .tag { flex: none; font-size: 12px; padding: 1px 8px; border-radius: 6px; font-weight: 600; }
+  .keep { background: var(--keep-t); color: var(--keep); }
+  .drop { background: var(--drop-t); color: var(--drop); }
+  .either { background: var(--either-t); color: var(--either); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .actions .big { padding: 10px 18px; font-weight: 600; }
+  .actions .big.keep.chosen { outline: 2px solid var(--keep); }
+  .actions .big.drop.chosen { outline: 2px solid var(--drop); }
+  .actions .big.either.chosen { outline: 2px solid var(--either); }
+  .actions input { flex: 1; min-width: 200px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .hint { color: var(--ink3); font-size: 12px; }
+  .empty { text-align: center; color: var(--ink2); padding: 60px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>筛选评测标注</h1>
+  <div class="progress" aria-hidden="true"><span id="bar" style="width:0"></span></div>
+  <span id="count">加载中…</span>
+  <select id="resume" aria-label="简历"></select>
+  <div role="group" aria-label="筛选">
+    <button data-view="pending" class="on">待确认</button>
+    <button data-view="done">已确认</button>
+    <button data-view="all">全部</button>
+  </div>
+  <button id="bulk" hidden></button>
+</header>
+<main>
+  <section class="resume" id="resume-box">
+    <div class="resume-head"><strong id="resume-name"></strong><span class="chip" id="resume-status"></span><button id="resume-lang" type="button">看英文原文</button><button id="resume-fold" type="button">收起简历</button></div>
+    <p class="resume-sum" id="resume-sum"></p>
+    <pre id="resume-text"></pre>
+  </section>
+  <div id="card"></div>
+  <p class="hint">快捷键：1 该留 · 2 不该留 · 3 都行 · ← 上一条 · → 下一条。判断标准：候选人值不值得在清单里看到这个职位；不看全职/实习、地点、薪资。中文是帮你快速阅读的摘要，拿不准时展开英文原文。</p>
+</main>
+<script>
+const NAMES = { keep: "该留", drop: "不该留", either: "都行" };
+const RESIDENCY = { citizen: "新加坡公民", pr: "新加坡永久居民（PR）" };
+const SURE = { high: "把握高", medium: "把握中", low: "把握低" };
+const LEVELS = {
+  "Fresh/entry level": "应届/入门",
+  "Non-executive": "非管理岗",
+  "Junior Executive": "初级执行",
+  Executive: "执行级",
+  "Senior Executive": "高级执行",
+  Professional: "专业人员",
+  Manager: "经理",
+  "Middle Management": "中层管理",
+  "Senior Management": "高层管理",
+};
+const TYPES = {
+  "Internship/Attachment": "实习",
+  "Full Time": "全职",
+  "Part Time": "兼职",
+  Contract: "合同",
+  Temporary: "临时",
+  Permanent: "长期",
+  Freelance: "自由职业",
+  "Flexi-work": "弹性工作",
+};
+const zhList = (values, names) => (values ?? []).map((value) => names[value] ?? value).join(" / ");
+// ?blind=1 hides the two readers' suggestions, so a person's answer can be compared with
+// them afterwards instead of following them.
+const BLIND = new URLSearchParams(location.search).has("blind");
+let data = null;
+let view = "pending";
+let resumeId = "";
+let index = 0;
+let resumeLang = "zh";
+let resumeFolded = false;
+
+const byId = (id) => document.getElementById(id);
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? "" : String(value));
+  }
+  node.append(...children.flat().filter((child) => child !== null && child !== undefined));
+  return node;
+}
+
+// Cases the readers disagreed on come first, then the ones either reader was unsure of.
+function rank(item) {
+  if (BLIND) return 0;
+  if (!item.draft?.agree) return 0;
+  if (!item.draft.sure) return 1;
+  return 2;
+}
+
+function visible() {
+  return data.cases
+    .filter((item) => item.resumeId === resumeId)
+    .filter((item) => (view === "pending" ? !item.label : view === "done" ? item.label : true))
+    .sort((a, b) => rank(a) - rank(b) || a.listing.title.localeCompare(b.listing.title));
+}
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+async function save(entries) {
+  const response = await fetch("/api/labels", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ entries }),
+  });
+  if (!response.ok) throw new Error((await response.json()).error ?? "保存失败");
+  for (const entry of entries) {
+    const item = data.cases.find((candidate) => candidate.id === entry.id);
+    item.label = entry.label;
+    if (entry.note !== undefined) item.note = entry.note;
+  }
+}
+
+async function choose(label) {
+  const list = visible();
+  const item = list[index];
+  if (!item) return;
+  await save([{ id: item.id, label, note: byId("note")?.value ?? "", blind: BLIND }]);
+  // In the pending view the answered case leaves the list, so the same index is the next one.
+  if (view !== "pending") index = Math.min(index + 1, list.length - 1);
+  render();
+}
+
+function suggestion(reader) {
+  return el(
+    "div",
+    { class: "s" },
+    el("span", { class: `tag ${reader.label}`, text: NAMES[reader.label] }),
+    el("span", { text: `${reader.reason}（${SURE[reader.confidence] ?? ""}）` }),
+  );
+}
+
+function render() {
+  const total = data.cases.length;
+  const done = data.cases.filter((item) => item.label).length;
+  byId("count").textContent = `已确认 ${done} / ${total}`;
+  byId("bar").style.width = `${(done / total) * 100}%`;
+  const resume = data.resumes.find((entry) => entry.id === resumeId);
+  byId("resume-name").textContent = resume?.name ?? "";
+  byId("resume-status").textContent = resume
+    ? `${RESIDENCY[resume.singaporeResidency] ?? resume.singaporeResidency}，这些职位都能申请`
+    : "";
+  byId("resume-sum").textContent = resume?.summaryZh ?? "";
+  byId("resume-text").textContent =
+    resumeLang === "zh" && resume?.textZh ? resume.textZh : (resume?.text ?? "");
+  byId("resume-lang").textContent = resumeLang === "zh" ? "看英文原文" : "看中文";
+  byId("resume-fold").textContent = resumeFolded ? "展开简历" : "收起简历";
+  byId("resume-box").classList.toggle("folded", resumeFolded);
+  const sure = data.cases.filter((item) => !item.label && item.draft?.sure && item.resumeId === resumeId);
+  const bulk = byId("bulk");
+  bulk.hidden = BLIND || !sure.length;
+  bulk.textContent = `确认这份简历里两位一致且都有把握的 ${sure.length} 条`;
+
+  const list = visible();
+  index = Math.max(0, Math.min(index, list.length - 1));
+  const item = list[index];
+  const card = byId("card");
+  if (!item) {
+    card.replaceChildren(el("div", { class: "card empty", text: view === "pending" ? "这份简历已经全部确认。" : "没有内容。" }));
+    return;
+  }
+  const { listing, draft, zh } = item;
+  const points = (title, list) =>
+    list?.length ? [el("h3", { text: title }), el("ul", {}, list.map((text) => el("li", { text })))] : [];
+  const original = [
+    listing.skills?.length ? el("div", { class: "meta", text: `技能：${listing.skills.join("、")}` }) : null,
+    el("div", { class: "desc", text: listing.description || "（没有描述）" }),
+  ];
+  const href = safeUrl(listing.url);
+  const meta = [
+    zhList(listing.positionLevels, LEVELS),
+    Number.isFinite(listing.minimumYearsExperience) ? `最低 ${listing.minimumYearsExperience} 年经验` : "未写年限",
+    zhList(listing.employmentTypes, TYPES),
+  ].filter(Boolean).join(" · ");
+  const chosen = (label) => `big ${label}${item.label === label ? " chosen" : ""}`;
+  card.replaceChildren(
+    el(
+      "article",
+      { class: "card" },
+      el(
+        "div",
+        { class: "chips" },
+        el("span", { class: "chip", text: `${index + 1} / ${list.length}` }),
+        el("span", { class: item.own ? "chip" : "chip muted", text: item.own ? "这份简历自己的搜索结果" : "对照：另一方向的搜索结果" }),
+        !BLIND && draft && !draft.agree ? el("span", { class: "chip warn", text: "两位意见不一致" }) : null,
+        item.label ? el("span", { class: `chip ${item.label}`, text: `已确认：${NAMES[item.label]}` }) : null,
+      ),
+      el("h2", { text: zh?.title || listing.title }),
+      el(
+        "div",
+        { class: "orig-title" },
+        href ? el("a", { href, target: "_blank", rel: "noopener noreferrer", text: listing.title }) : listing.title,
+      ),
+      el("div", { class: "meta", text: `${listing.company} · ${meta}` }),
+      ...(zh
+        ? [
+            el(
+              "div",
+              { class: "zh" },
+              zh.about ? el("p", { text: zh.about }) : null,
+              ...points("职责", zh.duties),
+              ...points("要求", zh.requirements),
+              zh.notes ? el("p", { class: "notes", text: `留意：${zh.notes}` }) : null,
+            ),
+            el("details", { class: "orig" }, el("summary", { text: "英文原文" }), ...original),
+          ]
+        : original),
+      BLIND ? null : el("div", { class: "suggest" }, el("strong", { text: "建议" }), ...(draft?.readers ?? []).map(suggestion)),
+      el(
+        "div",
+        { class: "actions" },
+        el("button", { class: chosen("keep"), onclick: () => choose("keep"), text: "1 该留" }),
+        el("button", { class: chosen("drop"), onclick: () => choose("drop"), text: "2 不该留" }),
+        el("button", { class: chosen("either"), onclick: () => choose("either"), text: "3 都行" }),
+        el("input", { id: "note", placeholder: "备注（可选）", value: item.note ?? "" }),
+      ),
+      el(
+        "div",
+        { class: "actions" },
+        el("button", { onclick: () => { index -= 1; render(); }, text: "← 上一条" }),
+        el("button", { onclick: () => { index += 1; render(); }, text: "下一条 →" }),
+        item.label ? el("button", { onclick: async () => { await save([{ id: item.id, label: null }]); render(); }, text: "撤销确认" }) : null,
+      ),
+    ),
+  );
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+  if (event.key === "1") choose("keep");
+  else if (event.key === "2") choose("drop");
+  else if (event.key === "3") choose("either");
+  else if (event.key === "ArrowLeft") { index -= 1; render(); }
+  else if (event.key === "ArrowRight") { index += 1; render(); }
+});
+
+for (const button of document.querySelectorAll("[data-view]"))
+  button.addEventListener("click", () => {
+    view = button.dataset.view;
+    index = 0;
+    for (const other of document.querySelectorAll("[data-view]")) other.classList.toggle("on", other === button);
+    render();
+  });
+
+byId("bulk").addEventListener("click", async () => {
+  const sure = data.cases.filter((item) => !item.label && item.draft?.sure && item.resumeId === resumeId);
+  if (!sure.length || !confirm(`把这 ${sure.length} 条按建议确认？之后仍可在"已确认"里逐条修改。`)) return;
+  await save(sure.map((item) => ({ id: item.id, label: item.draft.label })));
+  index = 0;
+  render();
+});
+
+byId("resume-lang").addEventListener("click", () => {
+  resumeLang = resumeLang === "zh" ? "en" : "zh";
+  render();
+});
+
+byId("resume-fold").addEventListener("click", () => {
+  resumeFolded = !resumeFolded;
+  render();
+});
+
+byId("resume").addEventListener("change", (event) => {
+  resumeId = event.currentTarget.value;
+  index = 0;
+  render();
+});
+
+fetch("/api/cases")
+  .then((response) => response.json())
+  .then((value) => {
+    data = value;
+    resumeId = data.resumes[0]?.id ?? "";
+    byId("resume").replaceChildren(...data.resumes.map((resume) => new Option(resume.name, resume.id)));
+    render();
+  })
+  .catch((error) => {
+    byId("card").textContent = `加载失败：${error.message}`;
+  });
+</script>
+</body>
+</html>

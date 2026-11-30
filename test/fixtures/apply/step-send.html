@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Application fixture</title></head>
+<body>
+<h1>Application</h1><h2 id="step">Your details</h2>
+<form onsubmit="event.preventDefault()">
+  <section id="one">
+    <label for="name">Full name</label><input id="name" name="name">
+  </section>
+  <section id="two" hidden>
+    <label for="email">Email address</label><input id="email" name="email" type="email">
+  </section>
+  <button id="next" type="button">Next</button>
+  <button id="submit" type="button" hidden>Submit application</button>
+</form>
+<script>
+// Next sends this step to the site and shows the next one only once the site answered: no step
+// list says whether it is the last one.
+document.getElementById('next').onclick = async () => {
+  await fetch('/sent-step', { method: 'POST', body: JSON.stringify({ name: document.getElementById('name').value }) });
+  document.getElementById('one').hidden = true;
+  document.getElementById('two').hidden = false;
+  document.getElementById('step').textContent = 'Contact';
+  document.getElementById('next').hidden = true;
+  document.getElementById('submit').hidden = false;
+};
+document.getElementById('submit').onclick = () => {
+  location.href = '/runner-confirmation.html';
+};
+</script>
+</body></html>

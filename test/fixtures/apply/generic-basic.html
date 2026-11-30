@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invented basic application</title>
+<form id="application" onsubmit="event.preventDefault(); window.submits = (window.submits || 0) + 1">
+  <h1>Application</h1><p aria-current="step">Personal details</p>
+  <label for="full-name">Full name * (required)</label><input id="full-name" name="name" required maxlength="40" value="Example Applicant">
+  <label for="email">Email</label><input id="email" type="email" required>
+  <label for="dial-code">Country code</label><select id="dial-code"><option value="">Choose</option><option value="sg">+65</option><option value="cn">+86</option></select>
+  <label for="phone">Phone</label><input id="phone" type="tel">
+  <label for="department">Department</label><select id="department"><option value="">Choose</option><option value="research">Research</option><option value="ops">Operations</option></select>
+  <fieldset><legend>Need sponsorship? *</legend><label><input type="radio" name="sponsor" value="y" required>Yes</label><label><input type="radio" name="sponsor" value="n">No</label></fieldset>
+  <label><input id="contact" type="checkbox">Contact me about updates</label>
+  <label for="summary">Summary</label><textarea id="summary" maxlength="200"></textarea>
+  <label for="start">Start date</label><input id="start" type="date">
+  <label for="graduation">Graduation month</label><input id="graduation" type="month">
+  <label for="years">Years of experience</label><input id="years" type="number">
+  <div class="error-message" role="alert">Email is required</div>
+  <button type="button" onclick="window.nextClicks = (window.nextClicks || 0) + 1">Next</button>
+  <button type="submit">Submit application</button>
+</form>
+<button type="button" hidden>下一步</button>
+<script>window.submits = 0; window.nextClicks = 0;</script>
+</html>

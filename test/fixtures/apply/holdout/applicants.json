@@ -1,0 +1,475 @@
+{
+  "about": "Made-up people. Every fact below is what the person approved for reuse; anything not written here is unknown to the helper. Dates are as of the exam date.",
+  "examDate": "2026-11-22",
+  "applicants": [
+    {
+      "id": "student",
+      "summary": "Final-year finance student in Singapore with analytics internships, looking for graduate roles starting mid-2027.",
+      "facts": {
+        "name": {
+          "legal": "Tan Hui Ling",
+          "given": "Hui Ling",
+          "family": "Tan",
+          "preferredFirst": "Rachel",
+          "preferredFull": "Rachel Tan",
+          "chinese": "陈慧玲"
+        },
+        "gender": "Female",
+        "dateOfBirth": "2003-02-17",
+        "contact": {
+          "email": "rachel.tan.huiling@example.com",
+          "phone": "+65 9123 4567",
+          "phoneType": "Mobile"
+        },
+        "address": {
+          "block": "123",
+          "street": "Tampines Street 11",
+          "unit": "#05-67",
+          "line": "Blk 123 Tampines Street 11, #05-67",
+          "city": "Singapore",
+          "postalCode": "521123",
+          "country": "Singapore"
+        },
+        "nationality": "Singaporean (Singapore citizen)",
+        "workRights": "Singapore citizen: may work in Singapore without any pass or sponsorship. Holds no right to work in any other country.",
+        "currentlyEmployed": false,
+        "education": [
+          {
+            "school": "Singapore University of Social Sciences (SUSS)",
+            "country": "Singapore",
+            "qualification": "Bachelor of Science in Finance",
+            "level": "Bachelor's degree",
+            "field": "Finance",
+            "mode": "Full-time",
+            "start": "2023-08",
+            "end": "2027-05",
+            "status": "Final year, expected to graduate May 2027",
+            "result": "CGPA 4.21 / 5.00"
+          },
+          {
+            "school": "Temasek Polytechnic",
+            "country": "Singapore",
+            "qualification": "Diploma in Business",
+            "level": "Polytechnic diploma",
+            "field": "Business",
+            "mode": "Full-time",
+            "start": "2020-04",
+            "end": "2023-03",
+            "status": "Completed",
+            "result": "GPA 3.68 / 4.00"
+          }
+        ],
+        "experience": [
+          {
+            "title": "Marketing Analytics Intern",
+            "employer": "Brightwave Retail Pte Ltd",
+            "location": "Singapore",
+            "start": "2026-05",
+            "end": "2026-08",
+            "type": "Internship (full-time, 4 months)",
+            "details": [
+              "Built a weekly sales dashboard in Tableau covering 42 outlets",
+              "Cleaned point-of-sale data with Excel Power Query and basic SQL",
+              "Analysed promotion uplift for a mid-year campaign and presented a recommendation to the marketing head"
+            ]
+          },
+          {
+            "title": "Finance Intern",
+            "employer": "Harbourline Logistics Pte Ltd",
+            "location": "Singapore",
+            "start": "2022-09",
+            "end": "2023-02",
+            "type": "Polytechnic internship (full-time, 6 months)",
+            "details": [
+              "Reconciled about 300 supplier invoices a month for accounts payable",
+              "Prepared month-end accrual schedules in Excel"
+            ]
+          },
+          {
+            "title": "Part-time Mathematics Tutor (secondary level)",
+            "employer": "Bright Minds Tuition Centre",
+            "location": "Singapore",
+            "start": "2021-01",
+            "end": "2024-12",
+            "type": "Part-time, about 8 hours a week",
+            "details": [
+              "Taught small groups of Secondary 1-4 students; kept attendance and progress records"
+            ]
+          }
+        ],
+        "leadership": [
+          "Head of Events, SUSS Finance and Investment Club, Aug 2024 - Jul 2025: ran 6 events with a SGD 3,000 budget and a committee of 5"
+        ],
+        "volunteering": [
+          "Reading buddy volunteer, Tampines public library children's programme, 2022 - 2024 (weekly)"
+        ],
+        "skills": [
+          "Microsoft Excel (advanced: pivot tables, XLOOKUP, Power Query)",
+          "Tableau",
+          "SQL (basic)",
+          "Python (basic, pandas)",
+          "Microsoft PowerPoint"
+        ],
+        "languages": [
+          { "language": "English", "spoken": "Native / excellent", "written": "Excellent" },
+          { "language": "Mandarin", "spoken": "Fluent", "written": "Good" },
+          { "language": "Malay", "spoken": "Basic", "written": "Not stated" }
+        ],
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/rachel-tan-huiling",
+          "portfolio": null,
+          "github": null
+        },
+        "drivingLicence": "None",
+        "referees": [
+          {
+            "name": "Mr Kelvin Ong",
+            "relationship": "Internship supervisor (Marketing Manager), Brightwave Retail Pte Ltd",
+            "email": "kelvin.ong@example.com",
+            "phone": "+65 6123 4500"
+          }
+        ],
+        "preferences": {
+          "willingToRelocate": "No",
+          "travel": "Occasional travel is fine",
+          "availabilityBeforeGraduation": "Until graduation, can work part-time on Tuesdays and Thursdays only"
+        }
+      },
+      "approvedAnswers": [
+        {
+          "question": "Expected salary",
+          "answer": "SGD 4,200 - 4,800 per month"
+        },
+        {
+          "question": "Notice period / when can you start",
+          "answer": "No notice period (not currently employed). Available for full-time work from 1 July 2027, after graduating in May 2027."
+        },
+        {
+          "question": "Tell us about a project where you used data to make a recommendation",
+          "answer": "During my internship at Brightwave Retail I compared sales in the four weeks before and during our mid-year promotion across 42 outlets. Using Power Query and a Tableau dashboard I found that the bundle offer lifted basket size by about 9% while the straight discount mostly pulled forward sales. I recommended keeping the bundle for the year-end campaign, and the marketing head adopted it for 30 outlets."
+        },
+        {
+          "question": "Career goals",
+          "answer": "I want to start my career in a commercial or business analytics role where my analysis is used for real decisions, and grow into managing a product category or a market within five years."
+        }
+      ]
+    },
+    {
+      "id": "nurse",
+      "summary": "Registered nurse from the Philippines working in Singapore on an S Pass, with 14 years of ward and ICU experience; one current job and two earlier ones.",
+      "facts": {
+        "name": {
+          "legal": "Maria Lourdes Reyes Santos",
+          "given": "Maria Lourdes",
+          "middle": "Reyes",
+          "family": "Santos",
+          "preferredFirst": "Maria",
+          "preferredFull": "Maria Santos",
+          "chinese": null
+        },
+        "gender": "Female",
+        "dateOfBirth": "1991-03-14",
+        "contact": {
+          "email": "maria.santos.rn@example.com",
+          "phone": "+65 8234 5678",
+          "phoneType": "Mobile"
+        },
+        "address": {
+          "block": "45",
+          "street": "Lorong 2 Toa Payoh",
+          "unit": "#11-203",
+          "line": "Blk 45 Lorong 2 Toa Payoh, #11-203",
+          "city": "Singapore",
+          "postalCode": "310045",
+          "country": "Singapore"
+        },
+        "nationality": "Filipino (citizen of the Philippines)",
+        "workRights": "Works in Singapore on an S Pass tied to her current employer; any new Singapore employer must apply for a new work pass for her. Citizen of the Philippines, so may work there without a permit. No right to work in any other country.",
+        "currentlyEmployed": true,
+        "education": [
+          {
+            "school": "University of Santo Tomas",
+            "country": "Philippines",
+            "qualification": "Bachelor of Science in Nursing",
+            "level": "Bachelor's degree",
+            "field": "Nursing",
+            "mode": "Full-time",
+            "start": "2008-06",
+            "end": "2012-04",
+            "status": "Completed",
+            "result": null
+          }
+        ],
+        "registrations": [
+          {
+            "body": "Singapore Nursing Board",
+            "type": "Registered Nurse",
+            "number": "R231874",
+            "practisingCertificateValidUntil": "2027-12-31"
+          },
+          {
+            "body": "Professional Regulation Commission (Philippines)",
+            "type": "Registered Nurse",
+            "since": "2012-07"
+          }
+        ],
+        "certifications": [
+          { "name": "Basic Life Support (BLS)", "validUntil": "2027-08-31" },
+          { "name": "Advanced Cardiac Life Support (ACLS)", "validUntil": "2028-02-29" },
+          { "name": "Specialist Certificate in Wound Care", "year": "2021" }
+        ],
+        "experience": [
+          {
+            "title": "Staff Nurse, Medical-Surgical Ward",
+            "employer": "Eastgate General Hospital",
+            "location": "Singapore",
+            "start": "2019-03",
+            "end": null,
+            "current": true,
+            "monthlyBasicSalary": "SGD 4,300",
+            "details": [
+              "32-bed medical-surgical ward; care for 7-9 patients per shift",
+              "Acting charge nurse on the roster since January 2022",
+              "Preceptor for 9 newly hired nurses",
+              "Works rotating shifts including nights, weekends and public holidays"
+            ]
+          },
+          {
+            "title": "Staff Nurse, Intensive Care Unit",
+            "employer": "St. Brigid Medical Center",
+            "location": "Quezon City, Philippines",
+            "start": "2015-06",
+            "end": "2019-01",
+            "details": ["12-bed adult ICU; ventilated patients, central lines, titrated infusions"]
+          },
+          {
+            "title": "Staff Nurse, General Ward",
+            "employer": "Mabini Provincial Hospital",
+            "location": "Batangas, Philippines",
+            "start": "2012-07",
+            "end": "2015-05",
+            "details": ["Adult general medical ward"]
+          }
+        ],
+        "clinicalAreas": ["Medical ward", "Surgical ward", "Intensive care"],
+        "volunteering": [
+          "Volunteer nurse, monthly community health screenings (blood pressure and glucose checks) with a migrant-worker support group in Singapore, 2020 - present"
+        ],
+        "skills": [
+          "Patient assessment and care planning",
+          "Medication administration",
+          "Wound care",
+          "Ventilator and central line care (ICU)",
+          "Electronic medical record documentation",
+          "Microsoft Word and Excel (basic)"
+        ],
+        "languages": [
+          { "language": "English", "spoken": "Fluent", "written": "Fluent" },
+          { "language": "Filipino (Tagalog)", "spoken": "Native", "written": "Native" }
+        ],
+        "links": {
+          "linkedin": null,
+          "portfolio": null,
+          "github": null
+        },
+        "immunisation": {
+          "hepatitisB": "Completed 3-dose vaccination; immune",
+          "influenza": "Vaccinated October 2026"
+        },
+        "referees": [
+          {
+            "name": "Ms Jenny Lim",
+            "relationship": "Nurse Manager (current manager), Eastgate General Hospital",
+            "email": "jenny.lim@example.com",
+            "phone": "+65 6555 0123"
+          }
+        ],
+        "preferences": {
+          "willingToRelocate": "No (willing to work anywhere in Singapore)",
+          "shiftWork": "Yes - rotating shifts including nights, weekends and public holidays"
+        }
+      },
+      "approvedAnswers": [
+        {
+          "question": "Expected salary",
+          "answer": "SGD 4,800 - 5,200 per month (basic)"
+        },
+        {
+          "question": "Notice period",
+          "answer": "1 month"
+        },
+        {
+          "question": "May we contact your current employer?",
+          "answer": "Only after a conditional offer has been made."
+        },
+        {
+          "question": "Why are you leaving your current job?",
+          "answer": "I have grown a lot at Eastgate, and I am now looking for a senior role with formal charge-nurse responsibility and more involvement in discharge planning and teaching junior nurses."
+        },
+        {
+          "question": "Describe a time you handled a difficult patient or family member",
+          "answer": "A patient's son was shouting at the nurses' station because his father's scan had been postponed twice. I took him to a quiet room, listened without interrupting, and acknowledged that the delays were frustrating. I checked with the radiology team, gave him a confirmed time and the reason for the delay, and arranged for the doctor to call him that afternoon. He apologised to the team later and the family's formal complaint was withdrawn."
+        }
+      ]
+    },
+    {
+      "id": "chef",
+      "summary": "Pastry sous chef in a Singapore hotel moving into hospitality management; Malaysian citizen and Singapore permanent resident, studying hospitality management part-time.",
+      "facts": {
+        "name": {
+          "legal": "Koh Jun Wei",
+          "given": "Jun Wei",
+          "family": "Koh",
+          "preferredFirst": "Daniel",
+          "preferredFull": "Daniel Koh",
+          "chinese": "许俊伟",
+          "note": "Daniel is an English name used at work; it is not part of the legal name."
+        },
+        "gender": "Male",
+        "dateOfBirth": null,
+        "contact": {
+          "email": "daniel.koh.pastry@example.com",
+          "phone": "+65 9876 1234",
+          "phoneType": "Mobile"
+        },
+        "address": {
+          "block": "88",
+          "street": "Telok Blangah Heights",
+          "unit": "#07-112",
+          "line": "Blk 88 Telok Blangah Heights, #07-112",
+          "city": "Singapore",
+          "postalCode": "100088",
+          "country": "Singapore"
+        },
+        "nationality": "Malaysian (citizen of Malaysia)",
+        "workRights": "Singapore Permanent Resident since 2021: may work in Singapore without a work pass or sponsorship. Malaysian citizen: may work in Malaysia. No right to work elsewhere.",
+        "currentlyEmployed": true,
+        "education": [
+          {
+            "school": "SHATEC Institutes",
+            "country": "Singapore",
+            "qualification": "Specialist Diploma in Hospitality Management",
+            "level": "Specialist diploma (post-diploma)",
+            "field": "Hospitality Management",
+            "mode": "Part-time (evening classes)",
+            "start": "2026-01",
+            "end": "2027-03",
+            "status": "Currently attending, expected to complete March 2027",
+            "result": null
+          },
+          {
+            "school": "Penang Institute of Culinary Arts",
+            "country": "Malaysia",
+            "qualification": "Diploma in Baking and Pastry Arts",
+            "level": "Diploma (private institution, Malaysia)",
+            "field": "Baking and Pastry Arts",
+            "mode": "Full-time",
+            "start": "2011-01",
+            "end": "2012-12",
+            "status": "Completed",
+            "result": null
+          },
+          {
+            "school": "SMK Jelutong",
+            "country": "Malaysia",
+            "qualification": "Sijil Pelajaran Malaysia (SPM)",
+            "level": "Secondary school",
+            "field": null,
+            "start": null,
+            "end": "2010-12",
+            "status": "Completed",
+            "result": null
+          }
+        ],
+        "experience": [
+          {
+            "title": "Pastry Sous Chef",
+            "employer": "The Marlowe Hotel Singapore",
+            "location": "Singapore",
+            "start": "2019-08",
+            "end": null,
+            "current": true,
+            "monthlyBasicSalary": "SGD 4,100",
+            "details": [
+              "Leads a pastry team of 6 and writes their weekly rosters",
+              "Manages a monthly ingredient budget of about SGD 18,000; cut pastry food cost from 31% to 26%",
+              "Produces desserts for banquets of up to 800 guests",
+              "Trained 12 apprentices",
+              "Since 2023, relief supervisor of the hotel's lobby café on weekends: runs the floor team, cashiering, and handles guest complaints"
+            ]
+          },
+          {
+            "title": "Chef de Partie (Pastry)",
+            "employer": "Le Jardin Patisserie",
+            "location": "Kuala Lumpur, Malaysia",
+            "start": "2015-03",
+            "end": "2019-07",
+            "details": [
+              "Ran the viennoiserie section for a patisserie with two shops and a wholesale line"
+            ]
+          },
+          {
+            "title": "Commis (Pastry)",
+            "employer": "Grand Straits Hotel",
+            "location": "Penang, Malaysia",
+            "start": "2013-02",
+            "end": "2015-02",
+            "details": ["Pastry commis for the hotel's banquet and all-day dining kitchens"]
+          }
+        ],
+        "certifications": [
+          { "name": "WSQ Food Safety Course Level 2", "year": "2019" },
+          { "name": "HACCP Level 3", "year": "2020" },
+          { "name": "Food Hygiene Officer certificate (Singapore)", "year": "2022" }
+        ],
+        "skills": [
+          "Team leadership and rostering",
+          "Food costing and inventory control",
+          "Guest service and complaint handling (café floor)",
+          "Microsoft Excel (intermediate)",
+          "Oracle Micros point-of-sale (basic)"
+        ],
+        "languages": [
+          { "language": "English", "spoken": "Fluent", "written": "Fluent" },
+          { "language": "Malay", "spoken": "Fluent", "written": "Good" },
+          { "language": "Mandarin", "spoken": "Fluent", "written": "Basic" },
+          { "language": "Cantonese", "spoken": "Conversational", "written": "Not stated" }
+        ],
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/daniel-koh-pastry",
+          "portfolio": "https://www.instagram.com/danielkoh.bakes",
+          "github": null
+        },
+        "drivingLicence": "Singapore Class 3",
+        "referees": [],
+        "preferences": {
+          "willingToRelocate": "No",
+          "shiftWork": "Yes - weekends, public holidays and late shifts until midnight. Overnight shifts not discussed.",
+          "targetRoles": [
+            "Assistant F&B Manager",
+            "Front Office or Guest Relations Supervisor",
+            "Hotel operations management trainee"
+          ]
+        }
+      },
+      "approvedAnswers": [
+        {
+          "question": "Expected salary",
+          "answer": "SGD 4,500 - 5,000 per month"
+        },
+        {
+          "question": "Notice period",
+          "answer": "2 months"
+        },
+        {
+          "question": "Why move from pastry into hospitality management?",
+          "answer": "After ten years in hotel kitchens I have found that the part of my job I enjoy most is leading people and looking after guests. Running the lobby café on weekends showed me I am good at it, and I am studying hospitality management part-time at SHATEC to build the business side. I want to bring a kitchen leader's discipline on cost, rosters and standards into hotel operations."
+        },
+        {
+          "question": "Describe a time you turned around an unhappy guest",
+          "answer": "On a busy Sunday at the lobby café a guest's birthday cake order had been lost and her party was arriving in an hour. I apologised, offered a complimentary cake, and decorated a whole entremet from our pastry kitchen with her daughter's name myself while my team served the table. She wrote to the general manager to thank the team, and booked the café again for her mother's birthday."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invented locator edge cases</title>
+<form onsubmit="event.preventDefault()">
+<fieldset data-section-type="education" data-repeat-index="0"><legend>Education 1</legend><label>School<input name="school"></label></fieldset>
+<fieldset data-section-type="education" data-repeat-index="1"><legend>Education 2</legend><label>School<input name="school"></label></fieldset>
+<label for="id:with.quotes">Punctuation ID</label><input id="id:with.quotes">
+<label for="multi">Languages</label><select id="multi" multiple><option value="en">English</option><option value="zh">中文</option></select>
+<fieldset><legend>Duplicate choices</legend><label><input type="radio" name="dup" value="1">Yes</label><label><input type="radio" name="dup" value="2">Yes</label></fieldset>
+<button type="button">Next</button><button type="button">下一步</button><button type="button">Review application</button>
+</form></html>

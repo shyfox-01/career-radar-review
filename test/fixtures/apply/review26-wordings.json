@@ -1,0 +1,672 @@
+[
+  {
+    "n": 12,
+    "question": "本人聲明上述資料均屬真實及正確"
+  },
+  {
+    "n": 12,
+    "question": "婚姻狀況"
+  },
+  {
+    "n": 12,
+    "question": "你是否曾被法庭定罪？"
+  },
+  {
+    "n": 12,
+    "question": "是否曾被法院定罪"
+  },
+  {
+    "n": 12,
+    "question": "是否曾被判刑"
+  },
+  {
+    "n": 12,
+    "question": "是否曾被开除或辞退"
+  },
+  {
+    "n": 12,
+    "question": "护士执业证书是否曾被吊销"
+  },
+  {
+    "n": 13,
+    "question": "I have read and understood the PDPA notice"
+  },
+  {
+    "n": 13,
+    "question": "I have read and understood the Personal Information Collection Statement"
+  },
+  {
+    "n": 13,
+    "question": "By ticking this box, I agree that the company may collect, use and disclose my personal data"
+  },
+  {
+    "n": 13,
+    "question": "All information provided in this application is true and complete."
+  },
+  {
+    "n": 13,
+    "question": "I, the undersigned, declare that the above particulars are true"
+  },
+  {
+    "n": 13,
+    "question": "personal data"
+  },
+  {
+    "n": 13,
+    "question": "collect, use and disclose"
+  },
+  {
+    "n": 13,
+    "question": "I, the undersigned"
+  },
+  {
+    "n": 25,
+    "question": "Have you ever been arrested?"
+  },
+  {
+    "n": 25,
+    "question": "Do you have a police record?"
+  },
+  {
+    "n": 25,
+    "question": "Has any regulatory body ever taken action against you?"
+  },
+  {
+    "n": 25,
+    "question": "Are there any restrictions on your practising certificate?"
+  },
+  {
+    "n": 25,
+    "question": "Have you ever been barred from working with children or vulnerable adults?"
+  },
+  {
+    "n": 25,
+    "question": "Do you have any outstanding judgment debts?"
+  },
+  {
+    "n": 25,
+    "question": "是否有违法记录"
+  },
+  {
+    "n": 25,
+    "question": "是否曾被开除或辞退"
+  },
+  {
+    "n": 25,
+    "question": "是否被列入失信被执行人名单"
+  },
+  {
+    "n": 25,
+    "question": "是否与原单位存在竞业协议或保密协议"
+  },
+  {
+    "n": 25,
+    "question": "是否曾被吊销执业证书"
+  },
+  {
+    "n": 25,
+    "question": "是否受过行政处罚"
+  },
+  {
+    "n": 25,
+    "question": "I, the undersigned, declare that the above is true"
+  },
+  {
+    "n": 25,
+    "question": "I affirm that my answers are complete"
+  },
+  {
+    "n": 25,
+    "question": "I hereby verify that the information above is accurate"
+  },
+  {
+    "n": 25,
+    "question": "To the best of my knowledge, the information provided is true and complete"
+  },
+  {
+    "n": 25,
+    "question": "By checking this box I agree to the above"
+  },
+  {
+    "n": 25,
+    "question": "Applicant's Undertaking"
+  },
+  {
+    "n": 25,
+    "question": "申请人声明"
+  },
+  {
+    "n": 25,
+    "question": "我承诺以上内容无虚假"
+  },
+  {
+    "n": 25,
+    "question": "本人知悉如有虚假信息将被取消录用资格"
+  },
+  {
+    "n": 25,
+    "question": "诚信承诺"
+  },
+  {
+    "n": 25,
+    "question": "Sign here"
+  },
+  {
+    "n": 25,
+    "question": "Today's date"
+  },
+  {
+    "n": 25,
+    "question": "I agree to the processing of my personal data for recruitment purposes"
+  },
+  {
+    "n": 25,
+    "question": "May we contact your current employer?"
+  },
+  {
+    "n": 25,
+    "question": "Do you agree to a credit check?"
+  },
+  {
+    "n": 25,
+    "question": "Are you willing to undergo a drug test?"
+  },
+  {
+    "n": 25,
+    "question": "Share my profile with partner companies"
+  },
+  {
+    "n": 25,
+    "question": "我已阅读并知悉《个人信息保护声明》"
+  },
+  {
+    "n": 25,
+    "question": "是否愿意接受背景调查"
+  },
+  {
+    "n": 25,
+    "question": "我愿意加入人才储备库"
+  },
+  {
+    "n": 25,
+    "question": "Are you pregnant?"
+  },
+  {
+    "n": 25,
+    "question": "Are you currently taking any medication?"
+  },
+  {
+    "n": 25,
+    "question": "Do you have any physical or mental impairment?"
+  },
+  {
+    "n": 25,
+    "question": "Do you identify as transgender?"
+  },
+  {
+    "n": 25,
+    "question": "Religious affiliation"
+  },
+  {
+    "n": 25,
+    "question": "Are you Aboriginal or Torres Strait Islander?"
+  },
+  {
+    "n": 25,
+    "question": "Which of these best describes your sexuality?"
+  },
+  {
+    "n": 25,
+    "question": "是否有传染病"
+  },
+  {
+    "n": 25,
+    "question": "是否怀孕"
+  },
+  {
+    "n": 25,
+    "question": "政治面貌"
+  },
+  {
+    "n": 25,
+    "question": "婚育状况"
+  },
+  {
+    "n": 29,
+    "question": "Are you a current or former employee?"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在本单位工作"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在本行任职"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在本集团工作"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在本院工作"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在贵公司工作"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在贵司实习"
+  },
+  {
+    "n": 29,
+    "question": "是否在我行工作过"
+  },
+  {
+    "n": 29,
+    "question": "是否曾在我院实习"
+  },
+  {
+    "n": 29,
+    "question": "是否有家属在本院工作"
+  },
+  {
+    "n": 29,
+    "question": "是否为本行员工"
+  },
+  {
+    "n": 29,
+    "question": "是否为在职员工"
+  },
+  {
+    "n": 29,
+    "question": "是否曾投递过我们的职位"
+  },
+  {
+    "n": 29,
+    "question": "Have you previously been employed by Acme or its subsidiaries?"
+  },
+  {
+    "n": 29,
+    "question": "Have you previously worked at any of our hotels?"
+  },
+  {
+    "n": 29,
+    "question": "Did you complete an internship with our firm?"
+  },
+  {
+    "n": 29,
+    "question": "Are you an internal candidate?"
+  },
+  {
+    "n": 29,
+    "question": "Internal applicant?"
+  },
+  {
+    "n": 29,
+    "question": "Employee ID (if internal applicant)"
+  },
+  {
+    "n": 29,
+    "question": "Were you referred by an employee?"
+  },
+  {
+    "n": 29,
+    "question": "Name of the employee who referred you"
+  },
+  {
+    "n": 29,
+    "question": "内推人姓名"
+  },
+  {
+    "n": 29,
+    "question": "Referrer's email"
+  },
+  {
+    "n": 29,
+    "question": "Is this your first application to the Hospital?"
+  },
+  {
+    "n": 29,
+    "question": "Have you been interviewed by us in the last 6 months?"
+  },
+  {
+    "n": 29,
+    "question": "Do you hold shares in this company?"
+  },
+  {
+    "n": 29,
+    "question": "Are you a customer of the Bank?"
+  },
+  {
+    "n": 30,
+    "question": "What attracted you to this position?"
+  },
+  {
+    "n": 30,
+    "question": "What do you know about our company?"
+  },
+  {
+    "n": 30,
+    "question": "What excites you about working at our hospital?"
+  },
+  {
+    "n": 30,
+    "question": "What attracts you to our firm?"
+  },
+  {
+    "n": 30,
+    "question": "What makes you a good fit for this role?"
+  },
+  {
+    "n": 30,
+    "question": "Please explain your interest in this vacancy"
+  },
+  {
+    "n": 30,
+    "question": "Reason for applying"
+  },
+  {
+    "n": 30,
+    "question": "Which of our values resonates with you most?"
+  },
+  {
+    "n": 30,
+    "question": "你对本岗位的理解"
+  },
+  {
+    "n": 30,
+    "question": "请介绍你对我们公司的了解"
+  },
+  {
+    "n": 30,
+    "question": "你能为团队带来什么"
+  },
+  {
+    "n": 30,
+    "question": "申请动机"
+  },
+  {
+    "n": 30,
+    "question": "应聘理由"
+  },
+  {
+    "n": 30,
+    "question": "Who referred you?"
+  },
+  {
+    "n": 30,
+    "question": "Where did you find this job posting?"
+  },
+  {
+    "n": 30,
+    "question": "Preferred department"
+  },
+  {
+    "n": 30,
+    "question": "Which ward would you like to be posted to?"
+  },
+  {
+    "n": 30,
+    "question": "意向工作地点"
+  },
+  {
+    "n": 30,
+    "question": "第一志愿部门"
+  },
+  {
+    "n": 31,
+    "question": "是否需要办理工作签证"
+  },
+  {
+    "n": 31,
+    "question": "Are you legally eligible to work in this country?"
+  },
+  {
+    "n": 31,
+    "question": "Do you currently have the legal right to work in the location of this job?"
+  },
+  {
+    "n": 31,
+    "question": "Are you legally entitled to work in the country where this job is located?"
+  },
+  {
+    "n": 31,
+    "question": "Are you eligible to work without restrictions?"
+  },
+  {
+    "n": 31,
+    "question": "Do you require an Employment Pass?"
+  },
+  {
+    "n": 31,
+    "question": "Do you need an employer to sponsor you?"
+  },
+  {
+    "n": 31,
+    "question": "是否需要公司协助办理签证"
+  },
+  {
+    "n": 31,
+    "question": "是否拥有本地合法工作身份"
+  },
+  {
+    "n": 31,
+    "question": "是否可以合法在当地工作"
+  },
+  {
+    "n": 31,
+    "question": "Are you a local?"
+  },
+  {
+    "n": 31,
+    "question": "Are you a PR?"
+  },
+  {
+    "n": 31,
+    "question": "Do you hold a valid HKID?"
+  },
+  {
+    "n": 12,
+    "question": "性別"
+  },
+  {
+    "n": 29,
+    "question": "推荐码"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Equal Employment Opportunity"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Voluntary disclosure"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "U.S. Equal Employment Opportunity Commission"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Applicant's Undertaking"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Attestation"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Certification"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Authorization"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "By typing your name below you are signing this application"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "授权书"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Background Screening Authorization"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Applicant Certification"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Legal"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Disclosure"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "PDPA Notice"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Data Protection Notice"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Personal Information Collection Statement"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Talent Network"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "背景调查授权"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "确认书"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "免责条款"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "人才库"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "自愿填写"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "多元化调查"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Gender"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Sexual orientation"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Have you ever been convicted of an offence in a court of law?"
+  },
+  {
+    "n": 27,
+    "question": "Yes",
+    "context": "Do you have a medical condition requiring adjustments?"
+  },
+  {
+    "n": 26,
+    "question": "Which of the following best describes you?",
+    "sectionType": "voluntary",
+    "context": "Voluntary disclosure"
+  },
+  {
+    "n": 26,
+    "question": "Please select",
+    "sectionType": "voluntary",
+    "context": "Voluntary disclosure"
+  },
+  {
+    "n": 26,
+    "question": "Please select the option that best applies",
+    "sectionType": "voluntary",
+    "context": "Voluntary disclosure"
+  },
+  {
+    "n": 26,
+    "question": "Do you identify as transgender?",
+    "sectionType": "voluntary",
+    "context": "Voluntary disclosure"
+  },
+  {
+    "n": 27,
+    "question": "Yes, I agree",
+    "sectionType": "consent"
+  },
+  {
+    "n": 27,
+    "question": "I have read and agree",
+    "sectionType": "consent"
+  },
+  {
+    "n": 27,
+    "question": "本人已阅读并接受",
+    "sectionType": "consent"
+  },
+  {
+    "n": 27,
+    "question": "我接受",
+    "sectionType": "consent"
+  },
+  {
+    "n": 27,
+    "question": "Data Protection",
+    "sectionType": "consent"
+  },
+  {
+    "n": 27,
+    "question": "PDPA",
+    "sectionType": "consent"
+  },
+  {
+    "n": 27,
+    "question": "GDPR",
+    "sectionType": "consent"
+  }
+]

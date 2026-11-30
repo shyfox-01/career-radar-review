@@ -1,0 +1,6424 @@
+[
+  {
+    "id": "ai_engineer",
+    "family": "ai_engineering",
+    "title": "AI Engineer",
+    "zh": "AI工程师",
+    "aliases": ["ai engineer", "artificial intelligence engineer", "ai engineering"],
+    "keywords": [
+      "llm",
+      "rag",
+      "prompt engineering",
+      "ai agent",
+      "agentic",
+      "machine learning",
+      "python",
+      "人工智能",
+      "大语言模型"
+    ],
+    "stems": []
+  },
+  {
+    "id": "machine_learning_engineer",
+    "family": "ai_engineering",
+    "title": "Machine Learning Engineer",
+    "zh": "机器学习工程师",
+    "aliases": ["machine learning engineer", "ml engineer", "机器学习工程师"],
+    "keywords": [
+      "machine learning",
+      "deep learning",
+      "model training",
+      "pytorch",
+      "tensorflow",
+      "python",
+      "机器学习"
+    ],
+    "stems": []
+  },
+  {
+    "id": "applied_scientist",
+    "family": "research",
+    "title": "Applied Scientist",
+    "zh": "应用科学家",
+    "aliases": [
+      "applied scientist",
+      "research scientist",
+      "应用科学家",
+      "ai researcher",
+      "ai research scientist"
+    ],
+    "keywords": [
+      "machine learning",
+      "model evaluation",
+      "deep learning",
+      "nlp",
+      "computer vision",
+      "publication",
+      "科研"
+    ],
+    "stems": ["ai researcher", "ai research scientist"]
+  },
+  {
+    "id": "data_scientist",
+    "family": "data",
+    "title": "Data Scientist",
+    "zh": "数据科学家",
+    "aliases": ["data scientist", "数据科学家", "data science analyst"],
+    "keywords": [
+      "statistics",
+      "machine learning",
+      "feature engineering",
+      "prediction",
+      "python",
+      "sql",
+      "数据科学"
+    ],
+    "stems": [
+      "data science analyst",
+      "data science",
+      {
+        "stem": "scientist",
+        "fields": ["Information Technology"]
+      }
+    ]
+  },
+  {
+    "id": "data_engineer",
+    "family": "data",
+    "title": "Data Engineer",
+    "zh": "数据工程师",
+    "aliases": ["data engineer", "数据工程师", "data modeler", "databricks engineer"],
+    "keywords": [
+      "etl",
+      "data pipeline",
+      "data preprocessing",
+      "spark",
+      "data warehouse",
+      "python",
+      "sql",
+      "数据处理"
+    ],
+    "stems": ["data engineer graduate", "data modeler", "databricks engineer"]
+  },
+  {
+    "id": "analytics_engineer",
+    "family": "data",
+    "title": "Analytics Engineer",
+    "zh": "数据分析工程师",
+    "aliases": ["analytics engineer", "分析工程师"],
+    "keywords": ["data modeling", "dbt", "data warehouse", "sql", "business intelligence"],
+    "stems": []
+  },
+  {
+    "id": "data_analyst",
+    "family": "data",
+    "title": "Data Analyst",
+    "zh": "数据分析师",
+    "aliases": ["data analyst", "business data analyst", "数据分析师"],
+    "keywords": [
+      "analytics",
+      "data analysis",
+      "dashboard",
+      "excel",
+      "python",
+      "sql",
+      "tableau",
+      "power bi",
+      "数据分析"
+    ],
+    "stems": ["data analyst", "business intelligence analyst"]
+  },
+  {
+    "id": "software_engineer",
+    "family": "software",
+    "title": "Software Engineer",
+    "zh": "软件工程师",
+    "aliases": [
+      "software engineer",
+      "software developer",
+      "软件工程师",
+      "java developer",
+      "full stack developer"
+    ],
+    "keywords": ["software", "api", "unit testing", "python", "java", "git", "软件"],
+    "stems": [
+      "software engineer",
+      "java developer",
+      "software design engineer",
+      "full stack developer"
+    ]
+  },
+  {
+    "id": "backend_engineer",
+    "family": "software",
+    "title": "Backend Engineer",
+    "zh": "后端工程师",
+    "aliases": ["backend engineer", "backend developer", "后端工程师"],
+    "keywords": ["backend", "api", "database", "distributed systems", "python", "java", "后端"],
+    "stems": []
+  },
+  {
+    "id": "frontend_engineer",
+    "family": "software",
+    "title": "Frontend Engineer",
+    "zh": "前端工程师",
+    "aliases": ["frontend engineer", "frontend developer", "front-end developer", "前端工程师"],
+    "keywords": [
+      "frontend",
+      "front-end",
+      "react",
+      "vue",
+      "javascript",
+      "typescript",
+      "css",
+      "前端"
+    ],
+    "stems": []
+  },
+  {
+    "id": "qa_engineer",
+    "family": "software",
+    "title": "QA Engineer",
+    "zh": "测试工程师",
+    "aliases": [
+      "qa engineer",
+      "test engineer",
+      "software tester",
+      "测试工程师",
+      "uat tester",
+      "test analyst"
+    ],
+    "keywords": ["test automation", "selenium", "test cases", "regression testing", "测试"],
+    "stems": [
+      "uat tester",
+      "test analyst",
+      {
+        "stem": "quality engineer",
+        "fields": ["Information Technology"]
+      }
+    ]
+  },
+  {
+    "id": "it_support",
+    "family": "software",
+    "title": "IT Support Executive",
+    "zh": "IT支持专员",
+    "aliases": [
+      "it support",
+      "it executive",
+      "helpdesk",
+      "运维工程师",
+      "application support analyst",
+      "desktop engineer",
+      "technical support engineer"
+    ],
+    "keywords": [
+      "it support",
+      "helpdesk",
+      "troubleshooting",
+      "active directory",
+      "networking",
+      "运维"
+    ],
+    "stems": [
+      "it support engineer",
+      "it",
+      "it support",
+      "it engineer",
+      "it support technician",
+      "it helpdesk",
+      "it infrastructure & support engineer",
+      "application support",
+      "information technology",
+      "desktop engineer",
+      "technical support engineer",
+      "system support",
+      "application support analyst"
+    ]
+  },
+  {
+    "id": "cybersecurity_analyst",
+    "family": "software",
+    "title": "Cybersecurity Analyst",
+    "zh": "网络安全分析师",
+    "aliases": [
+      "cybersecurity analyst",
+      "security analyst",
+      "网络安全工程师",
+      "soc analyst",
+      "information security officer",
+      "cyber security analyst"
+    ],
+    "keywords": [
+      "cybersecurity",
+      "security operations",
+      "siem",
+      "penetration testing",
+      "vulnerability",
+      "网络安全"
+    ],
+    "stems": [
+      "it security",
+      "cybersecurity",
+      "security operations analyst",
+      "soc analyst",
+      "information security",
+      "vulnerability researcher",
+      "soc security analyst",
+      "cyber security incident responder",
+      "it security analyst",
+      {
+        "stem": "security operations",
+        "fields": ["Information Technology"]
+      }
+    ]
+  },
+  {
+    "id": "product_manager",
+    "family": "product",
+    "title": "Product Manager",
+    "zh": "产品经理",
+    "aliases": ["product manager", "product management", "产品经理"],
+    "keywords": [
+      "product",
+      "roadmap",
+      "requirements",
+      "user research",
+      "adoption",
+      "metrics",
+      "产品"
+    ],
+    "stems": ["product manager"]
+  },
+  {
+    "id": "technical_product_manager",
+    "family": "product",
+    "title": "Technical Product Manager",
+    "zh": "技术产品经理",
+    "aliases": [
+      "technical product manager",
+      "ai product manager",
+      "技术产品经理",
+      "ai产品经理",
+      "technical product owner"
+    ],
+    "keywords": ["product", "technical", "ai", "api", "requirements", "roadmap", "产品"],
+    "stems": ["technical product owner"]
+  },
+  {
+    "id": "business_analyst",
+    "family": "business",
+    "title": "Business Analyst",
+    "zh": "业务分析师",
+    "aliases": ["business analyst", "业务分析师", "商业分析师"],
+    "keywords": [
+      "business analysis",
+      "stakeholder",
+      "requirements",
+      "requirements gathering",
+      "process mapping",
+      "user stories",
+      "analytics",
+      "业务分析"
+    ],
+    "stems": ["business analyst"]
+  },
+  {
+    "id": "strategy_analyst",
+    "family": "business",
+    "title": "Strategy Analyst",
+    "zh": "战略分析师",
+    "aliases": ["strategy analyst", "strategy associate", "战略分析师"],
+    "keywords": [
+      "strategy",
+      "strategic planning",
+      "market research",
+      "competitive analysis",
+      "financial modeling",
+      "market entry",
+      "战略"
+    ],
+    "stems": ["strategic business planning", "business planning"]
+  },
+  {
+    "id": "consulting_analyst",
+    "family": "business",
+    "title": "Consulting Analyst",
+    "zh": "咨询分析师",
+    "aliases": [
+      "consulting analyst",
+      "business consultant",
+      "management consultant",
+      "associate consultant",
+      "咨询顾问"
+    ],
+    "keywords": [
+      "consulting",
+      "consultancy",
+      "client engagements",
+      "case competition",
+      "market entry",
+      "咨询"
+    ],
+    "stems": []
+  },
+  {
+    "id": "market_research_analyst",
+    "family": "business",
+    "title": "Market Research Analyst",
+    "zh": "市场调研分析师",
+    "aliases": [
+      "market research analyst",
+      "market research executive",
+      "consumer insights",
+      "市场调研"
+    ],
+    "keywords": [
+      "market research",
+      "consumer insights",
+      "survey",
+      "focus groups",
+      "competitor analysis",
+      "市场调研",
+      "调研"
+    ],
+    "stems": []
+  },
+  {
+    "id": "fintech_analyst",
+    "family": "fintech",
+    "title": "FinTech Analyst",
+    "zh": "金融科技",
+    "aliases": ["fintech analyst", "financial technology analyst", "金融科技"],
+    "keywords": ["fintech", "finance", "digital banking", "payments", "analytics", "金融科技"],
+    "stems": []
+  },
+  {
+    "id": "quantitative_analyst",
+    "family": "fintech",
+    "title": "Quantitative Analyst",
+    "zh": "量化分析师",
+    "aliases": ["quantitative analyst", "quant analyst", "量化分析师", "quantitative researcher"],
+    "keywords": ["quant", "portfolio", "trading", "time series", "statistics", "python", "量化"],
+    "stems": ["quantitative researcher"]
+  },
+  {
+    "id": "investment_analyst",
+    "family": "finance",
+    "title": "Investment Analyst",
+    "zh": "投资分析师",
+    "aliases": ["investment analyst", "research analyst", "投资分析师"],
+    "keywords": [
+      "investment",
+      "portfolio",
+      "valuation",
+      "financial modeling",
+      "equity research",
+      "投资"
+    ],
+    "stems": ["investment", "investment research analyst"]
+  },
+  {
+    "id": "risk_analyst",
+    "family": "risk",
+    "title": "Risk Analyst",
+    "zh": "风险分析师",
+    "aliases": ["risk analyst", "risk management", "风险分析师"],
+    "keywords": ["risk", "compliance", "credit", "fraud", "controls", "analytics", "风险"],
+    "stems": ["credit risk", "risk"]
+  },
+  {
+    "id": "financial_analyst",
+    "family": "finance",
+    "title": "Financial Analyst",
+    "zh": "财务分析师",
+    "aliases": [
+      "financial analyst",
+      "finance analyst",
+      "fp&a",
+      "财务分析师",
+      "corporate finance analyst"
+    ],
+    "keywords": [
+      "financial analysis",
+      "financial reporting",
+      "budgeting",
+      "forecasting",
+      "variance analysis",
+      "financial statements",
+      "财务分析",
+      "财务报表"
+    ],
+    "stems": ["corporate finance"]
+  },
+  {
+    "id": "accounts_executive",
+    "family": "accounting",
+    "title": "Accounts Executive",
+    "zh": "会计",
+    "aliases": [
+      "accounts executive",
+      "accountant",
+      "accounting executive",
+      "accounts assistant",
+      "会计",
+      "assistant accountant",
+      "cost accountant",
+      "bookkeeper",
+      "bookkeeping clerk",
+      "accounts clerk",
+      "accounting clerk",
+      "会计助理",
+      "记账员"
+    ],
+    "keywords": [
+      "accounting",
+      "accounts payable",
+      "accounts receivable",
+      "bookkeeping",
+      "reconciliation",
+      "general ledger",
+      "xero",
+      "quickbooks",
+      "记账"
+    ],
+    "stems": [
+      "accounts",
+      "accountant",
+      "finance",
+      "accounting",
+      "accounts receivable",
+      "accounts payable",
+      "accounting & finance operations",
+      {
+        "stem": "account",
+        "fields": [
+          "Financial Accounting & Reporting",
+          "Bookkeeping & Small Practice Accounting",
+          "Accounting / Auditing / Taxation"
+        ]
+      },
+      "finance & accounting",
+      "assistant accountant",
+      "accounting and finance",
+      "client accounting",
+      "cost accountant",
+      "finance associate",
+      "finance accounting",
+      "finance and accounting",
+      "accounting & operations",
+      "accounting analyst"
+    ]
+  },
+  {
+    "id": "audit_associate",
+    "family": "accounting",
+    "title": "Audit Associate",
+    "zh": "审计助理",
+    "aliases": [
+      "audit associate",
+      "audit assistant",
+      "auditor",
+      "审计助理",
+      "internal auditor",
+      "internal audit associate"
+    ],
+    "keywords": ["audit", "auditing", "assurance", "internal audit", "external audit", "审计"],
+    "stems": ["internal auditor", "internal audit"]
+  },
+  {
+    "id": "tax_associate",
+    "family": "accounting",
+    "title": "Tax Associate",
+    "zh": "税务专员",
+    "aliases": ["tax associate", "tax assistant", "tax executive", "税务专员"],
+    "keywords": ["tax", "taxation", "tax filing", "transfer pricing", "税务"],
+    "stems": []
+  },
+  {
+    "id": "marketing_executive",
+    "family": "marketing",
+    "title": "Marketing Executive",
+    "zh": "市场营销专员",
+    "aliases": [
+      "marketing executive",
+      "marketing specialist",
+      "marketing associate",
+      "marketing coordinator",
+      "市场专员",
+      "营销专员",
+      "marketing trainee",
+      "campaign marketing executive"
+    ],
+    "keywords": [
+      "marketing",
+      "campaign",
+      "promotion",
+      "promotional",
+      "go-to-market",
+      "市场营销",
+      "营销",
+      "推广"
+    ],
+    "stems": [
+      "marketing",
+      "marketing operations",
+      "marketing trainee",
+      "marketing management trainee",
+      "marketing crew",
+      "marketing campaign",
+      "business marketing",
+      "marketing excutive",
+      "advertising & promotions",
+      "field marketing",
+      "creative marketing",
+      "marketing specialists",
+      "campaign marketing",
+      "partner retail activation"
+    ]
+  },
+  {
+    "id": "digital_marketing_executive",
+    "family": "marketing",
+    "title": "Digital Marketing Executive",
+    "zh": "数字营销专员",
+    "aliases": [
+      "digital marketing executive",
+      "digital marketing specialist",
+      "digital marketing",
+      "数字营销"
+    ],
+    "keywords": [
+      "digital marketing",
+      "seo",
+      "sem",
+      "google ads",
+      "meta ads",
+      "paid social",
+      "performance marketing",
+      "email marketing",
+      "conversion",
+      "投放"
+    ],
+    "stems": ["digital marketing", "digital media marketing"]
+  },
+  {
+    "id": "social_media_executive",
+    "family": "marketing",
+    "title": "Social Media Executive",
+    "zh": "新媒体运营",
+    "aliases": [
+      "social media executive",
+      "social media specialist",
+      "social media marketing",
+      "新媒体运营",
+      "社交媒体运营",
+      "social media manager",
+      "social media content creator"
+    ],
+    "keywords": [
+      "social media",
+      "instagram",
+      "tiktok",
+      "douyin",
+      "xiaohongshu",
+      "wechat",
+      "weibo",
+      "followers",
+      "小红书",
+      "抖音",
+      "新媒体"
+    ],
+    "stems": [
+      "social media",
+      "social media marketing",
+      "social media manager",
+      "social media content creator",
+      "social media & content",
+      "social media & content marketing",
+      "social media creative",
+      "social media & content creator",
+      "social media operations",
+      "social media & creative",
+      "social media account manager",
+      "social media & content creation"
+    ]
+  },
+  {
+    "id": "content_marketing_executive",
+    "family": "marketing",
+    "title": "Content Marketing Executive",
+    "zh": "内容运营",
+    "aliases": [
+      "content marketing executive",
+      "content executive",
+      "content creator",
+      "content specialist",
+      "内容运营"
+    ],
+    "keywords": [
+      "content strategy",
+      "content",
+      "copywriting",
+      "copywriter",
+      "scriptwriting",
+      "storytelling",
+      "blog",
+      "文案",
+      "内容"
+    ],
+    "stems": ["content creator"]
+  },
+  {
+    "id": "growth_marketing_executive",
+    "family": "marketing",
+    "title": "Growth Marketing Executive",
+    "zh": "用户增长运营",
+    "aliases": ["growth marketing", "growth executive", "user growth", "增长运营", "用户增长"],
+    "keywords": [
+      "growth",
+      "user acquisition",
+      "retention",
+      "funnel",
+      "conversion",
+      "a/b testing",
+      "private domain",
+      "private-domain",
+      "私域",
+      "拉新"
+    ],
+    "stems": []
+  },
+  {
+    "id": "brand_executive",
+    "family": "marketing",
+    "title": "Brand Executive",
+    "zh": "品牌专员",
+    "aliases": ["brand executive", "brand marketing", "brand specialist", "品牌专员"],
+    "keywords": [
+      "brand",
+      "branding",
+      "brand awareness",
+      "brand-building",
+      "brand building",
+      "品牌"
+    ],
+    "stems": ["brand"]
+  },
+  {
+    "id": "communications_executive",
+    "family": "marketing",
+    "title": "Communications Executive",
+    "zh": "公关传播专员",
+    "aliases": [
+      "communications executive",
+      "corporate communications",
+      "public relations executive",
+      "pr executive",
+      "pr intern",
+      "公关专员",
+      "marketing communications executive",
+      "media relations executive"
+    ],
+    "keywords": [
+      "public relations",
+      "media relations",
+      "press release",
+      "communications",
+      "公关",
+      "传播"
+    ],
+    "stems": [
+      "public relations",
+      "assistant public relations",
+      "public relation",
+      "marketing communications",
+      "marketing & communications",
+      "marketing communication",
+      "media relations"
+    ]
+  },
+  {
+    "id": "event_executive",
+    "family": "marketing",
+    "title": "Event Executive",
+    "zh": "活动策划",
+    "aliases": [
+      "event executive",
+      "events executive",
+      "event coordinator",
+      "活动策划",
+      "活动执行",
+      "event planner",
+      "event crew",
+      "events crew"
+    ],
+    "keywords": ["event", "event planning", "exhibition", "roadshow", "活动"],
+    "stems": [
+      "events",
+      "events operations",
+      "event",
+      "events marketing",
+      "marketing & events",
+      "event crew",
+      "events & marketing",
+      "event marketing",
+      "events crew",
+      "fun events crew",
+      "event operations",
+      "event planner",
+      "event management",
+      "programme & events",
+      "events project",
+      "films & events",
+      "marketing & event",
+      "marketing and events",
+      "events engagement",
+      "events management",
+      "brand event",
+      "venue event services",
+      "marketing events",
+      "events trainee",
+      "events staff"
+    ]
+  },
+  {
+    "id": "ecommerce_executive",
+    "family": "marketing",
+    "title": "E-commerce Executive",
+    "zh": "电商运营",
+    "aliases": ["e-commerce executive", "ecommerce executive", "e-commerce specialist", "电商运营"],
+    "keywords": [
+      "e-commerce",
+      "ecommerce",
+      "shopee",
+      "lazada",
+      "tmall",
+      "taobao",
+      "online store",
+      "电商",
+      "淘宝",
+      "天猫"
+    ],
+    "stems": []
+  },
+  {
+    "id": "community_executive",
+    "family": "marketing",
+    "title": "Community Executive",
+    "zh": "社群运营",
+    "aliases": ["community executive", "community manager", "community specialist", "社群运营"],
+    "keywords": ["community", "community management", "community operations", "engagement", "社群"],
+    "stems": []
+  },
+  {
+    "id": "business_development_executive",
+    "family": "sales",
+    "title": "Business Development Executive",
+    "zh": "商务拓展专员",
+    "aliases": [
+      "business development executive",
+      "business development",
+      "bd executive",
+      "partnerships executive",
+      "商务拓展",
+      "immigration consultant"
+    ],
+    "keywords": [
+      "business development",
+      "partnership",
+      "lead generation",
+      "negotiation",
+      "proposal",
+      "client acquisition",
+      "pitching",
+      "商务谈判"
+    ],
+    "stems": ["business development", "immigration consultant"]
+  },
+  {
+    "id": "sales_executive",
+    "family": "sales",
+    "title": "Sales Executive",
+    "zh": "销售专员",
+    "aliases": [
+      "sales executive",
+      "sales associate",
+      "sales representative",
+      "inside sales",
+      "销售专员",
+      "销售代表",
+      "sales consultant",
+      "sales advisor"
+    ],
+    "keywords": ["sales", "selling", "revenue", "quota", "crm", "销售", "业绩"],
+    "stems": [
+      "sales",
+      "inside sales",
+      "sales consultant",
+      "sales advisor",
+      "investment consultant",
+      "gourmet consultant",
+      "logistics sales",
+      "business partner manager",
+      "advertising sales",
+      "car sales",
+      "sales executive/ sales",
+      "media sales"
+    ]
+  },
+  {
+    "id": "account_executive",
+    "family": "sales",
+    "title": "Account Executive",
+    "zh": "客户经理",
+    "aliases": [
+      "account executive",
+      "account manager",
+      "client relationship executive",
+      "客户经理",
+      "大客户经理",
+      "sales account executive"
+    ],
+    "keywords": [
+      "account management",
+      "key account",
+      "client relationship",
+      "client relationship management",
+      "client management",
+      "client",
+      "客户关系",
+      "大客户"
+    ],
+    "stems": [
+      "account manager",
+      "key account manager",
+      "sales account",
+      {
+        "stem": "account",
+        "fields": [
+          "Public Relations & Corporate Affairs",
+          "New Business Development",
+          "Insurance",
+          "Sales / Retail",
+          "Advertising / Media",
+          "Events / Promotions"
+        ]
+      },
+      "bank sales",
+      "key account sales"
+    ]
+  },
+  {
+    "id": "customer_success_executive",
+    "family": "sales",
+    "title": "Customer Success Executive",
+    "zh": "客户成功专员",
+    "aliases": ["customer success executive", "customer success specialist", "客户成功专员"],
+    "keywords": [
+      "customer success",
+      "customer onboarding",
+      "customer retention",
+      "renewal management",
+      "客户成功",
+      "客户续约"
+    ],
+    "stems": []
+  },
+  {
+    "id": "operations_analyst",
+    "family": "operations",
+    "title": "Operations Analyst",
+    "zh": "运营分析师",
+    "aliases": ["operations analyst", "运营分析师"],
+    "keywords": ["operations", "process improvement", "reporting", "sql", "analytics", "运营"],
+    "stems": []
+  },
+  {
+    "id": "operations_executive",
+    "family": "operations",
+    "title": "Operations Executive",
+    "zh": "运营专员",
+    "aliases": [
+      "operations executive",
+      "operations coordinator",
+      "operations associate",
+      "运营专员"
+    ],
+    "keywords": [
+      "operations",
+      "coordination",
+      "supplier",
+      "vendor",
+      "workflow",
+      "daily operations",
+      "运营"
+    ],
+    "stems": ["operations", "business operations"]
+  },
+  {
+    "id": "project_coordinator",
+    "family": "operations",
+    "title": "Project Coordinator",
+    "zh": "项目协调专员",
+    "aliases": [
+      "project coordinator",
+      "project executive",
+      "project assistant",
+      "项目专员",
+      "项目助理",
+      "pmo officer",
+      "project administrator"
+    ],
+    "keywords": [
+      "project management",
+      "project coordination",
+      "project progress",
+      "milestone",
+      "timeline",
+      "cross-functional",
+      "stakeholder",
+      "项目管理"
+    ],
+    "stems": ["project", "project admin", "pmo", "project management", "project administrator"]
+  },
+  {
+    "id": "administrative_executive",
+    "family": "operations",
+    "title": "Administrative Executive",
+    "zh": "行政专员",
+    "aliases": [
+      "administrative executive",
+      "admin executive",
+      "administrative assistant",
+      "office administrator",
+      "executive assistant",
+      "行政专员",
+      "行政助理",
+      "office clerk",
+      "administrative clerk",
+      "site administrator",
+      "admin assistant",
+      "admin clerk",
+      "office assistant",
+      "行政文员"
+    ],
+    "keywords": [
+      "administration",
+      "administrative",
+      "documentation",
+      "scheduling",
+      "invoicing",
+      "office management",
+      "行政"
+    ],
+    "stems": [
+      "admin",
+      "administrator",
+      "assistant admin",
+      "office admin",
+      "data entry",
+      "admin clerk",
+      "general admin",
+      "admin support",
+      "admin & operations",
+      "admin and operations",
+      "site admin",
+      "clerk",
+      "operations admin",
+      "general affairs executive",
+      "business support",
+      "school admin",
+      "temple admin",
+      "admin job",
+      "tuition centre admin",
+      "research admin",
+      "healthcare admin",
+      "site clerk cum public relations"
+    ]
+  },
+  {
+    "id": "procurement_executive",
+    "family": "operations",
+    "title": "Procurement Executive",
+    "zh": "采购专员",
+    "aliases": [
+      "procurement executive",
+      "purchasing executive",
+      "采购专员",
+      "sourcing specialist",
+      "procurement administrator"
+    ],
+    "keywords": [
+      "procurement",
+      "purchasing",
+      "sourcing",
+      "supplier management",
+      "price comparison",
+      "vendor management",
+      "采购"
+    ],
+    "stems": [
+      "procurement",
+      "procurement coordinator/executive",
+      "admin cum purchaser",
+      "sourcing",
+      "procurement administrator",
+      "it procurement",
+      "procurement & admin",
+      "admin & procurement",
+      "procurement admin",
+      "procurement clerk",
+      "strategic procurement",
+      "admin cum purchasing",
+      "procurement executive/assistant",
+      "new procurement",
+      "procurement support",
+      "procurement and shipping",
+      "purchasing & admin",
+      "assistant purchasing",
+      "purchasing exective",
+      "purchase",
+      "logistics & procurement"
+    ]
+  },
+  {
+    "id": "supply_chain_analyst",
+    "family": "operations",
+    "title": "Supply Chain Analyst",
+    "zh": "供应链分析师",
+    "aliases": ["supply chain analyst", "logistics analyst", "供应链分析师", "物流分析师"],
+    "keywords": [
+      "supply chain",
+      "logistics",
+      "forecasting",
+      "demand planning",
+      "inventory optimization",
+      "供应链",
+      "物流"
+    ],
+    "stems": []
+  },
+  {
+    "id": "logistics_executive",
+    "family": "operations",
+    "title": "Logistics Executive",
+    "zh": "物流专员",
+    "aliases": [
+      "logistics executive",
+      "logistics coordinator",
+      "shipping coordinator",
+      "物流专员",
+      "logistic coordinator",
+      "logistics administrator"
+    ],
+    "keywords": [
+      "logistics",
+      "shipping",
+      "freight",
+      "warehouse",
+      "inventory",
+      "customs",
+      "物流",
+      "仓储"
+    ],
+    "stems": [
+      "logistics",
+      "shipping",
+      "logistics operations",
+      "logistic",
+      "logistics admin",
+      "logistics operation",
+      "logistics administrator",
+      "shipping & logistics",
+      "logistics assistants",
+      "logistic admin",
+      "shipping administrator",
+      "logistics & warehouse",
+      "store admin",
+      "assistant logistics",
+      "logistics coordinator/ logistics",
+      "shipping and logistics",
+      "logistics & shipping",
+      "export logistics",
+      "warehouse & logistics"
+    ]
+  },
+  {
+    "id": "hr_executive",
+    "family": "hr",
+    "title": "HR Executive",
+    "zh": "人力资源专员",
+    "aliases": [
+      "hr executive",
+      "human resources executive",
+      "hr assistant",
+      "hr generalist",
+      "人力资源专员",
+      "人事专员"
+    ],
+    "keywords": [
+      "human resources",
+      "hr",
+      "payroll",
+      "employee engagement",
+      "hris",
+      "人力资源",
+      "人事"
+    ],
+    "stems": ["hr", "hr generalist", "hr clerk", "hr management"]
+  },
+  {
+    "id": "talent_acquisition_executive",
+    "family": "hr",
+    "title": "Talent Acquisition Executive",
+    "zh": "招聘专员",
+    "aliases": [
+      "talent acquisition",
+      "recruiter",
+      "recruitment executive",
+      "recruitment consultant",
+      "招聘专员",
+      "associate recruitment consultant"
+    ],
+    "keywords": [
+      "recruitment",
+      "recruiting",
+      "talent acquisition",
+      "headhunting",
+      "candidate sourcing",
+      "招聘"
+    ],
+    "stems": ["associate recruitment consultant"]
+  },
+  {
+    "id": "knowledge_management_executive",
+    "family": "knowledge",
+    "title": "Knowledge Management Executive",
+    "zh": "知识管理专员",
+    "aliases": [
+      "knowledge management",
+      "knowledge manager",
+      "knowledge executive",
+      "information management",
+      "知识管理"
+    ],
+    "keywords": [
+      "knowledge management",
+      "knowledge base",
+      "knowledge sharing",
+      "information management",
+      "taxonomy",
+      "sharepoint",
+      "confluence",
+      "records management",
+      "知识管理"
+    ],
+    "stems": []
+  },
+  {
+    "id": "research_assistant",
+    "family": "research",
+    "title": "Research Assistant",
+    "zh": "研究助理",
+    "aliases": ["research assistant", "research associate", "研究助理", "research officer"],
+    "keywords": [
+      "literature review",
+      "research project",
+      "research methods",
+      "data collection",
+      "publication",
+      "thesis",
+      "dissertation",
+      "科研"
+    ],
+    "stems": ["research", "r&d", "research assistant/associate"]
+  },
+  {
+    "id": "graphic_designer",
+    "family": "design",
+    "title": "Graphic Designer",
+    "zh": "平面设计师",
+    "aliases": ["graphic designer", "visual designer", "平面设计师", "graphic design assistant"],
+    "keywords": [
+      "graphic design",
+      "adobe",
+      "photoshop",
+      "illustrator",
+      "indesign",
+      "canva",
+      "visual design",
+      "平面设计"
+    ],
+    "stems": [
+      "graphic designer",
+      "creative designer",
+      "designer",
+      {
+        "stem": "product designer",
+        "fields": ["Graphic Design"]
+      },
+      "graphic design",
+      "creative design"
+    ]
+  },
+  {
+    "id": "ux_designer",
+    "family": "design",
+    "title": "UX Designer",
+    "zh": "用户体验设计师",
+    "aliases": ["ux designer", "ui/ux designer", "交互设计师"],
+    "keywords": [
+      "ux",
+      "user experience",
+      "ui",
+      "wireframe",
+      "prototyping",
+      "figma",
+      "usability testing",
+      "交互设计"
+    ],
+    "stems": [
+      "ui designer",
+      {
+        "stem": "product design",
+        "fields": ["Design", "Banking and Finance"]
+      },
+      {
+        "stem": "product designer",
+        "fields": ["Banking and Finance"]
+      }
+    ]
+  },
+  {
+    "id": "video_producer",
+    "family": "design",
+    "title": "Video Producer",
+    "zh": "视频编导",
+    "aliases": [
+      "video producer",
+      "video editor",
+      "videographer",
+      "视频编导",
+      "视频剪辑",
+      "film editor",
+      "camera operator",
+      "cameraman",
+      "剪辑师",
+      "摄像师"
+    ],
+    "keywords": [
+      "video editing",
+      "video production",
+      "filming",
+      "premiere pro",
+      "final cut",
+      "after effects",
+      "剪辑",
+      "拍摄"
+    ],
+    "stems": ["video editor", "videographer"]
+  },
+  {
+    "id": "teacher",
+    "family": "education",
+    "title": "Teacher",
+    "zh": "教师",
+    "aliases": [
+      "teacher",
+      "tutor",
+      "teaching assistant",
+      "educator",
+      "教师",
+      "助教",
+      "secondary school teacher",
+      "primary teacher",
+      "math teacher",
+      "science tutor",
+      "enrichment teacher"
+    ],
+    "keywords": ["teaching", "tutoring", "curriculum", "lesson", "classroom", "教学", "授课"],
+    "stems": [
+      "teacher",
+      "assistant teacher",
+      "tutor",
+      "science teacher",
+      "relief teacher",
+      "science tutor",
+      "secondary school teacher",
+      "chemistry teacher",
+      "enrichment teacher",
+      "teacher of physical education",
+      "teachers",
+      "math teacher",
+      "secondary science teacher",
+      "enrichment instructor",
+      "secondary teacher",
+      "mandarin educator",
+      "language school teacher",
+      "teacher & curriculum writer",
+      "adjunct teacher",
+      "primary teacher",
+      "science tuition teacher",
+      "teachers combined/coordinated science",
+      "math and science teachers"
+    ]
+  },
+  {
+    "id": "education_consultant",
+    "family": "education",
+    "title": "Education Consultant",
+    "zh": "留学顾问",
+    "aliases": [
+      "education consultant",
+      "admissions consultant",
+      "student counsellor",
+      "留学顾问",
+      "教育顾问",
+      "course consultant"
+    ],
+    "keywords": [
+      "study abroad",
+      "study-abroad",
+      "admissions",
+      "student recruitment",
+      "school selection",
+      "留学"
+    ],
+    "stems": ["education consultant", "course consultant"]
+  },
+  {
+    "id": "registered_nurse",
+    "family": "healthcare",
+    "title": "Registered Nurse",
+    "zh": "护士",
+    "aliases": [
+      "registered nurse",
+      "staff nurse",
+      "nurse",
+      "护士",
+      "school nurse",
+      "locum staff nurse",
+      "staff nurses",
+      "homecare nurse"
+    ],
+    "keywords": [
+      "medical ward",
+      "hospital nursing",
+      "bedside nursing",
+      "human patient care",
+      "inpatient nursing",
+      "病房护理"
+    ],
+    "stems": [
+      "staff nurse",
+      "clinic nurse",
+      "registered nurse",
+      "clinic staff nurse",
+      "nursing",
+      "school nurse",
+      "locum staff nurse",
+      "staff nurse/ staff nurse",
+      "ccp for registered nurses",
+      "nursing home staff nurse",
+      "nurse clinician",
+      "staff nurses",
+      "homecare nurse",
+      "scrub nurse",
+      "endoscopy staff nurse",
+      "haemodialysis staff nurse"
+    ],
+    "excludedKeywords": [
+      "nursing",
+      "patient care",
+      "clinical",
+      "ward",
+      "medication",
+      "护理",
+      "nursing care",
+      "infection control",
+      "treatment",
+      "medication administration",
+      "quality improvement",
+      "pronunciation",
+      "theatre",
+      "disease management",
+      "nursing procedures"
+    ]
+  },
+  {
+    "id": "clinical_research_coordinator",
+    "family": "healthcare",
+    "title": "Clinical Research Coordinator",
+    "zh": "临床研究协调员",
+    "aliases": ["clinical research coordinator", "clinical research associate", "临床研究协调员"],
+    "keywords": ["clinical research", "clinical trial", "gcp", "patient recruitment", "临床试验"],
+    "stems": ["clinical research"]
+  },
+  {
+    "id": "guest_relations_executive",
+    "family": "hospitality",
+    "title": "Guest Relations Executive",
+    "zh": "宾客关系专员",
+    "aliases": [
+      "guest relations",
+      "front office executive",
+      "hospitality executive",
+      "hotel operations",
+      "酒店前台",
+      "concierge",
+      "hotel receptionist",
+      "hotel front desk executive"
+    ],
+    "keywords": ["hotel", "hospitality", "guest", "front office", "酒店"],
+    "stems": [
+      "front office",
+      "guest service",
+      "guest services",
+      "hospitality",
+      "concierge",
+      "hotel front desk",
+      "hotel receptionist",
+      {
+        "stem": "front desk",
+        "fields": ["Front Office & Guest Services"]
+      }
+    ]
+  },
+  {
+    "id": "travel_consultant",
+    "family": "hospitality",
+    "title": "Travel Consultant",
+    "zh": "旅游顾问",
+    "aliases": [
+      "travel consultant",
+      "travel agent",
+      "tour planner",
+      "旅游顾问",
+      "travel advisor",
+      "travel adviser",
+      "travel booking agent",
+      "ticketing agent",
+      "旅游计调",
+      "票务员"
+    ],
+    "keywords": [
+      "travel",
+      "tourism",
+      "itinerary",
+      "tour",
+      "travel agency",
+      "outbound tourism",
+      "旅游",
+      "旅行社",
+      "行程"
+    ],
+    "stems": []
+  },
+  {
+    "id": "legal_executive",
+    "family": "legal",
+    "title": "Legal Executive",
+    "zh": "法务专员",
+    "aliases": [
+      "legal executive",
+      "paralegal",
+      "legal assistant",
+      "法务专员",
+      "conveyancing executive",
+      "corporate paralegal",
+      "legal clerk",
+      "paralegal assistant",
+      "法务助理"
+    ],
+    "keywords": [
+      "litigation",
+      "contract review",
+      "legal research",
+      "corporate law",
+      "法务",
+      "诉讼文书"
+    ],
+    "stems": [
+      "legal",
+      "paralegal",
+      "conveyancing",
+      {
+        "stem": "real estate",
+        "fields": ["Law Clerks & Paralegals", "Legal"]
+      },
+      "legal & compliance",
+      "insurance coverage & disputes",
+      "corporate paralegal",
+      "in house legal"
+    ],
+    "excludedKeywords": [
+      "matters",
+      "commercial",
+      "administrative support",
+      "contracts",
+      "attention to detail",
+      "practice",
+      "合同"
+    ]
+  },
+  {
+    "id": "mechanical_engineer",
+    "family": "engineering",
+    "title": "Mechanical Engineer",
+    "zh": "机械工程师",
+    "aliases": [
+      "mechanical engineer",
+      "机械工程师",
+      "mechanical engineering",
+      "机械工程",
+      "mechanical design engineer"
+    ],
+    "keywords": ["mechanical", "solidworks", "autocad", "cad", "thermodynamics", "机械"],
+    "stems": [
+      "mechanical engineer",
+      "mechanical design engineer",
+      "assistant mechanical design engineer"
+    ]
+  },
+  {
+    "id": "electrical_engineer",
+    "family": "engineering",
+    "title": "Electrical Engineer",
+    "zh": "电气工程师",
+    "aliases": [
+      "electrical engineer",
+      "electronics engineer",
+      "电气工程师",
+      "电子工程师",
+      "electrical engineering",
+      "electronic engineering",
+      "electronics engineering",
+      "电气工程",
+      "电子工程",
+      "electrical design engineer"
+    ],
+    "keywords": ["electrical", "electronics", "circuit", "pcb", "plc", "embedded", "电气", "电子"],
+    "stems": [
+      "electrical engineer",
+      "electrical design engineer",
+      "electrical maintenance engineer",
+      "electrical design manager",
+      "electrical & instrumentation design engineer"
+    ]
+  },
+  {
+    "id": "civil_engineer",
+    "family": "engineering",
+    "title": "Civil Engineer",
+    "zh": "土木工程师",
+    "aliases": [
+      "civil engineer",
+      "structural engineer",
+      "土木工程师",
+      "civil engineering",
+      "structural engineering",
+      "土木工程",
+      "c&s engineer",
+      "civil and structural engineer"
+    ],
+    "keywords": [
+      "civil engineering",
+      "structural",
+      "construction",
+      "revit",
+      "site supervision",
+      "土木",
+      "施工"
+    ],
+    "stems": [
+      "c&s engineer",
+      "structural design engineer",
+      "civil & structural design engineer",
+      "precast design engineer",
+      "c&s design engineer",
+      "civil and structural engineer"
+    ]
+  },
+  {
+    "id": "process_engineer",
+    "family": "engineering",
+    "title": "Process Engineer",
+    "zh": "工艺工程师",
+    "aliases": [
+      "process engineer",
+      "chemical engineer",
+      "工艺工程师",
+      "化学工程师",
+      "chemical engineering",
+      "process engineering",
+      "化学工程"
+    ],
+    "keywords": [
+      "chemical engineering",
+      "process engineering",
+      "process optimization",
+      "manufacturing",
+      "工艺",
+      "化工"
+    ],
+    "stems": ["process engineer", "process design engineer", "process"]
+  },
+  {
+    "id": "laboratory_technician",
+    "family": "science",
+    "title": "Laboratory Technician",
+    "zh": "实验室技术员",
+    "aliases": [
+      "laboratory technician",
+      "lab technician",
+      "lab assistant",
+      "实验员",
+      "science laboratory assistant",
+      "science lab assistant"
+    ],
+    "keywords": ["laboratory", "lab", "pcr", "cell culture", "assay", "chromatography", "实验室"],
+    "stems": [
+      "laboratory",
+      "laboratory technician",
+      "lab technician",
+      "laboratory analyst",
+      "science lab",
+      "science laboratory",
+      "science lab technician #wellington",
+      "science laboratory support"
+    ]
+  },
+  {
+    "id": "customer_service_officer",
+    "family": "customer_service",
+    "title": "Customer Service Officer",
+    "zh": "客服专员",
+    "aliases": [
+      "customer service representative",
+      "customer care officer",
+      "customer relations officer",
+      "call centre agent",
+      "contact centre agent",
+      "customer service executive",
+      "customer services officer",
+      "customer support representative",
+      "customer service advisor",
+      "customer service agent",
+      "contact centre executive",
+      "client service executive"
+    ],
+    "keywords": [
+      "inbound calls",
+      "complaint resolution",
+      "call centre",
+      "contact centre",
+      "customer service",
+      "客户服务",
+      "投诉处理"
+    ],
+    "stems": [
+      "customer service",
+      "customer services",
+      "customer care",
+      "customer relations",
+      "customer experience",
+      "customer service assistant",
+      "customer service & admin",
+      "customer service & operations",
+      "customer operations",
+      "customer service & sales",
+      "customer service cum admin",
+      "customer service & sales support",
+      "customer service and sales",
+      "sales & customer service",
+      "customer service advisor",
+      "customer service & ecommerce admin",
+      "frontline customer service",
+      "airport customer service",
+      "service desk",
+      "customer service agent",
+      "customer service officer/executive",
+      "admin & customer service",
+      "admin cum customer service",
+      "customer service consultant",
+      "customer service officer cum receptionist",
+      "customer service crew",
+      "customer service clerk",
+      "customer service officers",
+      "customer service administrator",
+      "contact centre",
+      "client service",
+      "sales and customer service"
+    ]
+  },
+  {
+    "id": "general_manager",
+    "family": "management",
+    "title": "General Manager",
+    "zh": "总经理",
+    "aliases": ["deputy general manager", "assistant general manager"],
+    "keywords": ["business unit management", "profit and loss", "business strategy"],
+    "stems": [
+      "general manager",
+      "deputy general manager",
+      "assistant general manager",
+      "business manager"
+    ]
+  },
+  {
+    "id": "clinic_assistant",
+    "family": "healthcare",
+    "title": "Clinic Assistant",
+    "zh": "诊所助理",
+    "aliases": ["clinic administrator", "診所助護", "诊所助理", "clinic receptionist"],
+    "keywords": ["clinic registration", "patient registration", "appointment booking"],
+    "stems": ["clinic", "診所助護 clinic", "clinic receptionist", "healthcare clinic"],
+    "excludedKeywords": ["patient care", "surgical", "nursing general", "general medical"]
+  },
+  {
+    "id": "project_manager",
+    "family": "operations",
+    "title": "Project Manager",
+    "zh": "项目经理",
+    "aliases": [
+      "assistant project manager",
+      "project director",
+      "program manager",
+      "programme manager"
+    ],
+    "keywords": ["project management", "project delivery", "project budget"],
+    "stems": [
+      "project manager",
+      "assistant project manager",
+      "project management manager",
+      "project director",
+      "program manager",
+      "programme manager"
+    ]
+  },
+  {
+    "id": "property_executive",
+    "family": "real_estate",
+    "title": "Property Executive",
+    "zh": "物业专员",
+    "aliases": ["property officer", "property administrator"],
+    "keywords": ["property management", "tenant liaison", "estate management"],
+    "stems": [
+      "property",
+      "property officer/executive",
+      "property operations",
+      "property management"
+    ]
+  },
+  {
+    "id": "quantity_surveyor",
+    "family": "construction",
+    "title": "Quantity Surveyor",
+    "zh": "工程造价师",
+    "aliases": ["quantity surveying", "cost estimator"],
+    "keywords": [
+      "bills of quantities",
+      "cost estimation",
+      "tender documents",
+      "site measurement",
+      "progress claims",
+      "工程造价",
+      "工程量清单"
+    ],
+    "stems": ["quantity surveyor", "qs manager", "contracts engineer"]
+  },
+  {
+    "id": "legal_counsel",
+    "family": "legal",
+    "title": "Legal Counsel",
+    "zh": "法律顾问",
+    "aliases": [
+      "in house counsel",
+      "legal consultant",
+      "conveyancing lawyer",
+      "in house legal counsel"
+    ],
+    "keywords": ["legal advice", "corporate law", "contract negotiation"],
+    "stems": [
+      "legal counsel",
+      "legal consultant",
+      "counsel",
+      "associate legal counsel",
+      "group legal counsel",
+      "legal counsel & manager",
+      "conveyancing lawyer",
+      "in house legal counsel"
+    ]
+  },
+  {
+    "id": "operations_manager",
+    "family": "operations",
+    "title": "Operations Manager",
+    "zh": "运营经理",
+    "aliases": ["operation manager", "director of operations", "assistant operations manager"],
+    "keywords": ["operational planning", "operations management", "service delivery"],
+    "stems": [
+      "operations manager",
+      "assistant operations manager",
+      "operations director",
+      "director of operations",
+      "operation manager"
+    ]
+  },
+  {
+    "id": "retail_sales_associate",
+    "family": "retail",
+    "title": "Retail Sales Associate",
+    "zh": "店员",
+    "aliases": [
+      "retail assistant",
+      "retail associate",
+      "retail client advisor",
+      "retail sales promoter",
+      "sales promoter",
+      "retail advisor",
+      "bridal consultant",
+      "shop assistant",
+      "shop attendant",
+      "sales assistant",
+      "导购员",
+      "营业员"
+    ],
+    "keywords": [
+      "point of sale",
+      "stock replenishment",
+      "visual merchandising",
+      "retail sales",
+      "门店销售",
+      "补货"
+    ],
+    "stems": [
+      "retail",
+      "retail sales",
+      "client advisor",
+      "retail sales promoter",
+      "retail store",
+      "retail advisor",
+      "luxury retail sales",
+      "retail associates",
+      "bakery retail service crew",
+      "jewellery retail sales",
+      "retail ambassador",
+      "retail sales consultant",
+      "luxury retail",
+      "sales promoter",
+      "bookstore retail",
+      "retail and customer service",
+      "jewelry consultant",
+      "retail consultant",
+      "retail sales associates",
+      "bakery retail",
+      "bakery retail crew",
+      "7 eleven sales",
+      "bridal consultant",
+      {
+        "stem": "store",
+        "fields": ["Sales / Retail"]
+      },
+      {
+        "stem": "operator",
+        "fields": ["Sales / Retail"]
+      }
+    ]
+  },
+  {
+    "id": "programme_executive",
+    "family": "community",
+    "title": "Programme Executive",
+    "zh": "社会服务项目专员",
+    "aliases": ["programme coordinator", "programme officer", "計劃主任"],
+    "keywords": ["community programmes", "service users", "social services", "programme delivery"],
+    "stems": ["programme", "計劃主任"]
+  },
+  {
+    "id": "marketing_manager",
+    "family": "marketing",
+    "title": "Marketing Manager",
+    "zh": "市场经理",
+    "aliases": ["assistant marketing manager", "marketing director", "brand manager"],
+    "keywords": ["marketing strategy", "marketing budget", "brand positioning"],
+    "stems": [
+      "marketing manager",
+      "assistant marketing manager",
+      "marketing director",
+      "brand manager",
+      "marketing & communications manager",
+      "marketing executive/assistant marketing manager"
+    ]
+  },
+  {
+    "id": "claims_executive",
+    "family": "insurance",
+    "title": "Claims Executive",
+    "zh": "保险理赔专员",
+    "aliases": ["claims assessor", "claims administrator", "claims recovery executive"],
+    "keywords": ["insurance claims", "claims processing", "claims assessment", "理赔"],
+    "stems": [
+      "claims",
+      "claims assessor",
+      "claims admin",
+      "claims recovery",
+      "claim executive/manager",
+      "insurance claim"
+    ]
+  },
+  {
+    "id": "legal_secretary",
+    "family": "legal",
+    "title": "Legal Secretary",
+    "zh": "法律秘书",
+    "aliases": ["legal administrative assistant", "litigation secretary", "legal administrator"],
+    "keywords": ["legal correspondence", "court filings", "case files"],
+    "stems": [
+      "legal secretary",
+      "legal administrator",
+      "litigation secretary",
+      "legal support",
+      "legal clerk"
+    ]
+  },
+  {
+    "id": "warehouse_assistant",
+    "family": "logistics",
+    "title": "Warehouse Assistant",
+    "zh": "仓库管理员",
+    "aliases": [
+      "warehouse executive",
+      "storekeeper",
+      "warehouse operative",
+      "warehouse worker",
+      "stock clerk",
+      "inventory clerk",
+      "order picker",
+      "仓管员",
+      "理货员",
+      "拣货员"
+    ],
+    "keywords": [
+      "goods receiving",
+      "stock picking",
+      "warehouse inventory",
+      "warehouse",
+      "仓库",
+      "库存盘点"
+    ],
+    "stems": [
+      "warehouse",
+      "storekeeper",
+      "warehouse admin",
+      {
+        "stem": "store",
+        "fields": ["Logistics / Supply Chain", "Healthcare / Pharmaceutical"]
+      }
+    ]
+  },
+  {
+    "id": "architectural_coordinator",
+    "family": "construction",
+    "title": "Architectural Coordinator",
+    "zh": "建筑协调员",
+    "aliases": ["architecture coordinator", "architectural assistant"],
+    "keywords": ["architectural coordination", "construction drawings", "building plans"],
+    "stems": [
+      "architectural",
+      "architecture",
+      "architectural project",
+      "architectural assistant/ architectural",
+      "archi",
+      "architectural co ordinator",
+      "architectural graduate"
+    ]
+  },
+  {
+    "id": "hr_admin_executive",
+    "family": "hr",
+    "title": "HR and Admin Executive",
+    "zh": "人事行政专员",
+    "aliases": [
+      "hr & admin executive",
+      "hr admin assistant",
+      "admin & hr assistant",
+      "hr cum admin executive",
+      "admin and hr executive"
+    ],
+    "keywords": [
+      "human resources",
+      "hr administration",
+      "employee records",
+      "office administration"
+    ],
+    "stems": [
+      "hr & admin",
+      "hr admin",
+      "hr and admin",
+      "admin & hr",
+      "hr cum admin",
+      "admin and hr",
+      "admin cum hr",
+      "hr & office"
+    ]
+  },
+  {
+    "id": "sales_manager",
+    "family": "sales",
+    "title": "Sales Manager",
+    "zh": "销售经理",
+    "aliases": ["sales director", "sales supervisor", "director of sales"],
+    "keywords": ["sales strategy", "sales team", "sales targets"],
+    "stems": [
+      "sales manager",
+      "sales director",
+      "sales supervisor",
+      "assistant sales manager",
+      "sales & marketing manager",
+      "field sales manager",
+      "director of sales",
+      "sales executive/manager",
+      "sales lead"
+    ]
+  },
+  {
+    "id": "project_engineer",
+    "family": "engineering",
+    "title": "Project Engineer",
+    "zh": "项目工程师",
+    "aliases": ["project engineering"],
+    "keywords": ["engineering projects", "technical specifications", "project execution"],
+    "stems": ["project engineer", "program engineer"]
+  },
+  {
+    "id": "maintenance_technician",
+    "family": "trades",
+    "title": "Maintenance Technician",
+    "zh": "维修技术员",
+    "aliases": [
+      "service technician",
+      "field service technician",
+      "facilities technician",
+      "building technician",
+      "维修工",
+      "维修技工"
+    ],
+    "keywords": ["preventive maintenance", "equipment repair", "fault diagnosis"],
+    "stems": [
+      "technician",
+      "service technician",
+      "field service technician",
+      "maintenance technician",
+      "facilities technician",
+      "building technician"
+    ],
+    "excludedKeywords": [
+      "electrical",
+      "troubleshooting",
+      "repair",
+      "industry",
+      "safe",
+      "body corporate"
+    ]
+  },
+  {
+    "id": "construction_manager",
+    "family": "construction",
+    "title": "Construction Manager",
+    "zh": "施工经理",
+    "aliases": ["construction project manager", "construction site manager"],
+    "keywords": ["construction management", "construction schedule", "site safety"],
+    "stems": [
+      "construction manager",
+      "construction project manager",
+      "deputy construction manager",
+      "assistant construction manager",
+      "construction site manager",
+      "construction operations manager",
+      "project manager construction",
+      "construction section manager",
+      "construction project director"
+    ]
+  },
+  {
+    "id": "interior_designer",
+    "family": "design",
+    "title": "Interior Designer",
+    "zh": "室内设计师",
+    "aliases": ["interior design consultant", "sales interior designer"],
+    "keywords": ["interior design", "space planning", "renovation"],
+    "stems": ["interior designer", "sales interior designer", "interior design consultant"]
+  },
+  {
+    "id": "food_beverage_service_crew",
+    "family": "hospitality",
+    "title": "Food and Beverage Service Crew",
+    "zh": "餐厅服务员",
+    "aliases": [
+      "f&b service crew",
+      "food & beverage service crew",
+      "waiter",
+      "waitress",
+      "restaurant server",
+      "food and beverage service associate",
+      "wait staff",
+      "waiting staff",
+      "waitstaff",
+      "餐饮服务员",
+      "传菜员"
+    ],
+    "keywords": ["table service", "food orders", "restaurant service"],
+    "stems": [
+      "service crew",
+      "waiter/waitress",
+      "f&b service crew",
+      "food & beverage service crew",
+      "server",
+      "food & beverage service",
+      "floor service crew/captain/supervisor",
+      "food services"
+    ]
+  },
+  {
+    "id": "hr_manager",
+    "family": "hr",
+    "title": "HR Manager",
+    "zh": "人力资源经理",
+    "aliases": ["human resources manager", "hr director", "hr lead", "hr supervisor"],
+    "keywords": ["human resources", "employee relations", "hr policies"],
+    "stems": [
+      "hr manager",
+      "hr director",
+      "assistant hr manager",
+      "group hr manager",
+      "hr lead",
+      "hr supervisor"
+    ]
+  },
+  {
+    "id": "business_development_manager",
+    "family": "sales",
+    "title": "Business Development Manager",
+    "zh": "商务拓展经理",
+    "aliases": ["assistant business development manager"],
+    "keywords": ["business development", "commercial partnerships", "new markets"],
+    "stems": ["business development manager", "assistant business development manager"]
+  },
+  {
+    "id": "healthcare_assistant",
+    "family": "healthcare",
+    "title": "Healthcare Assistant",
+    "zh": "护工",
+    "aliases": [
+      "care assistant",
+      "community care associate",
+      "care support associate",
+      "patient care assistant",
+      "personal care officer",
+      "healthcare attendant",
+      "nursing aide",
+      "nursing assistant",
+      "caregiver",
+      "care worker",
+      "elder care assistant",
+      "养老护理员",
+      "护理员"
+    ],
+    "keywords": ["personal care", "activities of daily living", "elderly care", "护理照护"],
+    "stems": [
+      "healthcare",
+      "care",
+      "community care",
+      "care support",
+      "patient care",
+      "locum healthcare",
+      "healthcare attendant",
+      "personal care",
+      "health care"
+    ],
+    "excludedKeywords": [
+      "nursing care",
+      "housekeeping",
+      "hygiene",
+      "wellbeing",
+      "infection control",
+      "medical records",
+      "medical terminology",
+      "aged",
+      "disability"
+    ]
+  },
+  {
+    "id": "workplace_safety_officer",
+    "family": "construction",
+    "title": "Workplace Safety and Health Officer",
+    "zh": "安全员",
+    "aliases": [
+      "safety coordinator",
+      "wsh officer",
+      "workplace safety & health coordinator",
+      "hse officer",
+      "ehs engineer"
+    ],
+    "keywords": [
+      "workplace safety",
+      "hazard identification",
+      "safety inspection",
+      "risk assessment",
+      "安全检查"
+    ],
+    "stems": [
+      "safety",
+      "workplace safety & health",
+      "safety co ordinator",
+      "workplace safety and health",
+      "hse",
+      "ehs engineer"
+    ]
+  },
+  {
+    "id": "finance_manager",
+    "family": "accounting",
+    "title": "Finance Manager",
+    "zh": "财务经理",
+    "aliases": ["financial controller", "finance director", "finance and accounting manager"],
+    "keywords": ["financial reporting", "cash flow management", "budgeting"],
+    "stems": [
+      "finance manager",
+      "finance director",
+      "finance and accounting manager",
+      "finance & accounting manager"
+    ]
+  },
+  {
+    "id": "security_officer",
+    "family": "trades",
+    "title": "Security Officer",
+    "zh": "保安",
+    "aliases": [
+      "security guard",
+      "aviation security officer",
+      "airport security officer",
+      "watchman",
+      "night guard",
+      "门卫",
+      "安保员"
+    ],
+    "keywords": ["patrolling", "access control", "cctv", "incident reports", "保安", "巡逻"],
+    "stems": [
+      "security",
+      "security guard",
+      "aviation security",
+      "in house security",
+      "airport screening",
+      "保安員",
+      "loss prevention",
+      "airport security"
+    ]
+  },
+  {
+    "id": "manufacturing_engineer",
+    "family": "engineering",
+    "title": "Manufacturing Engineer",
+    "zh": "制造工程师",
+    "aliases": [
+      "manufacturing engineering",
+      "制造工程",
+      "production engineer",
+      "industrial engineer"
+    ],
+    "keywords": ["production processes", "manufacturing engineering", "lean manufacturing"],
+    "stems": [
+      "manufacturing engineer",
+      "production engineer",
+      "manufacturing process engineer",
+      "industrial engineer",
+      "manufacturing systems engineer"
+    ]
+  },
+  {
+    "id": "social_worker",
+    "family": "community",
+    "title": "Social Worker",
+    "zh": "社会工作者",
+    "aliases": [
+      "assistant social worker",
+      "social work assistant",
+      "social work associate",
+      "medical social worker"
+    ],
+    "keywords": ["social work", "case management", "family services"],
+    "stems": [
+      "social worker",
+      "assistant social worker",
+      "social work",
+      "medical social worker",
+      "social service",
+      "social care"
+    ]
+  },
+  {
+    "id": "food_beverage_manager",
+    "family": "hospitality",
+    "title": "Food and Beverage Manager",
+    "zh": "餐饮经理",
+    "aliases": [
+      "f&b manager",
+      "f&b shop manager",
+      "restaurant manager",
+      "outlet manager",
+      "food and beverage operations manager"
+    ],
+    "keywords": ["restaurant operations", "food cost", "food and beverage"],
+    "stems": [
+      "f&b manager",
+      "f&b shop manager",
+      "outlet manager",
+      "assistant outlet manager",
+      "food & beverage operations manager",
+      "f&b operations manager"
+    ]
+  },
+  {
+    "id": "supply_chain_executive",
+    "family": "logistics",
+    "title": "Supply Chain Executive",
+    "zh": "供应链专员",
+    "aliases": [],
+    "keywords": ["supply chain", "order fulfilment", "inventory planning"],
+    "stems": [
+      "supply chain",
+      "supply chain engineer",
+      "supply chain management",
+      "supply chain operations"
+    ]
+  },
+  {
+    "id": "compliance_officer",
+    "family": "finance",
+    "title": "Compliance Officer",
+    "zh": "合规专员",
+    "aliases": ["compliance analyst", "compliance manager"],
+    "keywords": ["regulatory compliance", "aml", "compliance monitoring"],
+    "stems": ["compliance", "compliance analyst", "regulatory compliance", "compliance manager"]
+  },
+  {
+    "id": "management_trainee",
+    "family": "management",
+    "title": "Management Trainee",
+    "zh": "管理培训生",
+    "aliases": [],
+    "keywords": ["management training", "graduate programme", "business rotation"],
+    "stems": ["management trainee"]
+  },
+  {
+    "id": "multimedia_designer",
+    "family": "design",
+    "title": "Multimedia Designer",
+    "zh": "多媒体设计师",
+    "aliases": ["multi media designer", "3d designer"],
+    "keywords": ["motion graphics", "animation", "multimedia design"],
+    "stems": [
+      "multimedia designer",
+      "multi media designer",
+      "digital media designer & video editor",
+      "3d designer"
+    ]
+  },
+  {
+    "id": "site_engineer",
+    "family": "construction",
+    "title": "Site Engineer",
+    "zh": "现场工程师",
+    "aliases": ["construction engineer", "building construction engineer"],
+    "keywords": ["site supervision", "construction drawings", "civil engineering"],
+    "stems": [
+      "site engineer",
+      "building construction engineer",
+      "construction engineer",
+      "civil construction project engineer"
+    ]
+  },
+  {
+    "id": "student_care_teacher",
+    "family": "education",
+    "title": "Student Care Teacher",
+    "zh": "托管老师",
+    "aliases": ["after school care teacher"],
+    "keywords": ["after school care", "homework supervision", "student care"],
+    "stems": ["student care teacher", "student care educator", "after school care teacher"]
+  },
+  {
+    "id": "sales_engineer",
+    "family": "engineering",
+    "title": "Sales Engineer",
+    "zh": "销售工程师",
+    "aliases": ["technical sales engineer"],
+    "keywords": ["technical sales", "technical proposals", "industrial equipment"],
+    "stems": [
+      "sales engineer",
+      "technical sales engineer",
+      "technical sales",
+      "service sales engineer"
+    ]
+  },
+  {
+    "id": "pet_groomer",
+    "family": "agriculture",
+    "title": "Pet Groomer",
+    "zh": "宠物美容师",
+    "aliases": ["dog groomer", "pet stylist", "grooming assistant", "宠物美容助理"],
+    "keywords": ["pet grooming", "animal handling", "coat care"],
+    "stems": ["pet groomer", "dog groomer"]
+  },
+  {
+    "id": "veterinary_nurse",
+    "family": "agriculture",
+    "title": "Veterinary Nurse",
+    "zh": "宠物护士",
+    "aliases": [
+      "vet nurse",
+      "veterinary technician",
+      "vet tech",
+      "兽医护士",
+      "宠物医疗助理",
+      "veterinary assistant",
+      "vet assistant",
+      "兽医助理"
+    ],
+    "keywords": ["veterinary nursing", "animal care", "veterinary surgery"],
+    "stems": ["veterinary nurse"]
+  },
+  {
+    "id": "auxiliary_police_officer",
+    "family": "government",
+    "title": "Auxiliary Police Officer",
+    "zh": "辅警",
+    "aliases": [],
+    "keywords": ["law enforcement", "police duties", "public safety"],
+    "stems": ["auxiliary police", "auxiliary police officer enforcement"]
+  },
+  {
+    "id": "accounting_manager",
+    "family": "accounting",
+    "title": "Accounting Manager",
+    "zh": "会计经理",
+    "aliases": ["accounting supervisor"],
+    "keywords": ["accounting standards", "month end closing", "financial statements"],
+    "stems": ["accounting manager", "accounting supervisor", "assistant accounting manager"]
+  },
+  {
+    "id": "hr_business_partner",
+    "family": "hr",
+    "title": "HR Business Partner",
+    "zh": "人力资源业务伙伴",
+    "aliases": ["hrbp"],
+    "keywords": ["workforce planning", "employee relations", "human resources"],
+    "stems": ["hr business partner", "hrbp"]
+  },
+  {
+    "id": "medical_laboratory_technologist",
+    "family": "healthcare",
+    "title": "Medical Laboratory Technologist",
+    "zh": "医学检验技师",
+    "aliases": ["medical lab technologist", "medical technologist"],
+    "keywords": ["clinical laboratory", "diagnostic testing", "haematology", "医学检验"],
+    "stems": ["medical laboratory technologist", "medical technologist", "medical lab technologist"]
+  },
+  {
+    "id": "patient_service_associate",
+    "family": "healthcare",
+    "title": "Patient Service Associate",
+    "zh": "导医",
+    "aliases": [],
+    "keywords": ["patient registration", "patient appointments", "medical billing"],
+    "stems": ["patient service"]
+  },
+  {
+    "id": "it_manager",
+    "family": "technology",
+    "title": "IT Manager",
+    "zh": "信息技术经理",
+    "aliases": ["information technology manager"],
+    "keywords": ["it governance", "it infrastructure", "it budgets"],
+    "stems": ["it manager", "information technology manager"]
+  },
+  {
+    "id": "insurance_executive",
+    "family": "insurance",
+    "title": "Insurance Executive",
+    "zh": "保险专员",
+    "aliases": ["insurance operations executive", "general insurance executive"],
+    "keywords": ["insurance policies", "policy servicing", "insurance products"],
+    "stems": [
+      "insurance",
+      "general insurance",
+      "insurance operations",
+      "group insurance manager",
+      "insurance servicing & operations"
+    ]
+  },
+  {
+    "id": "insurance_broker",
+    "family": "insurance",
+    "title": "Insurance Broker",
+    "zh": "保险经纪人",
+    "aliases": ["broking assistant"],
+    "keywords": ["insurance brokerage", "insurance placement", "insurance advice"],
+    "stems": ["insurance broker", "broking"]
+  },
+  {
+    "id": "facilities_manager",
+    "family": "real_estate",
+    "title": "Facilities Manager",
+    "zh": "设施经理",
+    "aliases": ["facility manager", "assistant facilities manager"],
+    "keywords": ["facilities management", "building maintenance", "maintenance contracts"],
+    "stems": [
+      "facilities manager",
+      "facility manager",
+      "assistant facilities manager",
+      "facilities management manager"
+    ]
+  },
+  {
+    "id": "cashier",
+    "family": "retail",
+    "title": "Cashier",
+    "zh": "收银员",
+    "aliases": ["retail cashier", "checkout operator", "checkout cashier", "收银员"],
+    "keywords": ["cash handling", "cash register", "point of sale"],
+    "stems": ["cashier", "retail cashier"]
+  },
+  {
+    "id": "personal_trainer",
+    "family": "sport",
+    "title": "Personal Trainer",
+    "zh": "健身教练",
+    "aliases": ["fitness instructor", "fitness trainer", "gym instructor", "gym trainer", "私教"],
+    "keywords": ["fitness training", "exercise programmes", "personal training"],
+    "stems": ["personal trainer", "fitness instructor", "fitness trainer"]
+  },
+  {
+    "id": "logistics_manager",
+    "family": "logistics",
+    "title": "Logistics Manager",
+    "zh": "物流经理",
+    "aliases": ["shipping manager", "logistics supervisor", "logistic manager"],
+    "keywords": ["logistics management", "freight operations", "distribution planning"],
+    "stems": [
+      "logistics manager",
+      "shipping manager",
+      "logistics project manager",
+      "assistant logistics manager",
+      "logistics supervisor",
+      "logistics operations manager",
+      "logistics & warehouse manager",
+      "logistic manager"
+    ]
+  },
+  {
+    "id": "design_manager",
+    "family": "design",
+    "title": "Design Manager",
+    "zh": "设计经理",
+    "aliases": [],
+    "keywords": ["design management", "design coordination", "design review"],
+    "stems": ["design manager", "interior design manager", "interior design director"]
+  },
+  {
+    "id": "editor",
+    "family": "media",
+    "title": "Editor",
+    "zh": "编辑",
+    "aliases": [
+      "editorial assistant",
+      "copy editor",
+      "subeditor",
+      "sub-editor",
+      "proofreader",
+      "校对员",
+      "责任编辑"
+    ],
+    "keywords": ["proofreading", "editorial", "copy editing"],
+    "stems": ["editor", "editorial"],
+    "excludedKeywords": ["editing", "writing", "looking", "create", "journalism"]
+  },
+  {
+    "id": "systems_analyst",
+    "family": "technology",
+    "title": "Systems Analyst",
+    "zh": "系统分析师",
+    "aliases": ["system analyst", "it business analyst", "technical business analyst"],
+    "keywords": ["systems analysis", "system requirements", "business systems"],
+    "stems": [
+      "system analyst",
+      "it business analyst",
+      "information technology business analyst",
+      "technical business analyst"
+    ]
+  },
+  {
+    "id": "retail_manager",
+    "family": "retail",
+    "title": "Retail Manager",
+    "zh": "零售经理",
+    "aliases": [
+      "retail operations manager",
+      "store manager",
+      "retail supervisor",
+      "retail store manager"
+    ],
+    "keywords": ["retail operations", "store operations", "store sales"],
+    "stems": [
+      "retail manager",
+      "retail operations manager",
+      "retail supervisor",
+      "retail store manager",
+      "assistant retail manager",
+      "retail store supervisor",
+      "retail management trainee",
+      "retail area manager",
+      "retail operations"
+    ]
+  },
+  {
+    "id": "receptionist",
+    "family": "administration",
+    "title": "Receptionist",
+    "zh": "前台接待",
+    "aliases": ["front desk receptionist", "front desk clerk", "接待员"],
+    "keywords": ["visitor reception", "switchboard", "telephone enquiries"],
+    "stems": [
+      "receptionist",
+      {
+        "stem": "front desk",
+        "fields": ["Healthcare / Pharmaceutical"]
+      }
+    ]
+  },
+  {
+    "id": "housekeeping_attendant",
+    "family": "hospitality",
+    "title": "Housekeeping Attendant",
+    "zh": "客房服务员",
+    "aliases": [
+      "room attendant",
+      "housekeeping room attendant",
+      "housekeeper",
+      "housekeeping assistant"
+    ],
+    "keywords": ["room cleaning", "linen", "guest rooms"],
+    "stems": [
+      "housekeeping attendant",
+      "housekeeping room attendant",
+      "housekeeping",
+      "housekeeper"
+    ]
+  },
+  {
+    "id": "barista",
+    "family": "hospitality",
+    "title": "Barista",
+    "zh": "咖啡师",
+    "aliases": [],
+    "keywords": ["espresso", "coffee brewing", "latte art"],
+    "stems": ["barista"]
+  },
+  {
+    "id": "sales_support_executive",
+    "family": "sales",
+    "title": "Sales Support Executive",
+    "zh": "销售助理",
+    "aliases": [
+      "sales admin executive",
+      "sales administrator",
+      "order management executive",
+      "sales operations executive"
+    ],
+    "keywords": ["sales orders", "quotations", "sales administration"],
+    "stems": ["sales support", "sales admin", "order management", "sales operations"]
+  },
+  {
+    "id": "sports_coordinator",
+    "family": "sport",
+    "title": "Sports Coordinator",
+    "zh": "体育活动专员",
+    "aliases": ["sports executive", "sports & recreation executive"],
+    "keywords": ["sports programmes", "sports events", "recreation activities"],
+    "stems": ["sports", "sports & recreation", "whole college sports"]
+  },
+  {
+    "id": "facilities_executive",
+    "family": "real_estate",
+    "title": "Facilities Executive",
+    "zh": "设施管理专员",
+    "aliases": ["facilities management executive"],
+    "keywords": ["building maintenance", "facility inspection", "maintenance contractors"],
+    "stems": ["facilities", "facilities management", "facility", "admin & facilities"]
+  },
+  {
+    "id": "property_manager",
+    "family": "real_estate",
+    "title": "Property Manager",
+    "zh": "物业经理",
+    "aliases": [
+      "assistant property manager",
+      "condominium manager",
+      "condo manager",
+      "complex manager"
+    ],
+    "keywords": ["property management", "estate management", "tenant relations"],
+    "stems": [
+      "property manager",
+      "assistant property manager",
+      "property management manager",
+      "condominium manager",
+      "complex manager",
+      "condo manager"
+    ]
+  },
+  {
+    "id": "systems_engineer",
+    "family": "technology",
+    "title": "Systems Engineer",
+    "zh": "系统工程师",
+    "aliases": ["system engineer", "infrastructure engineer", "integration engineer"],
+    "keywords": ["server infrastructure", "virtualization", "systems administration"],
+    "stems": [
+      "system engineer",
+      "infrastructure engineer graduate",
+      "integration engineer",
+      "infrastructure engineer",
+      "information technology mes system engineer"
+    ]
+  },
+  {
+    "id": "manufacturing_technician",
+    "family": "engineering",
+    "title": "Manufacturing Technician",
+    "zh": "生产技术员",
+    "aliases": ["production technician", "assembly technician"],
+    "keywords": ["production equipment", "assembly", "manufacturing processes"],
+    "stems": [
+      "manufacturing technician",
+      "assembly technician",
+      "production technician",
+      "manufacturing test technician",
+      "production engineering technician",
+      "production engineering"
+    ]
+  },
+  {
+    "id": "country_manager",
+    "family": "management",
+    "title": "Country Manager",
+    "zh": "国家经理",
+    "aliases": [],
+    "keywords": ["country operations", "market expansion", "business strategy"],
+    "stems": ["country manager"]
+  },
+  {
+    "id": "chief_operating_officer",
+    "family": "management",
+    "title": "Chief Operating Officer",
+    "zh": "首席运营官",
+    "aliases": ["coo"],
+    "keywords": ["operating strategy", "business operations", "operational leadership"],
+    "stems": ["chief operating", "group chief operating", "營運總監"]
+  },
+  {
+    "id": "packer",
+    "family": "logistics",
+    "title": "Packer",
+    "zh": "包装工",
+    "aliases": ["food packer"],
+    "keywords": ["packing", "order picking", "packaging"],
+    "stems": ["packer", "food packer"]
+  },
+  {
+    "id": "design_engineer",
+    "family": "engineering",
+    "title": "Design Engineer",
+    "zh": "设计工程师",
+    "aliases": ["product design engineer", "lead design engineer"],
+    "keywords": ["engineering design", "cad", "technical drawings"],
+    "stems": [
+      "design engineer",
+      "product design engineer",
+      "lead design engineer",
+      "assistant design engineer"
+    ]
+  },
+  {
+    "id": "veterinarian",
+    "family": "agriculture",
+    "title": "Veterinarian",
+    "zh": "兽医",
+    "aliases": ["veterinary surgeon"],
+    "keywords": ["veterinary medicine", "animal diagnosis", "animal surgery"],
+    "stems": ["veterinarian"]
+  },
+  {
+    "id": "media_planner",
+    "family": "media",
+    "title": "Media Planner",
+    "zh": "媒介策划",
+    "aliases": ["media executive", "media buyer"],
+    "keywords": ["media planning", "media buying", "advertising campaigns"],
+    "stems": ["media"]
+  },
+  {
+    "id": "field_service_engineer",
+    "family": "engineering",
+    "title": "Field Service Engineer",
+    "zh": "售后服务工程师",
+    "aliases": ["service engineer", "customer service engineer"],
+    "keywords": ["equipment installation", "equipment servicing", "commissioning"],
+    "stems": [
+      "field service engineer",
+      "service engineer",
+      "customer service engineer",
+      "field engineer"
+    ]
+  },
+  {
+    "id": "architectural_designer",
+    "family": "construction",
+    "title": "Architectural Designer",
+    "zh": "建筑设计师",
+    "aliases": ["architecture designer"],
+    "keywords": ["architectural design", "building design", "revit"],
+    "stems": ["architectural designer", "architectural design"]
+  },
+  {
+    "id": "industrial_designer",
+    "family": "design",
+    "title": "Industrial Designer",
+    "zh": "工业设计师",
+    "aliases": ["industrial product designer"],
+    "keywords": ["industrial design", "product aesthetics", "physical prototypes"],
+    "stems": [
+      "industrial designer",
+      {
+        "stem": "product designer",
+        "fields": ["Industrial Design"]
+      }
+    ]
+  },
+  {
+    "id": "drafter",
+    "family": "engineering",
+    "title": "CAD Drafter",
+    "zh": "CAD绘图员",
+    "aliases": ["drafter", "draftsperson", "draftsman", "design drafter"],
+    "keywords": ["cad drafting", "technical drawings", "autocad"],
+    "stems": ["drafter", "design drafter", "draftsman"]
+  },
+  {
+    "id": "research_scientist",
+    "family": "science",
+    "title": "Research Scientist",
+    "zh": "科研人员",
+    "aliases": [
+      "research fellow",
+      "scientific officer",
+      "associate scientist",
+      "postdoctoral researcher"
+    ],
+    "keywords": ["scientific research", "experimental design", "publications"],
+    "stems": [
+      "research fellow",
+      "research scientist",
+      "scientific",
+      "associate scientist",
+      "postdoctoral researcher",
+      {
+        "stem": "scientist",
+        "fields": [
+          "Chemistry & Physics",
+          "Sciences / Laboratory / R&D",
+          "Healthcare / Pharmaceutical"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "procurement_manager",
+    "family": "logistics",
+    "title": "Procurement Manager",
+    "zh": "采购经理",
+    "aliases": ["purchasing manager", "strategic sourcing manager"],
+    "keywords": ["procurement strategy", "supplier negotiations", "purchasing management"],
+    "stems": [
+      "procurement manager",
+      "assistant procurement manager",
+      "purchasing manager",
+      "strategic sourcing manager",
+      "procurement director",
+      "procurement team lead"
+    ]
+  },
+  {
+    "id": "kyc_analyst",
+    "family": "finance",
+    "title": "KYC Analyst",
+    "zh": "客户尽职调查专员",
+    "aliases": [],
+    "keywords": ["know your customer", "customer due diligence", "anti money laundering"],
+    "stems": ["kyc analyst", "kyc", "kyc & bank verification analyst"]
+  },
+  {
+    "id": "site_supervisor",
+    "family": "construction",
+    "title": "Site Supervisor",
+    "zh": "施工主管",
+    "aliases": [
+      "construction supervisor",
+      "foreman",
+      "construction foreman",
+      "construction site supervisor",
+      "architectural supervisor"
+    ],
+    "keywords": ["site supervision", "construction workers", "worksite"],
+    "stems": [
+      "site supervisor",
+      "construction supervisor",
+      "foreman",
+      "building construction supervisor",
+      "construction site supervisor",
+      "construction foreman",
+      "building construction general foreman",
+      "construction general foreman",
+      "site",
+      "construction assistant supervisor",
+      "construction project supervisor",
+      "architectural supervisor"
+    ]
+  },
+  {
+    "id": "brand_ambassador",
+    "family": "sales",
+    "title": "Brand Ambassador",
+    "zh": "品牌推广员",
+    "aliases": [],
+    "keywords": ["product demonstrations", "brand promotion", "promotional events"],
+    "stems": [
+      "brand ambassador",
+      "events ambassador",
+      "event promoter",
+      "event & sales ambassador",
+      "events & brand engagement"
+    ]
+  },
+  {
+    "id": "actuarial_analyst",
+    "family": "insurance",
+    "title": "Actuarial Analyst",
+    "zh": "精算分析师",
+    "aliases": [],
+    "keywords": ["actuarial", "insurance pricing", "reserving"],
+    "stems": ["actuarial analyst"]
+  },
+  {
+    "id": "leasing_executive",
+    "family": "real_estate",
+    "title": "Leasing Executive",
+    "zh": "租赁专员",
+    "aliases": [],
+    "keywords": ["leasing", "tenancy agreements", "lease renewals"],
+    "stems": ["leasing", "retail leasing"]
+  },
+  {
+    "id": "buyer",
+    "family": "retail",
+    "title": "Buyer",
+    "zh": "买手",
+    "aliases": [],
+    "keywords": ["retail buying", "range planning", "merchandise selection"],
+    "stems": ["buyer"]
+  },
+  {
+    "id": "underwriter",
+    "family": "insurance",
+    "title": "Underwriter",
+    "zh": "核保专员",
+    "aliases": ["assistant underwriter", "underwriting assistant"],
+    "keywords": ["underwriting", "insurance risk", "policy terms"],
+    "stems": ["underwriting", "underwriter", "assistant underwriter"]
+  },
+  {
+    "id": "youth_worker",
+    "family": "community",
+    "title": "Youth Worker",
+    "zh": "青少年社工",
+    "aliases": ["guidance officer"],
+    "keywords": ["youth services", "youth engagement", "youth mentoring"],
+    "stems": [
+      "youth worker",
+      "guidance",
+      {
+        "stem": "coach",
+        "fields": ["Social Services"]
+      }
+    ]
+  },
+  {
+    "id": "customer_service_manager",
+    "family": "customer_service",
+    "title": "Customer Service Manager",
+    "zh": "客服经理",
+    "aliases": [],
+    "keywords": ["customer service management", "service quality", "complaint handling"],
+    "stems": [
+      "customer service manager",
+      "assistant customer service manager",
+      "customer solutions manager",
+      "customer service lead"
+    ]
+  },
+  {
+    "id": "preschool_teacher",
+    "family": "education",
+    "title": "Preschool Teacher",
+    "zh": "幼儿教师",
+    "aliases": [
+      "preschool educator",
+      "preschool assistant teacher",
+      "early childhood educator",
+      "early years educator",
+      "kindergarten teacher",
+      "nursery teacher",
+      "幼师"
+    ],
+    "keywords": ["early childhood", "preschool education", "child development"],
+    "stems": [
+      "preschool educator",
+      "preschool assistant teacher",
+      "preschool teacher",
+      "early childhood educator",
+      "early years educator",
+      "beginning"
+    ]
+  },
+  {
+    "id": "advertising_sales_manager",
+    "family": "media",
+    "title": "Advertising Sales Manager",
+    "zh": "广告销售经理",
+    "aliases": [],
+    "keywords": ["advertising sales", "media sales", "advertiser accounts"],
+    "stems": ["advertising sales manager"]
+  },
+  {
+    "id": "digital_marketing_manager",
+    "family": "marketing",
+    "title": "Digital Marketing Manager",
+    "zh": "数字营销经理",
+    "aliases": [],
+    "keywords": ["digital campaigns", "performance marketing", "paid media"],
+    "stems": ["digital marketing manager"]
+  },
+  {
+    "id": "telemarketer",
+    "family": "sales",
+    "title": "Telemarketer",
+    "zh": "电话销售",
+    "aliases": ["telesales executive"],
+    "keywords": ["outbound calls", "telephone sales", "cold calling"],
+    "stems": ["telemarketer", "telesales"]
+  },
+  {
+    "id": "system_administrator",
+    "family": "technology",
+    "title": "System Administrator",
+    "zh": "系统管理员",
+    "aliases": ["systems administrator"],
+    "keywords": ["windows server", "active directory", "system administration"],
+    "stems": ["system administrator"]
+  },
+  {
+    "id": "security_manager",
+    "family": "trades",
+    "title": "Security Manager",
+    "zh": "安保经理",
+    "aliases": ["physical security manager", "security supervisor", "security team leader"],
+    "keywords": ["physical security", "guard deployment", "premises security"],
+    "stems": [
+      "physical security manager",
+      {
+        "stem": "security manager",
+        "fields": ["Security Services", "Security and Investigation"]
+      },
+      "security supervisor",
+      "security team leader",
+      {
+        "stem": "security operations",
+        "fields": ["Security and Investigation", "Security Services"]
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity_manager",
+    "family": "technology",
+    "title": "Cybersecurity Manager",
+    "zh": "网络安全经理",
+    "aliases": ["information security manager", "it security manager", "soc manager"],
+    "keywords": ["cybersecurity governance", "information security", "security compliance"],
+    "stems": [
+      "cybersecurity manager",
+      {
+        "stem": "security manager",
+        "fields": ["Information Technology"]
+      },
+      "it security manager",
+      "it security governance manager",
+      "ai security manager",
+      "soc lead",
+      "soc manager"
+    ]
+  },
+  {
+    "id": "legal_manager",
+    "family": "legal",
+    "title": "Legal Manager",
+    "zh": "法务经理",
+    "aliases": [],
+    "keywords": ["legal affairs", "legal compliance", "corporate governance"],
+    "stems": ["legal manager", "legal & compliance manager", "legal director"]
+  },
+  {
+    "id": "accounts_admin_executive",
+    "family": "accounting",
+    "title": "Accounts and Admin Executive",
+    "zh": "财务行政专员",
+    "aliases": ["accounts & admin executive", "accounts & admin assistant"],
+    "keywords": ["bookkeeping", "office administration", "accounts payable"],
+    "stems": [
+      "accounts & admin",
+      "accounts cum hr",
+      "finance and admin",
+      "accounting & admin",
+      "accounts admin",
+      "admin & account",
+      "accounts & procurement",
+      "admin cum accounts",
+      "admin and accounts"
+    ]
+  },
+  {
+    "id": "hr_admin_manager",
+    "family": "hr",
+    "title": "HR and Admin Manager",
+    "zh": "人事行政经理",
+    "aliases": ["hr & admin manager"],
+    "keywords": ["hr management", "office management", "employee relations"],
+    "stems": ["hr & admin manager"]
+  },
+  {
+    "id": "sales_marketing_executive",
+    "family": "sales",
+    "title": "Sales and Marketing Executive",
+    "zh": "销售营销专员",
+    "aliases": ["sales & marketing executive"],
+    "keywords": ["sales campaigns", "customer acquisition", "marketing promotion"],
+    "stems": [
+      "sales & marketing",
+      "event sales",
+      "event and sales",
+      "events & sales",
+      "marketing & sales",
+      "events sales",
+      "events sales & marketing"
+    ]
+  },
+  {
+    "id": "library_officer",
+    "family": "education",
+    "title": "Library Officer",
+    "zh": "图书管理员",
+    "aliases": ["library assistant", "library clerk", "图书馆助理"],
+    "keywords": ["library services", "cataloguing", "book circulation"],
+    "stems": ["library"]
+  },
+  {
+    "id": "infant_educator",
+    "family": "education",
+    "title": "Infant Educator",
+    "zh": "育婴师",
+    "aliases": ["infant care educator"],
+    "keywords": ["infant care", "infant development", "early childhood"],
+    "stems": ["infant educator", "infant care educator"]
+  },
+  {
+    "id": "claims_manager",
+    "family": "insurance",
+    "title": "Claims Manager",
+    "zh": "理赔经理",
+    "aliases": [],
+    "keywords": ["claims management", "insurance claims", "claims settlement"],
+    "stems": ["claims manager"]
+  },
+  {
+    "id": "secretary",
+    "family": "administration",
+    "title": "Secretary",
+    "zh": "秘书",
+    "aliases": ["personal assistant"],
+    "keywords": ["diary management", "travel arrangements", "executive correspondence"],
+    "stems": ["secretary"]
+  },
+  {
+    "id": "policy_administrator",
+    "family": "insurance",
+    "title": "Policy Administrator",
+    "zh": "保单管理专员",
+    "aliases": ["policy admin officer", "insurance administrator", "policy servicing executive"],
+    "keywords": ["policy administration", "insurance renewals", "policy endorsements"],
+    "stems": [
+      "policy admin",
+      "insurance admin",
+      "policy servicing",
+      "policy servicing manager",
+      "general insurance admin"
+    ]
+  },
+  {
+    "id": "network_engineer",
+    "family": "technology",
+    "title": "Network Engineer",
+    "zh": "网络工程师",
+    "aliases": [],
+    "keywords": ["network infrastructure", "routers", "switches", "tcp/ip"],
+    "stems": ["network engineer"]
+  },
+  {
+    "id": "cleaner",
+    "family": "trades",
+    "title": "Cleaner",
+    "zh": "保洁员",
+    "aliases": ["preschool cleaner", "cleaners", "janitor", "cleaning operative", "清洁工"],
+    "keywords": ["cleaning", "sanitation", "disinfection"],
+    "stems": ["cleaner", "preschool cleaner", "cleaners"]
+  },
+  {
+    "id": "chief_executive_officer",
+    "family": "management",
+    "title": "Chief Executive Officer",
+    "zh": "首席执行官",
+    "aliases": ["ceo", "managing director"],
+    "keywords": ["corporate strategy", "executive leadership", "board governance"],
+    "stems": ["chief executive", "managing director"]
+  },
+  {
+    "id": "chemist",
+    "family": "science",
+    "title": "Chemist",
+    "zh": "化学分析员",
+    "aliases": ["assistant chemist"],
+    "keywords": ["chemical analysis", "analytical chemistry", "chromatography"],
+    "stems": ["assistant chemist"]
+  },
+  {
+    "id": "research_development_engineer",
+    "family": "engineering",
+    "title": "Research and Development Engineer",
+    "zh": "研发工程师",
+    "aliases": ["r&d engineer", "research engineer", "assistant research engineer"],
+    "keywords": ["materials development", "engineering experiments", "product development"],
+    "stems": ["r&d engineer", "research engineer", "assistant research engineer"]
+  },
+  {
+    "id": "horticulturist",
+    "family": "agriculture",
+    "title": "Horticulturist",
+    "zh": "园艺师",
+    "aliases": ["gardener", "landscape gardener", "园林养护工", "绿化工"],
+    "keywords": ["horticulture", "plant care", "landscape maintenance"],
+    "stems": ["horticulturist"]
+  },
+  {
+    "id": "animal_care_officer",
+    "family": "agriculture",
+    "title": "Animal Care Officer",
+    "zh": "动物饲养员",
+    "aliases": [
+      "canine caretaker",
+      "animal care assistant",
+      "kennel assistant",
+      "kennel attendant",
+      "动物护理员"
+    ],
+    "keywords": ["animal husbandry", "animal welfare", "animal feeding"],
+    "stems": ["animal care", "canine caretaker"]
+  },
+  {
+    "id": "supply_chain_manager",
+    "family": "logistics",
+    "title": "Supply Chain Manager",
+    "zh": "供应链经理",
+    "aliases": [],
+    "keywords": ["supply chain management", "demand planning", "inventory management"],
+    "stems": [
+      "supply chain manager",
+      "supply chain operations manager",
+      "customer supply chain manager"
+    ]
+  },
+  {
+    "id": "dental_assistant",
+    "family": "healthcare",
+    "title": "Dental Assistant",
+    "zh": "口腔护士",
+    "aliases": ["dental surgery assistant", "dental nurse", "牙科助理"],
+    "keywords": ["chairside assistance", "dental instruments", "dental clinic"],
+    "stems": ["dental", "dental surgery"],
+    "excludedKeywords": [
+      "patient care",
+      "patient registration",
+      "clinical operations",
+      "process equipment preparation",
+      "field support",
+      "healthcare management",
+      "infection control"
+    ]
+  },
+  {
+    "id": "photographer",
+    "family": "media",
+    "title": "Photographer",
+    "zh": "摄影师",
+    "aliases": ["studio photographer", "photography assistant", "摄影助理"],
+    "keywords": ["photography", "photo editing", "studio lighting"],
+    "stems": ["photographer"]
+  },
+  {
+    "id": "content_producer",
+    "family": "media",
+    "title": "Content Producer",
+    "zh": "内容制作人",
+    "aliases": ["creative content producer", "media producer", "assistant producer"],
+    "keywords": ["content production", "scriptwriting", "digital storytelling"],
+    "stems": [
+      "content producer",
+      "creative content producer",
+      "media production",
+      "producer",
+      "assistant producer",
+      "digital media & content",
+      "content creation & design",
+      "school media production #bukit timah",
+      {
+        "stem": "production",
+        "fields": ["Advertising / Media", "Entertainment"]
+      }
+    ],
+    "excludedKeywords": ["programming", "enthusiasm to learn", "time management", "coordination"]
+  },
+  {
+    "id": "art_director",
+    "family": "design",
+    "title": "Art Director",
+    "zh": "美术指导",
+    "aliases": [],
+    "keywords": ["art direction", "creative direction", "visual concepts"],
+    "stems": ["art director"]
+  },
+  {
+    "id": "events_manager",
+    "family": "marketing",
+    "title": "Events Manager",
+    "zh": "活动经理",
+    "aliases": ["event manager", "event operations manager"],
+    "keywords": ["event management", "event budgets", "event logistics"],
+    "stems": ["events manager", "event operations manager", "event project manager"]
+  },
+  {
+    "id": "merchandiser",
+    "family": "retail",
+    "title": "Merchandiser",
+    "zh": "商品专员",
+    "aliases": ["assistant merchandiser", "visual merchandiser"],
+    "keywords": ["merchandising", "product assortment", "retail stock"],
+    "stems": ["assistant merchandiser", "merchandiser", "visual merchandiser"]
+  },
+  {
+    "id": "investment_banking_associate",
+    "family": "finance",
+    "title": "Investment Banking Associate",
+    "zh": "投资银行分析师",
+    "aliases": [],
+    "keywords": ["investment banking", "mergers and acquisitions", "capital raising"],
+    "stems": ["investment banking", "investment banking manager"]
+  },
+  {
+    "id": "trade_operations_analyst",
+    "family": "finance",
+    "title": "Trade Operations Analyst",
+    "zh": "交易运营专员",
+    "aliases": ["trade support officer", "trade support", "derivatives operations"],
+    "keywords": [
+      "trade settlement",
+      "trade confirmation",
+      "trade reconciliation",
+      "commodity trading"
+    ],
+    "stems": ["trade support", "trade operations", "derivatives operations"]
+  },
+  {
+    "id": "radiographer",
+    "family": "healthcare",
+    "title": "Radiographer",
+    "zh": "放射技师",
+    "aliases": [],
+    "keywords": ["radiography", "medical imaging", "x ray"],
+    "stems": ["radiographer", "radiography"],
+    "excludedKeywords": ["quality assurance", "quality improvement", "quality control"]
+  },
+  {
+    "id": "loan_officer",
+    "family": "finance",
+    "title": "Loan Officer",
+    "zh": "信贷专员",
+    "aliases": [],
+    "keywords": ["loan applications", "loan processing", "credit assessment"],
+    "stems": ["loan", "loans"]
+  },
+  {
+    "id": "credit_analyst",
+    "family": "finance",
+    "title": "Credit Analyst",
+    "zh": "信用分析师",
+    "aliases": [],
+    "keywords": ["credit analysis", "creditworthiness", "borrower assessment"],
+    "stems": ["credit analyst"]
+  },
+  {
+    "id": "quality_assurance_engineer",
+    "family": "engineering",
+    "title": "Quality Assurance Engineer",
+    "zh": "质量工程师",
+    "aliases": ["qa/qc engineer", "qa assistant engineer"],
+    "keywords": [
+      "quality assurance",
+      "quality control",
+      "material inspection",
+      "construction specifications"
+    ],
+    "stems": [
+      "qa engineer",
+      "qa assistant engineer",
+      {
+        "stem": "quality engineer",
+        "fields": ["Engineering", "Manufacturing"]
+      }
+    ]
+  },
+  {
+    "id": "accounting_finance_consultant",
+    "family": "consulting",
+    "title": "Accounting and Finance Consultant",
+    "zh": "财务咨询顾问",
+    "aliases": [],
+    "keywords": ["finance transformation", "accounting advisory", "financial processes"],
+    "stems": ["accounting and finance consultant"]
+  },
+  {
+    "id": "student_services_officer",
+    "family": "education",
+    "title": "Student Services Officer",
+    "zh": "学生事务专员",
+    "aliases": ["student management officer", "admissions officer", "student affairs officer"],
+    "keywords": ["student welfare", "student services", "student discipline"],
+    "stems": ["student management", "student affairs", "admissions"]
+  },
+  {
+    "id": "learning_support_educator",
+    "family": "education",
+    "title": "Learning Support Educator",
+    "zh": "特教老师",
+    "aliases": ["teacher aide", "learning support teacher", "classroom aide", "教学辅助员"],
+    "keywords": ["special education", "learning difficulties", "individual education plans"],
+    "stems": [
+      "learning support educator",
+      "1611 special educational needs support staff/yishun mrt",
+      "teacher aide",
+      "learning support teacher"
+    ]
+  },
+  {
+    "id": "cook",
+    "family": "hospitality",
+    "title": "Cook",
+    "zh": "厨师",
+    "aliases": [
+      "line cook",
+      "commis",
+      "commis chef",
+      "chef de partie",
+      "kitchen cook",
+      "chef",
+      "sous chef",
+      "head chef",
+      "executive chef",
+      "commis cook",
+      "research and development chef",
+      "厨师",
+      "主厨"
+    ],
+    "keywords": [
+      "food preparation",
+      "kitchen hygiene",
+      "haccp",
+      "mise en place",
+      "menu preparation",
+      "烹饪",
+      "厨房"
+    ],
+    "stems": ["commis", "sous chef", "research & development chef", "commis cook", "chef"],
+    "excludedKeywords": ["quality control", "baking"]
+  },
+  {
+    "id": "sports_manager",
+    "family": "sport",
+    "title": "Sports Manager",
+    "zh": "体育运营经理",
+    "aliases": [],
+    "keywords": ["sports management", "sports facilities", "recreation management"],
+    "stems": ["sports manager"]
+  },
+  {
+    "id": "lifeguard",
+    "family": "sport",
+    "title": "Lifeguard",
+    "zh": "救生员",
+    "aliases": ["pool guardian"],
+    "keywords": ["water rescue", "pool safety", "lifesaving"],
+    "stems": ["lifeguard", "pool guardian"]
+  },
+  {
+    "id": "pilates_instructor",
+    "family": "sport",
+    "title": "Pilates Instructor",
+    "zh": "普拉提教练",
+    "aliases": [],
+    "keywords": ["pilates", "reformer", "core training"],
+    "stems": ["pilates instructor"]
+  },
+  {
+    "id": "sports_coach",
+    "family": "sport",
+    "title": "Sports Coach",
+    "zh": "体育教练",
+    "aliases": [
+      "children's sports coach",
+      "swimming coach",
+      "football coach",
+      "basketball coach",
+      "游泳教练"
+    ],
+    "keywords": ["sports coaching", "athlete development", "physical education"],
+    "stems": [
+      "children s sports coach",
+      {
+        "stem": "coach",
+        "fields": ["Coaching & Instruction"]
+      }
+    ]
+  },
+  {
+    "id": "cleaning_operations_executive",
+    "family": "trades",
+    "title": "Cleaning Operations Executive",
+    "zh": "保洁主管",
+    "aliases": [],
+    "keywords": ["cleaning operations", "cleaning schedules", "cleaning staff"],
+    "stems": ["cleaning operations"]
+  },
+  {
+    "id": "personal_driver",
+    "family": "logistics",
+    "title": "Personal Driver",
+    "zh": "私人司机",
+    "aliases": ["chauffeur"],
+    "keywords": ["passenger transport", "safe driving", "vehicle maintenance"],
+    "stems": ["personal driver"]
+  },
+  {
+    "id": "family_support_worker",
+    "family": "community",
+    "title": "Family Support Worker",
+    "zh": "家庭服务社工",
+    "aliases": ["kidstart practitioner"],
+    "keywords": ["family support", "home visits", "early childhood development"],
+    "stems": ["kidstart practitioner"]
+  },
+  {
+    "id": "enrolled_nurse",
+    "family": "healthcare",
+    "title": "Enrolled Nurse",
+    "zh": "护士",
+    "aliases": ["登記護士", "登记护士"],
+    "keywords": ["hospital nursing", "geriatric nursing", "inpatient care", "病房护理"],
+    "stems": ["登記護士"],
+    "excludedKeywords": [
+      "nursing care",
+      "elderly care",
+      "wound dressing",
+      "infection control",
+      "patient education",
+      "nursing documentation",
+      "quality improvement",
+      "pronunciation",
+      "treatment",
+      "basic",
+      "photography",
+      "disease management",
+      "nursing management"
+    ]
+  },
+  {
+    "id": "dental_lab_technician",
+    "family": "healthcare",
+    "title": "Dental Laboratory Technician",
+    "zh": "义齿技工",
+    "aliases": ["dental lab technician"],
+    "keywords": ["dental prosthetics", "dental laboratory", "dental materials"],
+    "stems": ["dental lab technician"]
+  },
+  {
+    "id": "supply_chain_consultant",
+    "family": "consulting",
+    "title": "Supply Chain Consultant",
+    "zh": "供应链咨询顾问",
+    "aliases": ["supply chain and procurement consultant"],
+    "keywords": ["supply chain consulting", "procurement transformation", "logistics optimization"],
+    "stems": ["supply chain and procurement consultant"]
+  },
+  {
+    "id": "pharmacy_technician",
+    "family": "healthcare",
+    "title": "Pharmacy Technician",
+    "zh": "药剂员",
+    "aliases": [],
+    "keywords": ["medication dispensing", "pharmacy inventory", "pharmaceutical preparations"],
+    "stems": ["pharmacy technician"],
+    "excludedKeywords": [
+      "inventory management",
+      "able to work independently",
+      "medication administration",
+      "housekeeping",
+      "quality improvement",
+      "regulatory compliance"
+    ]
+  },
+  {
+    "id": "therapy_assistant",
+    "family": "healthcare",
+    "title": "Therapy Assistant",
+    "zh": "康复治疗助理",
+    "aliases": ["rehabilitation assistant", "康复助理"],
+    "keywords": ["rehabilitation", "physiotherapy", "occupational therapy"],
+    "stems": ["therapy"]
+  },
+  {
+    "id": "healthcare_consultant",
+    "family": "consulting",
+    "title": "Healthcare Consultant",
+    "zh": "医疗咨询顾问",
+    "aliases": ["healthcare and life science consultant"],
+    "keywords": ["healthcare consulting", "life sciences", "healthcare strategy"],
+    "stems": ["healthcare and life science consultant"]
+  },
+  {
+    "id": "healthcare_manager",
+    "family": "healthcare",
+    "title": "Healthcare Manager",
+    "zh": "医疗运营经理",
+    "aliases": [],
+    "keywords": ["healthcare operations", "clinical services", "healthcare management"],
+    "stems": [
+      "healthcare manager",
+      "healthcare operations manager",
+      "care manager",
+      "planning and development manager"
+    ]
+  },
+  {
+    "id": "application_engineer",
+    "family": "engineering",
+    "title": "Application Engineer",
+    "zh": "应用工程师",
+    "aliases": [],
+    "keywords": ["industrial applications", "equipment selection", "technical solutions"],
+    "stems": ["application engineer"]
+  },
+  {
+    "id": "corporate_development_manager",
+    "family": "finance",
+    "title": "Corporate Development Manager",
+    "zh": "企业发展经理",
+    "aliases": [],
+    "keywords": ["corporate development", "mergers and acquisitions", "strategic investments"],
+    "stems": ["corporate development manager"]
+  },
+  {
+    "id": "hse_manager",
+    "family": "construction",
+    "title": "HSE Manager",
+    "zh": "安全环保经理",
+    "aliases": ["health safety and environment manager"],
+    "keywords": ["health safety and environment", "ehs management", "workplace safety"],
+    "stems": ["hse manager", "construction ehs manager"]
+  },
+  {
+    "id": "transport_coordinator",
+    "family": "logistics",
+    "title": "Transport Coordinator",
+    "zh": "运输调度员",
+    "aliases": ["logistics planner", "transport dispatcher", "fleet dispatcher", "运输调度员"],
+    "keywords": ["transport scheduling", "delivery routes", "fleet coordination"],
+    "stems": ["transport", "logistics planner"]
+  },
+  {
+    "id": "quality_control_technician",
+    "family": "science",
+    "title": "Quality Control Technician",
+    "zh": "质检员",
+    "aliases": ["qc technician"],
+    "keywords": ["quality inspection", "laboratory testing", "quality control"],
+    "stems": ["qc technician"]
+  },
+  {
+    "id": "architectural_drafter",
+    "family": "construction",
+    "title": "Architectural Drafter",
+    "zh": "建筑绘图员",
+    "aliases": [],
+    "keywords": ["architectural drafting", "building drawings", "revit"],
+    "stems": ["architectural drafter", "interior design drafter"]
+  },
+  {
+    "id": "architect",
+    "family": "construction",
+    "title": "Architect",
+    "zh": "建筑师",
+    "aliases": ["project architect"],
+    "keywords": ["architecture", "building design", "architectural plans"],
+    "stems": [
+      "architect",
+      "project architect",
+      {
+        "stem": "design architect",
+        "fields": ["Architecture / Interior Design", "Building and Construction"]
+      }
+    ]
+  },
+  {
+    "id": "hospital_support_services_manager",
+    "family": "healthcare",
+    "title": "Hospital Support Services Manager",
+    "zh": "医院后勤经理",
+    "aliases": ["group hospitality manager"],
+    "keywords": [
+      "hospital housekeeping",
+      "hospital support services",
+      "portering",
+      "linen management"
+    ],
+    "stems": ["group hospitality manager"]
+  },
+  {
+    "id": "trainee_solicitor",
+    "family": "legal",
+    "title": "Trainee Solicitor",
+    "zh": "实习律师",
+    "aliases": [],
+    "keywords": ["legal training", "litigation", "conveyancing"],
+    "stems": ["trainee solicitor"]
+  },
+  {
+    "id": "consulting_engineer",
+    "family": "technology",
+    "title": "Consulting Engineer",
+    "zh": "咨询工程师",
+    "aliases": [],
+    "keywords": ["technical consulting", "enterprise solutions", "systems integration"],
+    "stems": ["consulting engineer"]
+  },
+  {
+    "id": "public_relations_manager",
+    "family": "marketing",
+    "title": "Public Relations Manager",
+    "zh": "公关经理",
+    "aliases": [],
+    "keywords": ["media relations", "public relations", "corporate communications"],
+    "stems": ["public relations manager", "assistant public relation manager"]
+  },
+  {
+    "id": "restaurant_supervisor",
+    "family": "hospitality",
+    "title": "Restaurant Supervisor",
+    "zh": "餐厅主管",
+    "aliases": ["f&b captain", "restaurant captain", "service supervisor", "service captain"],
+    "keywords": ["restaurant service", "service staff", "table service"],
+    "stems": ["f&b captain", "service supervisor"]
+  },
+  {
+    "id": "community_engagement_executive",
+    "family": "community",
+    "title": "Community Engagement Executive",
+    "zh": "社区服务专员",
+    "aliases": [],
+    "keywords": ["community outreach", "community development", "volunteer coordination"],
+    "stems": ["community engagement"]
+  },
+  {
+    "id": "pharmaceutical_product_specialist",
+    "family": "healthcare",
+    "title": "Pharmaceutical Product Specialist",
+    "zh": "医药产品专员",
+    "aliases": ["medical sales representative", "pharmaceutical sales representative"],
+    "keywords": ["pharmaceutical products", "laboratory chemicals", "medical sales"],
+    "stems": [
+      "pharmaceutical product",
+      {
+        "stem": "product",
+        "fields": ["Pharmaceuticals & Medical Devices"]
+      },
+      "medical sales"
+    ]
+  },
+  {
+    "id": "product_executive",
+    "family": "product",
+    "title": "Product Executive",
+    "zh": "产品专员",
+    "aliases": ["product management executive"],
+    "keywords": ["product lifecycle", "product launch", "product development"],
+    "stems": [
+      "product management",
+      {
+        "stem": "product",
+        "fields": [
+          "Product Management & Development",
+          "Actuarial",
+          "Purchasing, Procurement & Inventory"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "real_estate_executive",
+    "family": "real_estate",
+    "title": "Real Estate Executive",
+    "zh": "房地产专员",
+    "aliases": [
+      "property agent",
+      "estate agent",
+      "real estate agent",
+      "real estate salesperson",
+      "realtor",
+      "地产经纪",
+      "房产经纪人",
+      "置业顾问"
+    ],
+    "keywords": ["real estate", "property transactions", "property leasing"],
+    "stems": [
+      "property sales",
+      {
+        "stem": "real estate",
+        "fields": ["Commercial Sales, Leasing & Property Mgmt"]
+      },
+      "real estate manager"
+    ]
+  },
+  {
+    "id": "resident_engineer",
+    "family": "construction",
+    "title": "Resident Engineer",
+    "zh": "驻场工程师",
+    "aliases": ["resident technical officer"],
+    "keywords": [],
+    "stems": ["resident engineer", "resident technical", "architectural resident technical"]
+  },
+  {
+    "id": "devops_engineer",
+    "family": "technology",
+    "title": "DevOps Engineer",
+    "zh": "运维开发工程师",
+    "aliases": ["devsecops engineer"],
+    "keywords": [],
+    "stems": ["devops engineer", "devsecops engineer"]
+  },
+  {
+    "id": "production_planner",
+    "family": "manufacturing",
+    "title": "Production Planner",
+    "zh": "生产计划员",
+    "aliases": ["material planner", "supply chain planner", "production planning"],
+    "keywords": [],
+    "stems": [
+      "production planner",
+      "production admin",
+      "supply chain planner",
+      "demand & supply planning",
+      "material planner",
+      "production planning",
+      {
+        "stem": "planner",
+        "fields": ["Production, Planning & Scheduling", "Manufacturing", "Logistics / Supply Chain"]
+      }
+    ]
+  },
+  {
+    "id": "beauty_consultant",
+    "family": "personal_care",
+    "title": "Beauty Consultant",
+    "zh": "美容顾问",
+    "aliases": ["beauty advisor", "beauty sales associate"],
+    "keywords": [],
+    "stems": ["beauty consultant", "beauty advisor", "wellness consultant", "beauty sales"]
+  },
+  {
+    "id": "procurement_engineer",
+    "family": "engineering",
+    "title": "Procurement Engineer",
+    "zh": "采购工程师",
+    "aliases": ["sourcing engineer"],
+    "keywords": [],
+    "stems": ["procurement engineer", "sourcing engineer"]
+  },
+  {
+    "id": "architectural_manager",
+    "family": "construction",
+    "title": "Architectural Manager",
+    "zh": "建筑设计经理",
+    "aliases": ["architecture manager"],
+    "keywords": [],
+    "stems": [
+      "architectural manager",
+      "architecture manager",
+      "assistant architectural manager",
+      "architectural project manager"
+    ]
+  },
+  {
+    "id": "financial_advisor",
+    "family": "finance",
+    "title": "Financial Advisor",
+    "zh": "理财顾问",
+    "aliases": [
+      "financial adviser",
+      "financial consultant",
+      "financial services consultant",
+      "personal financial consultant",
+      "wealth consultant"
+    ],
+    "keywords": [],
+    "stems": [
+      "financial services consultant",
+      "wealth solution consultant",
+      "personal financial consultant",
+      "financial advisor",
+      "wealth planning manager",
+      {
+        "stem": "financial consultant",
+        "fields": ["Banking and Finance"]
+      }
+    ]
+  },
+  {
+    "id": "insurance_agent",
+    "family": "insurance",
+    "title": "Insurance Agent",
+    "zh": "保险代理人",
+    "aliases": [
+      "insurance sales executive",
+      "insurance adviser",
+      "insurance advisor",
+      "保险代理人",
+      "life insurance agent",
+      "insurance sales representative",
+      "保险销售",
+      "保险业务员"
+    ],
+    "keywords": [
+      "insurance sales",
+      "life insurance policies",
+      "insurance needs analysis",
+      "policy renewals",
+      "保险销售",
+      "保单讲解"
+    ],
+    "stems": [
+      "insurance sales",
+      {
+        "stem": "financial consultant",
+        "fields": ["Insurance"]
+      }
+    ],
+    "excludedKeywords": [
+      "wealth accumulation",
+      "financial consultancy",
+      "investment management",
+      "developing existing client relationships",
+      "financial planning",
+      "multitasking",
+      "presentation skills"
+    ]
+  },
+  {
+    "id": "relationship_manager",
+    "family": "finance",
+    "title": "Relationship Manager",
+    "zh": "银行客户经理",
+    "aliases": [
+      "personal banker",
+      "assistant relationship manager",
+      "corporate banking relationship manager",
+      "private banker"
+    ],
+    "keywords": [],
+    "stems": [
+      "relationship manager",
+      "assistant relationship manager",
+      "personal banker",
+      "corporate banking relationship manager",
+      "corporate banking",
+      "private banking relationship manager"
+    ]
+  },
+  {
+    "id": "office_manager",
+    "family": "administration",
+    "title": "Office Manager",
+    "zh": "行政经理",
+    "aliases": ["administration manager", "admin manager", "office supervisor"],
+    "keywords": [],
+    "stems": ["admin manager", "office manager", "admin supervisor"]
+  },
+  {
+    "id": "cybersecurity_consultant",
+    "family": "technology",
+    "title": "Cybersecurity Consultant",
+    "zh": "网络安全顾问",
+    "aliases": [
+      "cyber security consultant",
+      "information security consultant",
+      "it security consultant"
+    ],
+    "keywords": [],
+    "stems": [
+      "cybersecurity consultant",
+      "security consultant",
+      "information security consultant",
+      "grc consultant",
+      "cyber security consultant",
+      "it security consultant"
+    ]
+  },
+  {
+    "id": "pharmacist",
+    "family": "healthcare",
+    "title": "Pharmacist",
+    "zh": "药剂师",
+    "aliases": ["registered pharmacist", "hospital pharmacist", "locum pharmacist", "药师"],
+    "keywords": [],
+    "stems": ["pharmacist", "hospital pharmacist", "locum pharmacist"],
+    "excludedKeywords": [
+      "quality assurance",
+      "quality improvement",
+      "accessibility",
+      "treatment",
+      "personal care"
+    ]
+  },
+  {
+    "id": "special_education_teacher",
+    "family": "education",
+    "title": "Special Education Teacher",
+    "zh": "特殊教育教师",
+    "aliases": [
+      "special needs educator",
+      "early intervention teacher",
+      "early intervention educator"
+    ],
+    "keywords": [],
+    "stems": [
+      "special education teacher",
+      "early intervention teacher",
+      "early intervention educator",
+      "special needs educator"
+    ]
+  },
+  {
+    "id": "physiotherapist",
+    "family": "healthcare",
+    "title": "Physiotherapist",
+    "zh": "物理治疗师",
+    "aliases": ["physical therapist", "理疗师"],
+    "keywords": [],
+    "stems": ["physiotherapist"],
+    "excludedKeywords": ["interpersonal skills", "quality improvement", "team player", "hospitals"]
+  },
+  {
+    "id": "production_manager",
+    "family": "manufacturing",
+    "title": "Production Manager",
+    "zh": "生产主管",
+    "aliases": [
+      "production supervisor",
+      "manufacturing supervisor",
+      "manufacturing manager",
+      "factory manager"
+    ],
+    "keywords": [],
+    "stems": [
+      "manufacturing supervisor",
+      "food manufacturing supervisor",
+      "production supervisor",
+      "manufacturing manager",
+      "manufacturing production manager",
+      "production manager",
+      "manufacturing operations manager",
+      "manufacturing lead",
+      {
+        "stem": "production",
+        "fields": ["Production, Planning & Scheduling", "Manufacturing"]
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity_engineer",
+    "family": "technology",
+    "title": "Cybersecurity Engineer",
+    "zh": "网络安全工程师",
+    "aliases": [
+      "cyber security engineer",
+      "it security engineer",
+      "network security engineer",
+      "cloud security engineer"
+    ],
+    "keywords": [],
+    "stems": [
+      "cybersecurity engineer",
+      "cloud security engineer",
+      "cyber security engineer",
+      "network security engineer",
+      "it security engineer",
+      "ict security engineer",
+      "cyber cloud platform security engineer",
+      "cybersecurity platform engineer",
+      "lead cybersecurity engineer",
+      "application security engineer",
+      "system security engineer",
+      {
+        "stem": "security engineer",
+        "fields": ["Information Technology"]
+      }
+    ]
+  },
+  {
+    "id": "bim_modeller",
+    "family": "construction",
+    "title": "BIM Modeller",
+    "zh": "BIM建模师",
+    "aliases": ["bim modeler", "bim coordinator", "architectural bim coordinator"],
+    "keywords": [],
+    "stems": ["bim modeller", "bim", "architectural bim", "bim modeler", "digital engineer"]
+  },
+  {
+    "id": "erp_consultant",
+    "family": "technology",
+    "title": "ERP Consultant",
+    "zh": "ERP实施顾问",
+    "aliases": [
+      "sap consultant",
+      "sap fico consultant",
+      "workday consultant",
+      "peoplesoft consultant"
+    ],
+    "keywords": [],
+    "stems": [
+      "sap fico consultant",
+      "sap consultant",
+      "workday consultant",
+      "sap sd consultant",
+      "sap mm consultant",
+      "sap pp consultant",
+      "sap mm/wm consultant",
+      "sap sd/cs consultant",
+      "peoplesoft consultant"
+    ]
+  },
+  {
+    "id": "occupational_therapist",
+    "family": "healthcare",
+    "title": "Occupational Therapist",
+    "zh": "作业治疗师",
+    "aliases": ["职能治疗师"],
+    "keywords": [],
+    "stems": ["occupational therapist"],
+    "excludedKeywords": [
+      "treatment",
+      "quality improvement",
+      "nursing",
+      "interpersonal skills",
+      "able to work independently",
+      "administration"
+    ]
+  },
+  {
+    "id": "ic_design_engineer",
+    "family": "engineering",
+    "title": "IC Design Engineer",
+    "zh": "集成电路设计工程师",
+    "aliases": [
+      "analog ic design engineer",
+      "physical design engineer",
+      "design verification engineer",
+      "soc design engineer"
+    ],
+    "keywords": [],
+    "stems": [
+      "ic design engineer",
+      "physical design engineer",
+      "analog ic design engineer",
+      "design verification engineer",
+      "soc design engineer"
+    ]
+  },
+  {
+    "id": "telecommunications_engineer",
+    "family": "engineering",
+    "title": "Telecommunications Engineer",
+    "zh": "通信工程师",
+    "aliases": ["telecom engineer", "telecommunication engineer"],
+    "keywords": [],
+    "stems": ["telecom engineer"]
+  },
+  {
+    "id": "lecturer",
+    "family": "education",
+    "title": "Lecturer",
+    "zh": "大学讲师",
+    "aliases": ["university lecturer", "polytechnic lecturer"],
+    "keywords": [],
+    "stems": ["lecturer"]
+  },
+  {
+    "id": "nurse_manager",
+    "family": "healthcare",
+    "title": "Nurse Manager",
+    "zh": "护士长",
+    "aliases": ["nurse in charge", "nursing manager"],
+    "keywords": [],
+    "stems": ["nurse manager", "nurse in charge"],
+    "excludedKeywords": ["nursing care", "treatment", "leadership"]
+  },
+  {
+    "id": "planning_engineer",
+    "family": "construction",
+    "title": "Planning Engineer",
+    "zh": "计划工程师",
+    "aliases": ["project planner", "project scheduler"],
+    "keywords": [],
+    "stems": ["planning engineer", "project planner", "construction bbs & rebar scheduler"]
+  },
+  {
+    "id": "quality_assurance_officer",
+    "family": "manufacturing",
+    "title": "Quality Assurance Officer",
+    "zh": "质量专员",
+    "aliases": ["quality assurance executive", "qa specialist"],
+    "keywords": [],
+    "stems": ["quality assurance"]
+  },
+  {
+    "id": "securities_dealer",
+    "family": "finance",
+    "title": "Securities Dealer",
+    "zh": "证券交易员",
+    "aliases": ["securities trader", "stockbroker"],
+    "keywords": [],
+    "stems": ["securities dealer", "securities dealing lead"]
+  },
+  {
+    "id": "biotechnologist",
+    "family": "science",
+    "title": "Biotechnologist",
+    "zh": "生物技术员",
+    "aliases": ["manufacturing biotechnologist"],
+    "keywords": [],
+    "stems": ["manufacturing biotechnologist", "biotechnologist"]
+  },
+  {
+    "id": "logistics_customer_service",
+    "family": "logistics",
+    "title": "Logistics Customer Service Executive",
+    "zh": "物流客服",
+    "aliases": [
+      "airfreight customer service",
+      "freight customer service",
+      "logistics customer service"
+    ],
+    "keywords": [],
+    "stems": [
+      "logistics customer service",
+      "airfreight customer service",
+      "air import customer service",
+      "export customer service",
+      "air export customer service",
+      "import customer service"
+    ]
+  },
+  {
+    "id": "copywriter",
+    "family": "media",
+    "title": "Copywriter",
+    "zh": "文案策划",
+    "aliases": ["content writer"],
+    "keywords": ["advertising copy", "brand copywriting", "product copywriting", "广告文案"],
+    "stems": ["copywriter", "content writer", "writer"],
+    "excludedKeywords": ["writing", "editing", "content creation"]
+  },
+  {
+    "id": "nurse_educator",
+    "family": "healthcare",
+    "title": "Nurse Educator",
+    "zh": "护理培训师",
+    "aliases": ["clinical instructor"],
+    "keywords": [],
+    "stems": ["nurse educator", "clinical instructor"],
+    "excludedKeywords": [
+      "critical thinking",
+      "clinical supervision",
+      "nursing care",
+      "staff development",
+      "learning needs analysis",
+      "infection control",
+      "treatment",
+      "investigation",
+      "medical records",
+      "rehabilitation",
+      "quality improvement"
+    ]
+  },
+  {
+    "id": "it_consultant",
+    "family": "technology",
+    "title": "IT Consultant",
+    "zh": "IT咨询顾问",
+    "aliases": [
+      "software consultant",
+      "information technology consultant",
+      "implementation consultant",
+      "application consultant"
+    ],
+    "keywords": [],
+    "stems": [
+      "software consultant",
+      "it consultant",
+      "information technology consultant",
+      "professional services consultant",
+      "implementation consultant",
+      "application consultant",
+      {
+        "stem": "technical consultant",
+        "fields": ["Information Technology", "Risk Consulting", "Banking and Finance"]
+      }
+    ]
+  },
+  {
+    "id": "robotics_engineer",
+    "family": "engineering",
+    "title": "Robotics Engineer",
+    "zh": "机器人工程师",
+    "aliases": ["robotics developer"],
+    "keywords": [],
+    "stems": ["robotics engineer"]
+  },
+  {
+    "id": "paramedic",
+    "family": "healthcare",
+    "title": "Paramedic",
+    "zh": "急救员",
+    "aliases": ["emergency medical technician"],
+    "keywords": [],
+    "stems": ["paramedic"]
+  },
+  {
+    "id": "production_operator",
+    "family": "manufacturing",
+    "title": "Production Operator",
+    "zh": "生产操作员",
+    "aliases": [
+      "manufacturing operator",
+      "factory operator",
+      "生产工人",
+      "factory worker",
+      "assembly worker",
+      "production assembler",
+      "assembly line worker",
+      "装配工",
+      "普工"
+    ],
+    "keywords": ["production line operation", "factory assembly", "machine feeding", "生产线操作"],
+    "stems": [
+      "manufacturing operator",
+      "production operator",
+      {
+        "stem": "operator",
+        "fields": ["Machine Operators", "Manufacturing"]
+      }
+    ],
+    "excludedKeywords": ["provided", "housekeeping", "microsoft word", "work instructions"]
+  },
+  {
+    "id": "bank_operations_officer",
+    "family": "finance",
+    "title": "Bank Operations Officer",
+    "zh": "银行运营专员",
+    "aliases": [
+      "banking operations officer",
+      "bank operations analyst",
+      "banking operations analyst"
+    ],
+    "keywords": [],
+    "stems": [
+      "bank operations",
+      "banking operations",
+      "new bank operations analyst",
+      "bank operations analyst",
+      "banking operations analyst"
+    ]
+  },
+  {
+    "id": "housekeeping_supervisor",
+    "family": "hospitality",
+    "title": "Housekeeping Supervisor",
+    "zh": "客房主管",
+    "aliases": ["housekeeping manager"],
+    "keywords": [],
+    "stems": ["housekeeping supervisor"]
+  },
+  {
+    "id": "company_secretary",
+    "family": "legal",
+    "title": "Company Secretary",
+    "zh": "公司秘书",
+    "aliases": ["corporate secretarial executive", "corporate secretary"],
+    "keywords": [],
+    "stems": ["corporate secretarial"]
+  },
+  {
+    "id": "baker",
+    "family": "hospitality",
+    "title": "Baker",
+    "zh": "烘焙师",
+    "aliases": [
+      "bread baker",
+      "pastry baker",
+      "面包师",
+      "pastry chef",
+      "pastry cook",
+      "patisserie chef",
+      "西点师",
+      "糕点师"
+    ],
+    "keywords": [],
+    "stems": ["baker"]
+  },
+  {
+    "id": "it_project_manager",
+    "family": "technology",
+    "title": "IT Project Manager",
+    "zh": "IT项目经理",
+    "aliases": ["information technology project manager"],
+    "keywords": [],
+    "stems": [
+      "it project manager",
+      "information technology project manager",
+      "infrastructure project manager"
+    ]
+  },
+  {
+    "id": "quality_assurance_manager",
+    "family": "manufacturing",
+    "title": "Quality Assurance Manager",
+    "zh": "质量经理",
+    "aliases": ["qa manager", "quality manager"],
+    "keywords": [],
+    "stems": ["qa manager", "manufacturing quality director"]
+  },
+  {
+    "id": "fund_accountant",
+    "family": "accounting",
+    "title": "Fund Accountant",
+    "zh": "基金会计",
+    "aliases": ["fund accounting officer", "fund accounting manager"],
+    "keywords": [],
+    "stems": [
+      "fund accounting",
+      "alternative ops fund accounting",
+      "fund accounting & admin",
+      "fund accounting manager"
+    ]
+  },
+  {
+    "id": "optical_engineer",
+    "family": "engineering",
+    "title": "Optical Engineer",
+    "zh": "光学工程师",
+    "aliases": ["optics engineer"],
+    "keywords": [],
+    "stems": ["optics engineer"]
+  },
+  {
+    "id": "pharmaceutical_technician",
+    "family": "manufacturing",
+    "title": "Pharmaceutical Manufacturing Technician",
+    "zh": "制药技术员",
+    "aliases": ["pharmatechnologist"],
+    "keywords": [],
+    "stems": [
+      "pharmatechnologist",
+      {
+        "stem": "production",
+        "fields": ["Pharmaceuticals & Medical Devices"]
+      }
+    ]
+  },
+  {
+    "id": "ux_researcher",
+    "family": "design",
+    "title": "UX Researcher",
+    "zh": "用户研究员",
+    "aliases": ["user experience researcher"],
+    "keywords": [],
+    "stems": ["ux researcher"]
+  },
+  {
+    "id": "carpenter",
+    "family": "trades",
+    "title": "Carpenter",
+    "zh": "木工",
+    "aliases": [
+      "construction carpenter",
+      "carpentry supervisor",
+      "joiner",
+      "cabinet maker",
+      "cabinetmaker",
+      "木工学徒",
+      "家具木工"
+    ],
+    "keywords": [],
+    "stems": ["construction carpenter", "construction site carpenter supervisor", "carpenter"]
+  },
+  {
+    "id": "ict_trainer",
+    "family": "education",
+    "title": "ICT Trainer",
+    "zh": "计算机培训讲师",
+    "aliases": ["ict educator", "ict and media trainer"],
+    "keywords": [],
+    "stems": ["ict educator", "ict and media trainer"]
+  },
+  {
+    "id": "welding_engineer",
+    "family": "engineering",
+    "title": "Welding Engineer",
+    "zh": "焊接工程师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["welding engineer"]
+  },
+  {
+    "id": "audio_visual_technician",
+    "family": "trades",
+    "title": "Audio Visual Technician",
+    "zh": "音视频技术员",
+    "aliases": ["av technician", "audiovisual technician"],
+    "keywords": [],
+    "stems": ["audio visual technician"]
+  },
+  {
+    "id": "data_protection_officer",
+    "family": "legal",
+    "title": "Data Protection Officer",
+    "zh": "数据保护专员",
+    "aliases": ["privacy officer"],
+    "keywords": [],
+    "stems": ["data protection"]
+  },
+  {
+    "id": "treasury_officer",
+    "family": "finance",
+    "title": "Treasury Officer",
+    "zh": "资金专员",
+    "aliases": ["treasury executive"],
+    "keywords": [],
+    "stems": ["treasury"]
+  },
+  {
+    "id": "trade_finance_officer",
+    "family": "finance",
+    "title": "Trade Finance Officer",
+    "zh": "贸易融资专员",
+    "aliases": ["trade finance executive"],
+    "keywords": [],
+    "stems": ["trade finance"]
+  },
+  {
+    "id": "driver",
+    "family": "logistics",
+    "title": "Driver",
+    "zh": "司机",
+    "aliases": [
+      "lorry driver",
+      "truck driver",
+      "货车司机",
+      "heavy goods vehicle driver",
+      "hgv driver",
+      "货运司机"
+    ],
+    "keywords": ["goods vehicle driving", "truck deliveries", "货运驾驶", "货车运输"],
+    "stems": ["driver", "lorry driver"],
+    "excludedKeywords": ["time management", "vehicle maintenance"]
+  },
+  {
+    "id": "sustainability_manager",
+    "family": "consulting",
+    "title": "Sustainability Manager",
+    "zh": "可持续发展经理",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["sustainability manager"]
+  },
+  {
+    "id": "regulatory_affairs_specialist",
+    "family": "healthcare",
+    "title": "Regulatory Affairs Specialist",
+    "zh": "药品注册专员",
+    "aliases": ["regulatory affairs officer", "regulatory affairs manager"],
+    "keywords": [],
+    "stems": ["regulatory affairs manager", "regulatory affairs"],
+    "excludedKeywords": [
+      "new product introduction",
+      "quality assurance",
+      "product development",
+      "regulatory compliance"
+    ]
+  },
+  {
+    "id": "equipment_engineer",
+    "family": "engineering",
+    "title": "Equipment Engineer",
+    "zh": "设备工程师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["equipment engineer"]
+  },
+  {
+    "id": "maintenance_engineer",
+    "family": "engineering",
+    "title": "Maintenance Engineer",
+    "zh": "设备维修工程师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["maintenance engineer"]
+  },
+  {
+    "id": "facilities_engineer",
+    "family": "engineering",
+    "title": "Facilities Engineer",
+    "zh": "设施工程师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["facilities engineer"]
+  },
+  {
+    "id": "process_technician",
+    "family": "trades",
+    "title": "Process Technician",
+    "zh": "工艺技术员",
+    "aliases": ["operations technician"],
+    "keywords": [],
+    "stems": ["process technician", "operations technician"]
+  },
+  {
+    "id": "enforcement_officer",
+    "family": "government",
+    "title": "Enforcement Officer",
+    "zh": "执法员",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["enforcement"]
+  },
+  {
+    "id": "clinical_coder",
+    "family": "healthcare",
+    "title": "Clinical Coder",
+    "zh": "病案编码员",
+    "aliases": ["medical coder"],
+    "keywords": [],
+    "stems": ["clinical coder"]
+  },
+  {
+    "id": "pharmacy_assistant",
+    "family": "healthcare",
+    "title": "Pharmacy Assistant",
+    "zh": "药房助理",
+    "aliases": ["dispensary assistant", "药店营业员"],
+    "keywords": [],
+    "stems": ["pharmacy"]
+  },
+  {
+    "id": "warehouse_supervisor",
+    "family": "logistics",
+    "title": "Warehouse Supervisor",
+    "zh": "仓库主管",
+    "aliases": ["warehouse manager"],
+    "keywords": [],
+    "stems": ["warehouse supervisor"]
+  },
+  {
+    "id": "welder",
+    "family": "trades",
+    "title": "Welder",
+    "zh": "焊工",
+    "aliases": [
+      "tig welder",
+      "mig welder",
+      "arc welder",
+      "welding apprentice",
+      "电焊工",
+      "焊工学徒"
+    ],
+    "keywords": [],
+    "stems": ["welder"]
+  },
+  {
+    "id": "florist",
+    "family": "retail",
+    "title": "Florist",
+    "zh": "花艺师",
+    "aliases": ["floral designer", "flower arranger", "花艺助理"],
+    "keywords": [],
+    "stems": ["florist"]
+  },
+  {
+    "id": "performing_artiste",
+    "family": "media",
+    "title": "Performing Artiste",
+    "zh": "演艺人员",
+    "aliases": [
+      "performing artist",
+      "actor",
+      "actress",
+      "dancer",
+      "singer",
+      "musician",
+      "演员",
+      "舞蹈演员",
+      "歌手",
+      "乐手"
+    ],
+    "keywords": [],
+    "stems": ["performing artiste"]
+  },
+  {
+    "id": "vocational_coach",
+    "family": "community",
+    "title": "Vocational Coach",
+    "zh": "职业辅导员",
+    "aliases": ["job coach"],
+    "keywords": [],
+    "stems": ["vocational coach"]
+  },
+  {
+    "id": "security_investigator",
+    "family": "trades",
+    "title": "Security Investigator",
+    "zh": "安保调查员",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["security investigator"]
+  },
+  {
+    "id": "environmental_consultant",
+    "family": "consulting",
+    "title": "Environmental Consultant",
+    "zh": "环境咨询顾问",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["environmental consultant"]
+  },
+  {
+    "id": "front_office_manager",
+    "family": "hospitality",
+    "title": "Front Office Manager",
+    "zh": "前厅经理",
+    "aliases": ["assistant front office manager"],
+    "keywords": [],
+    "stems": [
+      "assistant front office manager",
+      {
+        "stem": "duty manager",
+        "fields": ["Hospitality"]
+      }
+    ]
+  },
+  {
+    "id": "phlebotomist",
+    "family": "healthcare",
+    "title": "Phlebotomist",
+    "zh": "采血员",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["phlebotomist"]
+  },
+  {
+    "id": "investment_portfolio_analyst",
+    "family": "finance",
+    "title": "Portfolio Analyst",
+    "zh": "投资组合分析师",
+    "aliases": ["portfolio management associate"],
+    "keywords": [],
+    "stems": [
+      "portfolio management",
+      {
+        "stem": "real estate",
+        "fields": ["Banking and Finance"]
+      }
+    ]
+  },
+  {
+    "id": "solutions_architect",
+    "family": "technology",
+    "title": "Solutions Architect",
+    "zh": "解决方案架构师",
+    "aliases": ["solution architect"],
+    "keywords": [],
+    "stems": [
+      "design architect/ technical project consultant",
+      "solution architect",
+      {
+        "stem": "design architect",
+        "fields": ["Information Technology"]
+      }
+    ]
+  },
+  {
+    "id": "it_governance_specialist",
+    "family": "technology",
+    "title": "IT Governance Specialist",
+    "zh": "IT治理专员",
+    "aliases": ["it governance officer"],
+    "keywords": [],
+    "stems": ["it governance"]
+  },
+  {
+    "id": "hr_consultant",
+    "family": "hr",
+    "title": "HR Consultant",
+    "zh": "人力资源顾问",
+    "aliases": ["human resources consultant"],
+    "keywords": [],
+    "stems": ["consultant hr"]
+  },
+  {
+    "id": "hair_consultant",
+    "family": "personal_care",
+    "title": "Hair Consultant",
+    "zh": "头皮护理顾问",
+    "aliases": ["hair care consultant", "scalp care consultant", "头皮护理师"],
+    "keywords": [],
+    "stems": ["hair consultant"]
+  },
+  {
+    "id": "presales_consultant",
+    "family": "technology",
+    "title": "Presales Consultant",
+    "zh": "售前顾问",
+    "aliases": ["pre sales consultant"],
+    "keywords": [],
+    "stems": ["presales consultant", "pre sales consultant"]
+  },
+  {
+    "id": "pcb_design_engineer",
+    "family": "engineering",
+    "title": "PCB Design Engineer",
+    "zh": "PCB设计工程师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["pcb design engineer"]
+  },
+  {
+    "id": "hvac_engineer",
+    "family": "engineering",
+    "title": "HVAC Engineer",
+    "zh": "暖通工程师",
+    "aliases": ["hvac design engineer", "acmv design engineer"],
+    "keywords": [],
+    "stems": ["hvac design engineer", "acmv design engineer"]
+  },
+  {
+    "id": "educational_therapist",
+    "family": "education",
+    "title": "Educational Therapist",
+    "zh": "学习能力治疗师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["educational therapist"]
+  },
+  {
+    "id": "education_centre_manager",
+    "family": "education",
+    "title": "Education Centre Manager",
+    "zh": "教育培训中心主任",
+    "aliases": ["campus manager"],
+    "keywords": [],
+    "stems": ["campus manager", "teacher manager"]
+  },
+  {
+    "id": "educational_psychologist",
+    "family": "healthcare",
+    "title": "Educational Psychologist",
+    "zh": "教育心理咨询师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["educational psychologist"]
+  },
+  {
+    "id": "marine_engineer",
+    "family": "engineering",
+    "title": "Marine Engineer",
+    "zh": "轮机工程师",
+    "aliases": ["second engineer", "2nd engineer"],
+    "keywords": [],
+    "stems": ["2nd engineer"]
+  },
+  {
+    "id": "beautician",
+    "family": "personal_care",
+    "title": "Beautician",
+    "zh": "美容师",
+    "aliases": [
+      "beauty therapist",
+      "美容师",
+      "esthetician",
+      "aesthetician",
+      "facial therapist",
+      "美容技师"
+    ],
+    "keywords": [],
+    "stems": ["beautician"]
+  },
+  {
+    "id": "orthopaedic_technician",
+    "family": "healthcare",
+    "title": "Orthopaedic Technician",
+    "zh": "骨科石膏技术员",
+    "aliases": ["plaster technician", "cast technician"],
+    "keywords": [],
+    "stems": ["plaster technician"]
+  },
+  {
+    "id": "kitchen_assistant",
+    "family": "hospitality",
+    "title": "Kitchen Assistant",
+    "zh": "帮厨",
+    "aliases": [
+      "kitchen helper",
+      "kitchen porter",
+      "dishwasher",
+      "dishwashing attendant",
+      "洗碗工",
+      "厨房杂工"
+    ],
+    "keywords": [],
+    "stems": ["kitchen helper"]
+  },
+  {
+    "id": "speech_therapist",
+    "family": "healthcare",
+    "title": "Speech Therapist",
+    "zh": "言语治疗师",
+    "aliases": ["speech language therapist"],
+    "keywords": [],
+    "stems": ["speech therapist"]
+  },
+  {
+    "id": "sonographer",
+    "family": "healthcare",
+    "title": "Sonographer",
+    "zh": "超声技师",
+    "aliases": ["ultrasound technologist"],
+    "keywords": [],
+    "stems": ["sonographer"]
+  },
+  {
+    "id": "dietitian",
+    "family": "healthcare",
+    "title": "Dietitian",
+    "zh": "营养师",
+    "aliases": ["registered dietitian"],
+    "keywords": [],
+    "stems": ["dietitian"]
+  },
+  {
+    "id": "respiratory_therapist",
+    "family": "healthcare",
+    "title": "Respiratory Therapist",
+    "zh": "呼吸治疗师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["respiratory therapist"]
+  },
+  {
+    "id": "physician",
+    "family": "healthcare",
+    "title": "Physician",
+    "zh": "医生",
+    "aliases": ["resident physician", "medical doctor"],
+    "keywords": [],
+    "stems": ["resident physician"]
+  },
+  {
+    "id": "podiatrist",
+    "family": "healthcare",
+    "title": "Podiatrist",
+    "zh": "足病治疗师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["podiatrist"]
+  },
+  {
+    "id": "audiologist",
+    "family": "healthcare",
+    "title": "Audiologist",
+    "zh": "听力师",
+    "aliases": [],
+    "keywords": [],
+    "stems": ["audiologist"]
+  },
+  {
+    "id": "software_development_manager",
+    "family": "technology",
+    "title": "Software Development Manager",
+    "zh": "软件研发经理",
+    "aliases": ["software engineering manager"],
+    "keywords": [],
+    "stems": ["software development manager"]
+  },
+  {
+    "id": "learning_development_specialist",
+    "family": "hr",
+    "title": "Learning and Development Specialist",
+    "zh": "培训专员",
+    "aliases": ["learning & development executive", "learning and development executive"],
+    "keywords": [],
+    "stems": ["learning & development"]
+  },
+  {
+    "id": "cleaning_supervisor",
+    "family": "trades",
+    "title": "Cleaning Supervisor",
+    "zh": "保洁主管",
+    "aliases": [],
+    "keywords": [],
+    "stems": [
+      "cleaning supervisor",
+      {
+        "stem": "duty manager",
+        "fields": ["Cleaning Services"]
+      }
+    ]
+  },
+  {
+    "id": "bartender",
+    "family": "hospitality",
+    "title": "Bartender",
+    "zh": "调酒师",
+    "aliases": ["bar tender", "barman", "barmaid", "cocktail bartender", "调酒员"],
+    "keywords": [],
+    "stems": ["bartender"]
+  },
+  {
+    "id": "building_services_engineer",
+    "family": "engineering",
+    "title": "Building Services Engineer",
+    "zh": "建筑机电工程师",
+    "aliases": ["m&e engineer", "mechanical and electrical engineer"],
+    "keywords": [],
+    "stems": ["m&e engineer"]
+  },
+  {
+    "id": "security_architect",
+    "family": "technology",
+    "title": "Security Architect",
+    "zh": "安全架构师",
+    "aliases": ["network security architect"],
+    "keywords": [],
+    "stems": ["network security architect"]
+  },
+  {
+    "id": "bank_teller",
+    "family": "finance",
+    "title": "Bank Teller",
+    "zh": "银行柜员",
+    "aliases": ["teller", "银行柜员"],
+    "keywords": [],
+    "stems": ["bank teller"]
+  },
+  {
+    "id": "laboratory_administrator",
+    "family": "science",
+    "title": "Laboratory Administrator",
+    "zh": "实验室管理员",
+    "aliases": ["lab administrator"],
+    "keywords": [],
+    "stems": ["lab administrator"]
+  },
+  {
+    "id": "insurance_case_manager",
+    "family": "insurance",
+    "title": "Insurance Case Manager",
+    "zh": "保险业务经理",
+    "aliases": ["life insurance case manager"],
+    "keywords": [],
+    "stems": ["case manager"]
+  },
+  {
+    "id": "club_manager",
+    "family": "hospitality",
+    "title": "Club Manager",
+    "zh": "会所经理",
+    "aliases": ["clubhouse manager"],
+    "keywords": [],
+    "stems": ["club manager"]
+  },
+  {
+    "id": "bus_driver",
+    "family": "logistics",
+    "title": "Bus Driver",
+    "zh": "客车司机",
+    "aliases": [
+      "mini bus driver",
+      "wheelchair accessible bus driver",
+      "coach driver",
+      "school bus driver",
+      "公交司机",
+      "校车司机"
+    ],
+    "keywords": [],
+    "stems": ["mini bus driver", "wheelchair accessible bus driver"]
+  },
+  {
+    "id": "delivery_driver",
+    "family": "logistics",
+    "title": "Delivery Driver",
+    "zh": "配送司机",
+    "aliases": [
+      "customer service delivery driver",
+      "van driver",
+      "delivery van driver",
+      "送货司机"
+    ],
+    "keywords": [],
+    "stems": ["delivery driver", "customer service delivery driver"]
+  },
+  {
+    "id": "counsellor",
+    "family": "community",
+    "title": "Counsellor",
+    "zh": "心理咨询师",
+    "aliases": ["counselor", "social worker/counsellor", "心理辅导员"],
+    "keywords": [],
+    "stems": ["counsellor", "social worker/counsellor", "social worker or counsellor"]
+  },
+  {
+    "id": "hairdresser",
+    "family": "personal_care",
+    "title": "Hairdresser",
+    "zh": "发型师",
+    "aliases": ["hair stylist", "hairstylist", "barber", "理发师", "美发师"],
+    "keywords": ["hair cutting", "hair colouring", "blow drying", "hair perming", "剪发", "烫染"],
+    "stems": [],
+    "manual": true,
+    "isco08": "5141"
+  },
+  {
+    "id": "nail_technician",
+    "family": "personal_care",
+    "title": "Nail Technician",
+    "zh": "美甲师",
+    "aliases": ["nail artist", "manicurist", "pedicurist"],
+    "keywords": [
+      "gel nails",
+      "nail extensions",
+      "cuticle care",
+      "nail art",
+      "美甲护理",
+      "甲片延长"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5142"
+  },
+  {
+    "id": "makeup_artist",
+    "family": "personal_care",
+    "title": "Makeup Artist",
+    "zh": "化妆师",
+    "aliases": ["make up artist", "make-up artist", "bridal makeup artist", "彩妆师"],
+    "keywords": [
+      "bridal makeup",
+      "foundation matching",
+      "eyeshadow blending",
+      "false lash application",
+      "新娘跟妆",
+      "舞台化妆"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5142"
+  },
+  {
+    "id": "massage_therapist",
+    "family": "personal_care",
+    "title": "Massage Therapist",
+    "zh": "按摩师",
+    "aliases": ["spa therapist", "masseur", "masseuse", "spa按摩师"],
+    "keywords": [
+      "swedish massage",
+      "deep tissue massage",
+      "aromatherapy massage",
+      "body massage",
+      "精油按摩",
+      "足底按摩"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "3255"
+  },
+  {
+    "id": "nanny",
+    "family": "personal_care",
+    "title": "Nanny",
+    "zh": "保姆",
+    "aliases": ["babysitter", "childminder", "child minder", "育儿嫂", "育儿保姆"],
+    "keywords": [
+      "babysitting",
+      "bottle feeding",
+      "nappy changing",
+      "child bedtime routines",
+      "婴幼儿照料",
+      "宝宝辅食"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5311"
+  },
+  {
+    "id": "domestic_helper",
+    "family": "personal_care",
+    "title": "Domestic Helper",
+    "zh": "家政服务员",
+    "aliases": ["domestic worker", "household helper", "maid", "家政阿姨", "住家阿姨"],
+    "keywords": [
+      "household cleaning",
+      "family laundry",
+      "household chores",
+      "home meal preparation",
+      "家庭保洁",
+      "家务料理"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "9111"
+  },
+  {
+    "id": "laundry_worker",
+    "family": "trades",
+    "title": "Laundry Worker",
+    "zh": "洗衣工",
+    "aliases": ["laundry attendant", "dry cleaner", "laundry assistant", "洗衣房员工", "熨烫工"],
+    "keywords": [
+      "dry cleaning",
+      "garment pressing",
+      "fabric stain removal",
+      "laundry sorting",
+      "衣物干洗",
+      "衣物熨烫"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "9121"
+  },
+  {
+    "id": "electrician",
+    "family": "trades",
+    "title": "Electrician",
+    "zh": "电工",
+    "aliases": [
+      "electrical installer",
+      "electrical apprentice",
+      "apprentice electrician",
+      "电工学徒",
+      "安装电工"
+    ],
+    "keywords": [
+      "electrical wiring",
+      "circuit breakers",
+      "distribution boards",
+      "socket installation",
+      "电路布线",
+      "配电箱安装"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7411"
+  },
+  {
+    "id": "plumber",
+    "family": "trades",
+    "title": "Plumber",
+    "zh": "水管工",
+    "aliases": ["plumbing technician", "plumbing apprentice", "pipe fitter", "管道工", "水暖工"],
+    "keywords": [
+      "pipe fitting",
+      "drain unblocking",
+      "tap replacement",
+      "water pipe leaks",
+      "水管安装",
+      "管道疏通"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7126"
+  },
+  {
+    "id": "air_conditioning_technician",
+    "family": "trades",
+    "title": "Air Conditioning Technician",
+    "zh": "空调维修工",
+    "aliases": [
+      "hvac technician",
+      "aircon technician",
+      "refrigeration mechanic",
+      "refrigeration technician",
+      "制冷维修工"
+    ],
+    "keywords": [
+      "refrigerant charging",
+      "evaporator coil cleaning",
+      "compressor replacement",
+      "refrigerant leak testing",
+      "空调清洗",
+      "制冷剂加注"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7127"
+  },
+  {
+    "id": "motor_vehicle_mechanic",
+    "family": "trades",
+    "title": "Motor Vehicle Mechanic",
+    "zh": "汽车维修工",
+    "aliases": [
+      "motor mechanic",
+      "car mechanic",
+      "automotive mechanic",
+      "auto mechanic",
+      "motorcycle mechanic",
+      "汽车机修工",
+      "摩托车维修工"
+    ],
+    "keywords": [
+      "engine diagnostics",
+      "brake pad replacement",
+      "vehicle servicing",
+      "transmission repair",
+      "汽车保养",
+      "发动机检修"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7231"
+  },
+  {
+    "id": "bicycle_mechanic",
+    "family": "trades",
+    "title": "Bicycle Mechanic",
+    "zh": "自行车维修工",
+    "aliases": ["bike mechanic", "bicycle repairer", "cycle mechanic", "单车维修工"],
+    "keywords": [
+      "bicycle wheel truing",
+      "derailleur adjustment",
+      "bicycle puncture repair",
+      "bicycle brake bleeding",
+      "自行车调圈",
+      "变速器调校"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7234"
+  },
+  {
+    "id": "appliance_repair_technician",
+    "family": "trades",
+    "title": "Appliance Repair Technician",
+    "zh": "家电维修工",
+    "aliases": [
+      "appliance technician",
+      "domestic appliance mechanic",
+      "washing machine repairer",
+      "家电维修师傅"
+    ],
+    "keywords": [
+      "washing machine repair",
+      "oven element replacement",
+      "appliance fault finding",
+      "dishwasher repair",
+      "洗衣机维修",
+      "家电故障检测"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7412"
+  },
+  {
+    "id": "electronics_repair_technician",
+    "family": "trades",
+    "title": "Electronics Repair Technician",
+    "zh": "电子维修技术员",
+    "aliases": [
+      "electronic repair technician",
+      "phone repair technician",
+      "mobile phone repairer",
+      "手机维修师傅"
+    ],
+    "keywords": [
+      "phone screen replacement",
+      "circuit board repair",
+      "component soldering",
+      "electronic fault tracing",
+      "手机换屏",
+      "主板维修"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7421"
+  },
+  {
+    "id": "telecom_installation_technician",
+    "family": "trades",
+    "title": "Telecom Installation Technician",
+    "zh": "通信安装维护员",
+    "aliases": [
+      "telecommunications installer",
+      "broadband installer",
+      "fibre optic technician",
+      "fiber optic technician",
+      "宽带安装员"
+    ],
+    "keywords": [
+      "fibre splicing",
+      "fiber splicing",
+      "broadband installation",
+      "optical cable termination",
+      "光纤熔接",
+      "宽带装维"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7422"
+  },
+  {
+    "id": "bricklayer",
+    "family": "construction",
+    "title": "Bricklayer",
+    "zh": "砌筑工",
+    "aliases": ["brick mason", "blocklayer", "masonry worker", "瓦工", "砌砖工"],
+    "keywords": [
+      "brick laying",
+      "block laying",
+      "mortar mixing",
+      "masonry bonding",
+      "砖墙砌筑",
+      "砂浆配比"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7112"
+  },
+  {
+    "id": "plasterer",
+    "family": "construction",
+    "title": "Plasterer",
+    "zh": "抹灰工",
+    "aliases": ["plastering worker", "rendering worker", "粉刷石膏工"],
+    "keywords": [
+      "wall plastering",
+      "skim coating",
+      "cement rendering",
+      "plaster patching",
+      "墙面抹灰",
+      "石膏找平"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7123"
+  },
+  {
+    "id": "painter_and_decorator",
+    "family": "construction",
+    "title": "Painter and Decorator",
+    "zh": "油漆工",
+    "aliases": ["house painter", "building painter", "decorator", "墙面涂料工"],
+    "keywords": [
+      "wall painting",
+      "paint roller application",
+      "wallpaper hanging",
+      "paint surface preparation",
+      "墙面刷漆",
+      "墙纸铺贴"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7131"
+  },
+  {
+    "id": "tiler",
+    "family": "construction",
+    "title": "Tiler",
+    "zh": "瓷砖铺贴工",
+    "aliases": ["tile setter", "floor tiler", "wall tiler", "贴砖工"],
+    "keywords": [
+      "tile laying",
+      "tile cutting",
+      "tile grouting",
+      "floor screeding",
+      "瓷砖铺贴",
+      "瓷砖美缝"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7122"
+  },
+  {
+    "id": "roofer",
+    "family": "construction",
+    "title": "Roofer",
+    "zh": "屋面施工工",
+    "aliases": ["roof installer", "roofing worker", "屋面工"],
+    "keywords": [
+      "roof tiling",
+      "roof flashing",
+      "roof membrane installation",
+      "roof leak repair",
+      "屋面铺设",
+      "屋顶补漏"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7121"
+  },
+  {
+    "id": "glazier",
+    "family": "construction",
+    "title": "Glazier",
+    "zh": "玻璃安装工",
+    "aliases": ["glass installer", "glass fitter", "玻璃工"],
+    "keywords": [
+      "glass cutting",
+      "window glazing",
+      "glazing seals",
+      "glass pane replacement",
+      "玻璃裁切",
+      "玻璃安装"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7125"
+  },
+  {
+    "id": "scaffolder",
+    "family": "construction",
+    "title": "Scaffolder",
+    "zh": "架子工",
+    "aliases": ["scaffold erector", "scaffolding worker", "脚手架搭设工"],
+    "keywords": [
+      "scaffold erection",
+      "scaffold dismantling",
+      "scaffold ties",
+      "scaffold inspection",
+      "脚手架搭设",
+      "架体拆除"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7119"
+  },
+  {
+    "id": "insulation_installer",
+    "family": "construction",
+    "title": "Insulation Installer",
+    "zh": "保温工",
+    "aliases": [
+      "insulation worker",
+      "thermal insulation installer",
+      "pipe insulator",
+      "保温安装工"
+    ],
+    "keywords": [
+      "thermal insulation fitting",
+      "pipe lagging",
+      "mineral wool insulation",
+      "insulation cladding",
+      "管道保温",
+      "岩棉安装"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7124"
+  },
+  {
+    "id": "machinist",
+    "family": "trades",
+    "title": "Machinist",
+    "zh": "机加工操作工",
+    "aliases": [
+      "cnc machinist",
+      "cnc operator",
+      "lathe operator",
+      "milling machine operator",
+      "车工",
+      "数控操作工"
+    ],
+    "keywords": [
+      "lathe turning",
+      "milling machine setup",
+      "cnc machining",
+      "cutting tool offsets",
+      "数控车削",
+      "铣床操作"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7223"
+  },
+  {
+    "id": "sheet_metal_worker",
+    "family": "trades",
+    "title": "Sheet Metal Worker",
+    "zh": "钣金工",
+    "aliases": ["sheet metal fabricator", "sheet metal fitter", "钣金制作工"],
+    "keywords": [
+      "sheet metal forming",
+      "press brake bending",
+      "sheet metal cutting",
+      "duct fabrication",
+      "钣金折弯",
+      "板材剪切"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7213"
+  },
+  {
+    "id": "vehicle_body_repairer",
+    "family": "trades",
+    "title": "Vehicle Body Repairer",
+    "zh": "汽车钣金工",
+    "aliases": ["panel beater", "auto body technician", "car body repairer", "汽车整形工"],
+    "keywords": [
+      "vehicle dent removal",
+      "car panel replacement",
+      "vehicle chassis straightening",
+      "collision body repair",
+      "汽车钣金修复",
+      "车身校正"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7213"
+  },
+  {
+    "id": "vehicle_painter",
+    "family": "trades",
+    "title": "Vehicle Painter",
+    "zh": "汽车喷漆工",
+    "aliases": ["auto painter", "automotive spray painter", "car painter", "汽车油漆工"],
+    "keywords": [
+      "automotive spray painting",
+      "car paint mixing",
+      "vehicle refinishing",
+      "car clear coat application",
+      "汽车调漆",
+      "车身喷涂"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7132"
+  },
+  {
+    "id": "tailor",
+    "family": "trades",
+    "title": "Tailor",
+    "zh": "裁缝",
+    "aliases": ["dressmaker", "alterations tailor", "garment tailor", "服装修补工"],
+    "keywords": [
+      "garment alterations",
+      "pattern cutting",
+      "dress fitting",
+      "garment hemming",
+      "服装改衣",
+      "服装量体"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7531"
+  },
+  {
+    "id": "upholsterer",
+    "family": "trades",
+    "title": "Upholsterer",
+    "zh": "沙发扪工",
+    "aliases": ["furniture upholsterer", "upholstery worker", "软包工"],
+    "keywords": [
+      "furniture upholstery",
+      "sofa reupholstery",
+      "upholstery foam cutting",
+      "furniture fabric stretching",
+      "沙发扪皮",
+      "家具软包"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7534"
+  },
+  {
+    "id": "shoe_repairer",
+    "family": "trades",
+    "title": "Shoe Repairer",
+    "zh": "修鞋师傅",
+    "aliases": ["cobbler", "shoe repair technician", "修鞋工"],
+    "keywords": [
+      "shoe sole replacement",
+      "shoe heel repair",
+      "leather shoe stitching",
+      "shoe resoling",
+      "鞋底更换",
+      "鞋跟修补"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7536"
+  },
+  {
+    "id": "locksmith",
+    "family": "trades",
+    "title": "Locksmith",
+    "zh": "锁具维修工",
+    "aliases": ["lock technician", "lock fitter", "配钥匙师傅", "修锁师傅"],
+    "keywords": [
+      "key cutting",
+      "lock cylinder replacement",
+      "door lock fitting",
+      "lock rekeying",
+      "钥匙配制",
+      "锁芯更换"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7222"
+  },
+  {
+    "id": "printing_machine_operator",
+    "family": "manufacturing",
+    "title": "Printing Machine Operator",
+    "zh": "印刷机操作工",
+    "aliases": ["printing press operator", "offset printer", "digital print operator", "印刷工"],
+    "keywords": [
+      "offset printing",
+      "press registration",
+      "printing plate setup",
+      "print colour calibration",
+      "胶印操作",
+      "印刷套准"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7322"
+  },
+  {
+    "id": "sewing_machine_operator",
+    "family": "manufacturing",
+    "title": "Sewing Machine Operator",
+    "zh": "缝纫工",
+    "aliases": ["sewing machinist", "garment machinist", "industrial sewing operator", "车缝工"],
+    "keywords": [
+      "industrial sewing",
+      "overlock stitching",
+      "lockstitch sewing",
+      "garment seam assembly",
+      "工业缝纫",
+      "拷边操作"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "8153"
+  },
+  {
+    "id": "taxi_driver",
+    "family": "logistics",
+    "title": "Taxi Driver",
+    "zh": "出租车司机",
+    "aliases": [
+      "cab driver",
+      "private hire driver",
+      "ride hailing driver",
+      "网约车司机",
+      "的士司机"
+    ],
+    "keywords": [
+      "taxi meter operation",
+      "passenger pickup",
+      "ride hailing trips",
+      "taxi rank queuing",
+      "网约车接单",
+      "出租车营运"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "8322"
+  },
+  {
+    "id": "delivery_rider",
+    "family": "logistics",
+    "title": "Delivery Rider",
+    "zh": "外卖骑手",
+    "aliases": [
+      "food delivery rider",
+      "motorcycle courier",
+      "bicycle courier",
+      "bike courier",
+      "送餐员",
+      "跑腿骑手"
+    ],
+    "keywords": [
+      "food delivery orders",
+      "motorcycle deliveries",
+      "meal pickup",
+      "insulated delivery bags",
+      "外卖配送",
+      "骑手接单"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": ["8321", "9331"]
+  },
+  {
+    "id": "forklift_operator",
+    "family": "logistics",
+    "title": "Forklift Operator",
+    "zh": "叉车司机",
+    "aliases": ["forklift driver", "reach truck operator", "叉车工"],
+    "keywords": [
+      "forklift operation",
+      "reach truck handling",
+      "pallet stacking",
+      "forklift prestart checks",
+      "叉车作业",
+      "货叉检查"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "8344"
+  },
+  {
+    "id": "crane_operator",
+    "family": "construction",
+    "title": "Crane Operator",
+    "zh": "起重机司机",
+    "aliases": ["tower crane operator", "mobile crane operator", "吊车司机", "塔吊司机"],
+    "keywords": [
+      "crane lifting",
+      "load chart reading",
+      "outrigger setup",
+      "tower crane operation",
+      "吊车操作",
+      "起重吊装"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "8343"
+  },
+  {
+    "id": "excavator_operator",
+    "family": "construction",
+    "title": "Excavator Operator",
+    "zh": "挖掘机司机",
+    "aliases": ["digger operator", "earthmoving plant operator", "挖机手"],
+    "keywords": [
+      "excavator operation",
+      "bucket trenching",
+      "earthmoving plant checks",
+      "excavator grading",
+      "挖机作业",
+      "基坑开挖"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "8342"
+  },
+  {
+    "id": "deckhand",
+    "family": "logistics",
+    "title": "Deckhand",
+    "zh": "甲板水手",
+    "aliases": ["deck hand", "ordinary seaman", "deck rating", "船舶水手"],
+    "keywords": [
+      "mooring lines",
+      "deck maintenance",
+      "ship lookout",
+      "vessel berthing",
+      "系泊作业",
+      "甲板保养"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "8350"
+  },
+  {
+    "id": "freight_handler",
+    "family": "logistics",
+    "title": "Freight Handler",
+    "zh": "装卸工",
+    "aliases": ["cargo handler", "baggage handler", "stevedore", "loader unloader", "货物装卸工"],
+    "keywords": [
+      "cargo loading",
+      "freight unloading",
+      "cargo lashing",
+      "airport baggage handling",
+      "货物装卸",
+      "货物绑扎"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "9333"
+  },
+  {
+    "id": "flight_attendant",
+    "family": "hospitality",
+    "title": "Flight Attendant",
+    "zh": "空乘人员",
+    "aliases": ["cabin crew", "air steward", "air stewardess", "空姐", "空少"],
+    "keywords": [
+      "cabin safety checks",
+      "inflight service",
+      "passenger safety demonstration",
+      "aircraft evacuation drills",
+      "客舱服务",
+      "机上安全演示"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5111"
+  },
+  {
+    "id": "translator",
+    "family": "language",
+    "title": "Translator",
+    "zh": "笔译员",
+    "aliases": [
+      "written translator",
+      "translation specialist",
+      "localisation translator",
+      "localization translator",
+      "翻译专员",
+      "笔译"
+    ],
+    "keywords": [
+      "document translation",
+      "translation memory",
+      "terminology glossary",
+      "bilingual proofreading",
+      "文档翻译",
+      "译文校对"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "2643"
+  },
+  {
+    "id": "interpreter",
+    "family": "language",
+    "title": "Interpreter",
+    "zh": "口译员",
+    "aliases": [
+      "conference interpreter",
+      "consecutive interpreter",
+      "simultaneous interpreter",
+      "口译",
+      "同声传译"
+    ],
+    "keywords": [
+      "consecutive interpreting",
+      "simultaneous interpreting",
+      "liaison interpreting",
+      "interpreting booth",
+      "交替传译",
+      "陪同口译"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "2643"
+  },
+  {
+    "id": "journalist",
+    "family": "media",
+    "title": "Journalist",
+    "zh": "记者",
+    "aliases": ["reporter", "news reporter", "correspondent", "新闻记者", "采编记者"],
+    "keywords": [
+      "news reporting",
+      "source interviews",
+      "news gathering",
+      "fact checking",
+      "新闻采写",
+      "新闻采访"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "2642"
+  },
+  {
+    "id": "tour_guide",
+    "family": "hospitality",
+    "title": "Tour Guide",
+    "zh": "导游",
+    "aliases": [
+      "tourist guide",
+      "tour leader",
+      "sightseeing guide",
+      "museum guide",
+      "旅游领队",
+      "讲解员"
+    ],
+    "keywords": [
+      "guided tours",
+      "tour commentary",
+      "visitor guiding",
+      "sightseeing itinerary",
+      "景点讲解",
+      "带团游览"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5113"
+  },
+  {
+    "id": "butcher",
+    "family": "hospitality",
+    "title": "Butcher",
+    "zh": "肉类分割工",
+    "aliases": ["meat cutter", "meat trimmer", "肉类分割师", "切肉工"],
+    "keywords": [
+      "meat deboning",
+      "carcass cutting",
+      "meat portioning",
+      "butchery hygiene",
+      "肉类剔骨",
+      "鲜肉分割"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7511"
+  },
+  {
+    "id": "street_food_vendor",
+    "family": "hospitality",
+    "title": "Street Food Vendor",
+    "zh": "小吃摊营业员",
+    "aliases": ["food stall operator", "hawker", "street food seller", "小吃摊主", "摆摊卖小吃"],
+    "keywords": [
+      "street food preparation",
+      "hawker stall operation",
+      "food stall setup",
+      "takeaway portioning",
+      "小吃摊经营",
+      "摊位出餐"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5212"
+  },
+  {
+    "id": "crop_farm_worker",
+    "family": "agriculture",
+    "title": "Crop Farm Worker",
+    "zh": "种植工",
+    "aliases": [
+      "crop farm labourer",
+      "crop farm laborer",
+      "harvest worker",
+      "fruit picker",
+      "采摘工"
+    ],
+    "keywords": [
+      "crop harvesting",
+      "seedling transplanting",
+      "crop weeding",
+      "fruit picking",
+      "农作物采收",
+      "秧苗移栽"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "9211"
+  },
+  {
+    "id": "livestock_farm_worker",
+    "family": "agriculture",
+    "title": "Livestock Farm Worker",
+    "zh": "养殖工",
+    "aliases": ["livestock farmhand", "poultry farm worker", "dairy farm worker", "畜禽饲养员"],
+    "keywords": [
+      "livestock feeding",
+      "animal pen cleaning",
+      "poultry husbandry",
+      "milking routines",
+      "畜禽喂养",
+      "圈舍清理"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "9212"
+  },
+  {
+    "id": "aquaculture_worker",
+    "family": "agriculture",
+    "title": "Aquaculture Worker",
+    "zh": "水产养殖工",
+    "aliases": ["fish farm worker", "aquaculture technician", "fish hatchery worker", "鱼苗培育员"],
+    "keywords": [
+      "fish hatchery care",
+      "aquaculture feeding",
+      "pond oxygen monitoring",
+      "fish grading",
+      "鱼苗培育",
+      "养殖池增氧"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "6221"
+  },
+  {
+    "id": "data_entry_clerk",
+    "family": "administration",
+    "title": "Data Entry Clerk",
+    "zh": "数据录入员",
+    "aliases": ["data entry operator", "data entry assistant", "keying clerk", "录入文员"],
+    "keywords": [
+      "data keying",
+      "record transcription",
+      "double entry verification",
+      "form digitisation",
+      "资料录入",
+      "录入核对"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "4132"
+  },
+  {
+    "id": "payroll_clerk",
+    "family": "accounting",
+    "title": "Payroll Clerk",
+    "zh": "薪酬专员",
+    "aliases": ["payroll administrator", "payroll assistant", "payroll officer", "工资核算员"],
+    "keywords": [
+      "payroll processing",
+      "payslip preparation",
+      "overtime calculation",
+      "payroll reconciliation",
+      "工资核算",
+      "薪资发放"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "4313"
+  },
+  {
+    "id": "fashion_designer",
+    "family": "design",
+    "title": "Fashion Designer",
+    "zh": "服装设计师",
+    "aliases": ["apparel designer", "clothing designer", "时装设计师"],
+    "keywords": [
+      "fashion sketching",
+      "garment design",
+      "apparel tech packs",
+      "fabric selection",
+      "服装设计图",
+      "服装款式开发"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "2163"
+  },
+  {
+    "id": "survey_interviewer",
+    "family": "business",
+    "title": "Survey Interviewer",
+    "zh": "调查访问员",
+    "aliases": [
+      "market research interviewer",
+      "telephone interviewer",
+      "survey enumerator",
+      "调研访问员",
+      "问卷调查员"
+    ],
+    "keywords": [
+      "survey interviewing",
+      "questionnaire administration",
+      "respondent recruitment",
+      "survey fieldwork",
+      "问卷访谈",
+      "入户调查"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "4227"
+  },
+  {
+    "id": "train_conductor",
+    "family": "logistics",
+    "title": "Train Conductor",
+    "zh": "列车乘务员",
+    "aliases": ["railway conductor", "列车员", "铁路乘务员"],
+    "keywords": [
+      "onboard ticket checks",
+      "train passenger assistance",
+      "rail carriage checks",
+      "train departure signals",
+      "列车验票",
+      "车厢巡视"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5112"
+  },
+  {
+    "id": "pest_control_technician",
+    "family": "trades",
+    "title": "Pest Control Technician",
+    "zh": "有害生物防治员",
+    "aliases": ["pest control operator", "exterminator", "fumigation worker", "消杀员", "灭虫员"],
+    "keywords": [
+      "pest inspection",
+      "rodent baiting",
+      "termite treatment",
+      "insect monitoring",
+      "鼠害防治",
+      "白蚁防治"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7544"
+  },
+  {
+    "id": "refuse_collector",
+    "family": "trades",
+    "title": "Refuse Collector",
+    "zh": "垃圾清运工",
+    "aliases": ["waste collector", "garbage collector", "refuse loader", "环卫清运工"],
+    "keywords": [
+      "refuse collection",
+      "waste bin emptying",
+      "refuse truck loading",
+      "kerbside waste pickup",
+      "垃圾收运",
+      "垃圾桶清运"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "9611"
+  },
+  {
+    "id": "courier",
+    "family": "logistics",
+    "title": "Courier",
+    "zh": "快递员",
+    "aliases": [
+      "parcel courier",
+      "messenger",
+      "postal delivery worker",
+      "postman",
+      "postwoman",
+      "快件派送员",
+      "邮递员"
+    ],
+    "keywords": [
+      "parcel delivery",
+      "proof of delivery",
+      "mail delivery rounds",
+      "registered mail delivery",
+      "快件派送",
+      "邮件投递"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": ["9621", "4412"]
+  },
+  {
+    "id": "market_stallholder",
+    "family": "retail",
+    "title": "Market Stallholder",
+    "zh": "集市摊贩",
+    "aliases": [
+      "market stall vendor",
+      "market trader",
+      "produce stallholder",
+      "菜摊摊主",
+      "水果摊主"
+    ],
+    "keywords": [
+      "market stall trading",
+      "produce weighing",
+      "market stall display",
+      "fresh produce selling",
+      "集市摆摊",
+      "果蔬称重"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "5211"
+  },
+  {
+    "id": "jewellery_maker",
+    "family": "trades",
+    "title": "Jewellery Maker",
+    "zh": "珠宝制作工",
+    "aliases": ["jewelry maker", "jeweller", "jeweler", "bench jeweller", "首饰加工工"],
+    "keywords": [
+      "gemstone setting",
+      "ring resizing",
+      "jewellery soldering",
+      "jewelry polishing",
+      "宝石镶嵌",
+      "首饰焊接"
+    ],
+    "stems": [],
+    "manual": true,
+    "isco08": "7313"
+  }
+]

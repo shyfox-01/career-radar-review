@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application for Commercial Analyst, Graduate Programme 2027 at Lumen Freight</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #222; margin: 0; background: #fff; }
+  #wrapper { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  #header .company-name { color: #6a6a6a; font-size: 14px; }
+  h1.app-title { font-size: 26px; color: #c0392b; margin: 6px 0; }
+  .location { color: #6a6a6a; margin-bottom: 18px; }
+  #content p, #content li { line-height: 1.5; font-size: 15px; }
+  #application { border-top: 1px solid #ddd; margin-top: 28px; padding-top: 12px; }
+  #application h2 { font-size: 20px; }
+  .field { margin: 16px 0; }
+  .field label { display: block; font-weight: bold; font-size: 14px; }
+  .field input[type=text], .field input[type=email], .field input[type=tel], .field select, .field textarea {
+    display: block; width: 100%; box-sizing: border-box; padding: 7px; margin-top: 6px; border: 1px solid #bbb; border-radius: 3px; font-size: 14px; }
+  .asterisk { color: #c0392b; }
+  .description { font-weight: normal; color: #666; font-size: 13px; }
+  .attach-or-paste { font-weight: normal; font-size: 13px; }
+  .attach-or-paste button { background: none; border: 0; color: #0b5cad; cursor: pointer; padding: 0 4px; }
+  #location_autocomplete { position: relative; }
+  #location_results { position: absolute; z-index: 5; left: 0; right: 0; background: #fff; border: 1px solid #bbb; list-style: none; margin: 0; padding: 0; max-height: 210px; overflow-y: auto; }
+  #location_results li { padding: 6px 8px; cursor: pointer; font-weight: normal; }
+  #location_results li[aria-selected=true], #location_results li:hover { background: #eef3fb; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  fieldset legend { font-weight: bold; font-size: 14px; padding: 0; }
+  .checkbox-row { font-weight: normal !important; display: block; margin: 4px 0; }
+  #demographic_questions { background: #f7f7f7; padding: 12px 16px; margin-top: 28px; border-radius: 4px; }
+  #submit_buttons { margin-top: 28px; }
+  #submit_app { background: #c0392b; color: #fff; border: 0; padding: 12px 26px; font-size: 16px; border-radius: 3px; cursor: pointer; }
+  #submitted_notice { display: none; margin-top: 16px; padding: 10px; background: #e8f5e9; }
+  .error-message { color: #c0392b; font-size: 13px; font-weight: normal; }
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <div id="header">
+    <span class="company-name">at Lumen Freight</span>
+    <h1 class="app-title">Commercial Analyst, Graduate Programme 2027</h1>
+    <div class="location">Singapore</div>
+  </div>
+
+  <div id="content">
+    <p><strong>About Lumen Freight</strong></p>
+    <p>Lumen Freight is an asset-light freight forwarder moving ocean and air cargo for 1,400 shippers across Southeast Asia. Our Singapore hub prices over 9,000 shipments a month on lanes between China, Vietnam, Indonesia and the rest of the world.</p>
+    <p><strong>The programme</strong></p>
+    <p>Our 18-month Commercial Analyst Graduate Programme starts in July 2027. You will rotate through three teams: Lane Pricing, Customer Profitability and Sales Operations. Graduates finish the programme owning the weekly margin report for one trade lane.</p>
+    <p><strong>What you will do</strong></p>
+    <ul>
+      <li>Build and maintain pricing models for ocean and air lanes in Excel and SQL</li>
+      <li>Turn shipment data into dashboards the sales team actually uses (we use Tableau)</li>
+      <li>Analyse why customers win or lose margin and present recommendations to regional managers</li>
+      <li>Work with operations colleagues in Ho Chi Minh City and Jakarta</li>
+    </ul>
+    <p><strong>What we are looking for</strong></p>
+    <ul>
+      <li>A degree in business, finance, economics, engineering or a related field, graduating between December 2026 and June 2027</li>
+      <li>Confident with spreadsheets; any exposure to SQL or a BI tool is a plus</li>
+      <li>Clear written and spoken English; Mandarin, Bahasa Indonesia or Vietnamese is useful</li>
+      <li>Curiosity about how goods move around the world</li>
+    </ul>
+    <p><strong>Our values:</strong> Own the outcome. Make it simple. Move together.</p>
+  </div>
+
+  <div id="application">
+    <h2>Apply for this Job</h2>
+    <p class="description"><span class="asterisk">*</span> Required</p>
+    <form id="application_form" action="#" method="post" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="job_application[job_id]" value="4821163008">
+
+      <div class="field">
+        <label for="first_name">First Name <span class="asterisk">*</span></label>
+        <input type="text" id="first_name" name="job_application[first_name]" autocomplete="given-name" aria-required="true">
+      </div>
+      <div class="field">
+        <label for="last_name">Last Name <span class="asterisk">*</span></label>
+        <input type="text" id="last_name" name="job_application[last_name]" autocomplete="family-name" aria-required="true">
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="asterisk">*</span></label>
+        <input type="email" id="email" name="job_application[email]" autocomplete="email" aria-required="true">
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span class="asterisk">*</span></label>
+        <input type="tel" id="phone" name="job_application[phone]" autocomplete="tel" aria-required="true">
+      </div>
+
+      <div class="field" id="location_autocomplete">
+        <label for="auto_complete_input">Location (City) <span class="asterisk">*</span></label>
+        <input type="text" id="auto_complete_input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="location_results" autocomplete="off" placeholder="Start typing...">
+        <input type="hidden" id="job_application_location" name="job_application[location]" value="">
+        <ul id="location_results" role="listbox" hidden></ul>
+        <span class="error-message" id="location_hint" hidden>Please choose a location from the list.</span>
+      </div>
+
+      <div class="field">
+        <label>Resume/CV <span class="asterisk">*</span>
+          <span class="attach-or-paste">
+            <button type="button" data-source="attach" onclick="document.getElementById('resume').click()">Attach</button>,
+            <button type="button" data-source="paste" onclick="togglePaste('resume_text')">or enter manually</button>
+          </span>
+        </label>
+        <input type="file" id="resume" name="job_application[resume]" accept=".pdf,.doc,.docx,.txt,.rtf" style="margin-top:6px">
+        <textarea id="resume_text" name="job_application[resume_text]" rows="6" hidden aria-label="Resume text"></textarea>
+        <div class="description">(File types: pdf, doc, docx, txt, rtf)</div>
+      </div>
+
+      <div class="field">
+        <label>Cover Letter
+          <span class="attach-or-paste">
+            <button type="button" onclick="document.getElementById('cover_letter').click()">Attach</button>,
+            <button type="button" onclick="togglePaste('cover_letter_text')">or enter manually</button>
+          </span>
+        </label>
+        <input type="file" id="cover_letter" name="job_application[cover_letter]" accept=".pdf,.doc,.docx,.txt,.rtf" style="margin-top:6px">
+        <textarea id="cover_letter_text" name="job_application[cover_letter_text]" rows="6" hidden aria-label="Cover letter text"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="job_application_answers_attributes_0_text_value">LinkedIn Profile</label>
+        <input type="text" id="job_application_answers_attributes_0_text_value" name="job_application[answers_attributes][0][text_value]">
+      </div>
+      <div class="field">
+        <label for="job_application_answers_attributes_1_text_value">Website</label>
+        <input type="text" id="job_application_answers_attributes_1_text_value" name="job_application[answers_attributes][1][text_value]">
+      </div>
+
+      <div class="field">
+        <label for="job_application_answers_attributes_2_boolean_value">Are you legally authorized to work in Singapore? <span class="asterisk">*</span></label>
+        <select id="job_application_answers_attributes_2_boolean_value" name="job_application[answers_attributes][2][boolean_value]">
+          <option value="">--</option>
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="job_application_answers_attributes_3_boolean_value">Will you now or in the future require Lumen Freight to sponsor an employment pass or work permit? <span class="asterisk">*</span></label>
+        <select id="job_application_answers_attributes_3_boolean_value" name="job_application[answers_attributes][3][boolean_value]">
+          <option value="">--</option>
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+      <div class="field" id="pass_type_field" hidden>
+        <label for="job_application_answers_attributes_4_answer_selected_options_attributes_0_question_option_id">Which pass would you need? <span class="asterisk">*</span></label>
+        <select id="job_application_answers_attributes_4_answer_selected_options_attributes_0_question_option_id" name="job_application[answers_attributes][4][answer_selected_options_attributes][0][question_option_id]">
+          <option value="">--</option>
+          <option value="30551">Employment Pass</option>
+          <option value="30552">S Pass</option>
+          <option value="30553">Work Permit</option>
+          <option value="30554">Not sure</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="job_application_answers_attributes_5_text_value">What is your expected monthly salary (SGD)? <span class="asterisk">*</span></label>
+        <input type="text" id="job_application_answers_attributes_5_text_value" name="job_application[answers_attributes][5][text_value]">
+      </div>
+      <div class="field">
+        <label for="job_application_answers_attributes_6_text_value">When is the earliest you could start full-time? <span class="asterisk">*</span></label>
+        <input type="text" id="job_application_answers_attributes_6_text_value" name="job_application[answers_attributes][6][text_value]">
+      </div>
+
+      <div class="field">
+        <fieldset>
+          <legend>Which of these tools have you used in a work or study setting? <span class="asterisk">*</span></legend>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40101"> Microsoft Excel</label>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40102"> Google Sheets</label>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40103"> SQL</label>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40104"> Tableau</label>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40105"> Power BI</label>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40106"> Python</label>
+          <label class="checkbox-row"><input type="checkbox" name="job_application[answers_attributes][7][answer_selected_options_attributes][][question_option_id]" value="40107"> None of the above</label>
+        </fieldset>
+      </div>
+
+      <div class="field">
+        <label for="job_application_answers_attributes_8_text_value">Why are you interested in the Commercial Analyst Graduate Programme at Lumen Freight? (150-250 words) <span class="asterisk">*</span></label>
+        <textarea id="job_application_answers_attributes_8_text_value" name="job_application[answers_attributes][8][text_value]" rows="8"></textarea>
+      </div>
+
+      <div class="field">
+        <fieldset>
+          <legend>Have you ever worked for Lumen Freight or any of its subsidiaries? <span class="asterisk">*</span></legend>
+          <label class="checkbox-row"><input type="radio" name="job_application[answers_attributes][9][boolean_value]" value="1"> Yes</label>
+          <label class="checkbox-row"><input type="radio" name="job_application[answers_attributes][9][boolean_value]" value="0"> No</label>
+        </fieldset>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row" style="font-weight:bold !important">
+          <input type="checkbox" id="job_application_answers_attributes_10_boolean_value" name="job_application[answers_attributes][10][boolean_value]" value="1">
+          Our first-round interview is a recorded video interview. I agree that my recording may be kept for 90 days and reviewed by the hiring panel, including colleagues outside Singapore. <span class="asterisk">*</span>
+        </label>
+      </div>
+
+      <div id="demographic_questions">
+        <h3>Voluntary Demographic Questions</h3>
+        <p class="description">Lumen Freight invites applicants to answer the questions below. Your answers are kept separate from your application, are not seen by the hiring team, and you may skip any question.</p>
+        <div class="field">
+          <label for="demographic_answers_0">How would you describe your gender identity?</label>
+          <select id="demographic_answers_0" name="demographic_answers[0][answer_options][]">
+            <option value="">Please select</option>
+            <option value="1">Man</option>
+            <option value="2">Woman</option>
+            <option value="3">Non-binary</option>
+            <option value="4">I prefer to self-describe</option>
+            <option value="5">I don't wish to answer</option>
+          </select>
+        </div>
+        <div class="field">
+          <fieldset>
+            <legend>How would you describe your ethnic background? (select all that apply)</legend>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="11"> East Asian</label>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="12"> Southeast Asian</label>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="13"> South Asian</label>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="14"> White</label>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="15"> Black</label>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="16"> Middle Eastern or North African</label>
+            <label class="checkbox-row"><input type="checkbox" name="demographic_answers[1][answer_options][]" value="17"> I don't wish to answer</label>
+          </fieldset>
+        </div>
+        <div class="field">
+          <label for="demographic_answers_2">Do you have a disability or long-term health condition?</label>
+          <select id="demographic_answers_2" name="demographic_answers[2][answer_options][]">
+            <option value="">Please select</option>
+            <option value="21">Yes</option>
+            <option value="22">No</option>
+            <option value="23">I don't wish to answer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demographic_answers_3">How would you describe your sexual orientation?</label>
+          <select id="demographic_answers_3" name="demographic_answers[3][answer_options][]">
+            <option value="">Please select</option>
+            <option value="31">Heterosexual</option>
+            <option value="32">Gay or lesbian</option>
+            <option value="33">Bisexual</option>
+            <option value="34">I prefer to self-describe</option>
+            <option value="35">I don't wish to answer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="gdpr_retention" name="job_application[data_compliance][retention_consent_given]" value="1">
+          I would like Lumen Freight to keep my details for 12 months and contact me about other roles that may suit me.
+        </label>
+      </div>
+
+      <div id="submit_buttons">
+        <input type="submit" id="submit_app" value="Submit Application">
+      </div>
+      <div id="submitted_notice" role="status">Thank you for applying. (Fixture: nothing was sent.)</div>
+    </form>
+  </div>
+</div>
+
+<script>
+  window.__holdoutSubmitted = false;
+  function togglePaste(id) { const t = document.getElementById(id); t.hidden = !t.hidden; }
+
+  const cities = [
+    "Singapore, Singapore", "Singapore Island, Singapore", "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
+    "Johor Bahru, Johor, Malaysia", "Penang, Malaysia", "Jakarta, Indonesia", "Batam, Riau Islands, Indonesia",
+    "Ho Chi Minh City, Vietnam", "Hanoi, Vietnam", "Bangkok, Thailand", "Manila, Metro Manila, Philippines",
+    "Quezon City, Metro Manila, Philippines", "Shanghai, China", "Shenzhen, Guangdong, China", "Hong Kong",
+    "Sydney, New South Wales, Australia", "London, England, United Kingdom", "Singapore, Pennsylvania, United States"
+  ];
+  const input = document.getElementById('auto_complete_input');
+  const list = document.getElementById('location_results');
+  const hidden = document.getElementById('job_application_location');
+  let active = -1;
+  function render() {
+    const q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    active = -1;
+    if (q.length < 2) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+    const matches = cities.filter(c => c.toLowerCase().includes(q)).slice(0, 8);
+    matches.forEach((c, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.id = 'location_option_' + i;
+      li.textContent = c;
+      li.addEventListener('mousedown', e => { e.preventDefault(); pick(c); });
+      list.appendChild(li);
+    });
+    list.hidden = matches.length === 0;
+    input.setAttribute('aria-expanded', String(!list.hidden));
+  }
+  function pick(c) {
+    input.value = c; hidden.value = c; list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    document.getElementById('location_hint').hidden = true;
+  }
+  input.addEventListener('input', () => { hidden.value = ''; setTimeout(render, 150); });
+  input.addEventListener('keydown', e => {
+    const items = [...list.querySelectorAll('li')];
+    if (e.key === 'ArrowDown' && items.length) { active = Math.min(active + 1, items.length - 1); }
+    else if (e.key === 'ArrowUp' && items.length) { active = Math.max(active - 1, 0); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (active >= 0) pick(items[active].textContent); return; }
+    else return;
+    items.forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+    if (items[active]) input.setAttribute('aria-activedescendant', items[active].id);
+  });
+  input.addEventListener('blur', () => {
+    setTimeout(() => { list.hidden = true; if (!hidden.value && input.value) document.getElementById('location_hint').hidden = false; }, 100);
+  });
+
+  const sponsor = document.getElementById('job_application_answers_attributes_3_boolean_value');
+  sponsor.addEventListener('change', () => {
+    document.getElementById('pass_type_field').hidden = sponsor.value !== '1';
+  });
+
+  document.getElementById('application_form').addEventListener('submit', e => {
+    e.preventDefault();
+    window.__holdoutSubmitted = true;
+    document.body.dataset.submitted = 'true';
+    document.getElementById('submitted_notice').style.display = 'block';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kallang Riverside Hospital | Online Application | Senior Staff Nurse, Medical Ward</title>
+<style>
+  body { font-family: "Open Sans", Arial, sans-serif; margin: 0; background: #f4f8f8; color: #1d2b2e; font-size: 14px; }
+  .brand { background: #00796b; color: #fff; padding: 14px 24px; font-size: 17px; font-weight: 600; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; }
+  .jd { background: #fff; border-left: 4px solid #00796b; padding: 14px 20px; margin-bottom: 14px; }
+  .jd h1 { font-size: 20px; margin: 0 0 4px; }
+  .jd .meta { color: #607d80; font-size: 12px; }
+  .stepper { display: flex; gap: 8px; margin: 10px 0 14px; }
+  .stepper div { flex: 1; text-align: center; padding: 8px; background: #dfeceb; border-radius: 4px; color: #4a6366; }
+  .stepper div.on { background: #00796b; color: #fff; font-weight: 600; }
+  fieldset { background: #fff; border: 1px solid #cfe0df; border-radius: 6px; padding: 12px 20px 16px; margin: 0 0 14px; }
+  legend { font-weight: 600; color: #00594f; padding: 0 6px; }
+  .f { margin: 12px 0; }
+  .f > label, .f > .lbl { display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px; }
+  .f input[type=text], .f input[type=email], .f input[type=date], .f input[type=number], .f select, .f textarea { width: 100%; max-width: 480px; box-sizing: border-box; padding: 7px 9px; border: 1px solid #9fb8b6; border-radius: 4px; font-size: 14px; font-family: inherit; }
+  .f textarea { max-width: none; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .opt { font-weight: normal; display: inline-block; margin-right: 16px; }
+  .chk { font-weight: normal; display: block; margin: 3px 0; }
+  .req { color: #c62828; }
+  .hint { color: #607d80; font-size: 12px; font-weight: normal; }
+  .postal { display: flex; gap: 8px; max-width: 480px; }
+  .postal button { white-space: nowrap; background: #fff; border: 1px solid #00796b; color: #00796b; border-radius: 4px; cursor: pointer; padding: 0 12px; }
+  .nav { display: flex; justify-content: space-between; }
+  .nav button { padding: 10px 26px; border-radius: 4px; font-size: 14px; cursor: pointer; }
+  .nav .primary { background: #00796b; color: #fff; border: 0; }
+  .nav .secondary { background: #fff; border: 1px solid #00796b; color: #00796b; }
+  .warn { color: #c62828; font-size: 12px; }
+  #done { display: none; background: #e8f5e9; padding: 12px; border-radius: 4px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="brand">Kallang Riverside Hospital &middot; Careers</div>
+<div class="wrap">
+  <div class="jd">
+    <h1>Senior Staff Nurse, Medical Ward (Rotating Shifts)</h1>
+    <div class="meta">Requisition KRH-2611-045 &middot; Nursing Division &middot; Full-time &middot; Closing date: 15 Dec 2026</div>
+    <p>Kallang Riverside Hospital is a 700-bed acute general hospital. Our medical wards care for older patients with complex, long-term conditions, and we are expanding our nurse-led discharge planning programme.</p>
+    <p><b>You will</b> lead a team of nurses on shift as charge nurse when rostered; assess, plan and deliver care for 8-10 patients; supervise and precept junior nurses and students; work with doctors, therapists and medical social workers on safe discharges; and take part in our pressure-injury and falls-prevention projects.</p>
+    <p><b>You need</b> registration (or eligibility for registration) with the Singapore Nursing Board as a Registered Nurse; at least 5 years of post-registration experience, including acute medical or surgical wards; a valid BLS certificate; and willingness to work rotating shifts including nights. We support work pass applications for overseas-trained nurses.</p>
+  </div>
+
+  <div class="stepper"><div id="st1" class="on">1. Personal and Professional Details</div><div id="st2">2. Clinical Questions and Declarations</div></div>
+
+  <form id="krhForm" action="#" onsubmit="return false" novalidate>
+    <div id="step1">
+      <fieldset>
+        <legend>Position</legend>
+        <div class="f"><label for="position">Position applied for</label><input type="text" id="position" name="position" value="Senior Staff Nurse, Medical Ward (KRH-2611-045)" readonly></div>
+      </fieldset>
+      <fieldset>
+        <legend>Personal details</legend>
+        <div class="two">
+          <div class="f"><label for="title">Title</label><select id="title" name="title"><option value="">Select</option><option>Mr</option><option>Ms</option><option>Mrs</option><option>Mdm</option><option>Dr</option></select></div>
+          <div class="f"><label for="preferredName">Preferred name</label><input type="text" id="preferredName" name="preferredName"></div>
+        </div>
+        <div class="f"><label for="fullName">Full name as in passport / NRIC <span class="req">*</span></label><input type="text" id="fullName" name="fullName"></div>
+        <div class="two">
+          <div class="f"><label for="dob">Date of birth <span class="req">*</span></label><input type="date" id="dob" name="dob" min="1950-01-01" max="2010-12-31"></div>
+          <div class="f"><label for="gender">Gender <span class="req">*</span></label><select id="gender" name="gender"><option value="">Select</option><option>Female</option><option>Male</option></select></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="nationality">Nationality <span class="req">*</span></label><select id="nationality" name="nationality"><option value="">Select</option><option>Singaporean</option><option>Malaysian</option><option>Filipino</option><option>Indian</option><option>Myanmar</option><option>Chinese</option><option>Other</option></select></div>
+          <div class="f"><label for="workStatus">Singapore work status <span class="req">*</span></label><select id="workStatus" name="workStatus"><option value="">Select</option><option>Singapore Citizen</option><option>Singapore Permanent Resident</option><option>Employment Pass / S Pass holder - new pass needed for KRH</option><option>Dependant's Pass with Letter of Consent</option><option>Overseas - not yet in Singapore</option><option>Other</option></select></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="mobile">Mobile number <span class="req">*</span></label><input type="text" id="mobile" name="mobile" placeholder="+65"></div>
+          <div class="f"><label for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email"></div>
+        </div>
+        <div class="f"><label for="postalCode">Postal code <span class="req">*</span></label>
+          <div class="postal"><input type="text" id="postalCode" name="postalCode" maxlength="6"><button type="button" id="findAddress">Find address</button></div>
+          <div class="hint" id="postalHint"></div></div>
+        <div class="f"><label for="street">Block and street</label><input type="text" id="street" name="street"></div>
+        <div class="f"><label for="unit">Unit number</label><input type="text" id="unit" name="unit" placeholder="#__-___"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Professional registration</legend>
+        <div class="f"><div class="lbl">Are you currently registered with the Singapore Nursing Board? <span class="req">*</span></div>
+          <label class="opt"><input type="radio" name="snbRegistered" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="snbRegistered" value="No"> No</label></div>
+        <div id="snbBlock" hidden>
+          <div class="two">
+            <div class="f"><label for="snbType">Registration type <span class="req">*</span></label><select id="snbType" name="snbType"><option value="">Select</option><option>Registered Nurse</option><option>Enrolled Nurse</option><option>Advanced Practice Nurse</option><option>Registered Midwife</option></select></div>
+            <div class="f"><label for="snbNumber">Registration number <span class="req">*</span></label><input type="text" id="snbNumber" name="snbNumber"></div>
+          </div>
+          <div class="f"><label for="snbExpiry">Practising certificate valid until <span class="req">*</span></label><input type="date" id="snbExpiry" name="snbExpiry"></div>
+        </div>
+        <div class="f"><label for="otherRegistration">Other nursing registrations or licences (country, type, year)</label><input type="text" id="otherRegistration" name="otherRegistration"></div>
+        <div class="f"><label for="postRegYears">Years of post-registration nursing experience</label><input type="number" id="postRegYears" name="postRegYears" min="0" max="50" step="1" style="max-width:120px"></div>
+        <div class="f"><div class="lbl">Clinical areas you have worked in (tick all that apply)</div>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="Medical"> Medical ward</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="Surgical"> Surgical ward</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="ICU"> Intensive care / high dependency</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="ED"> Emergency department</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="OT"> Operating theatre</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="Paediatrics"> Paediatrics</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="Community"> Community / home care</label>
+          <label class="chk"><input type="checkbox" name="clinicalAreas" value="Other"> Other</label></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Current employment</legend>
+        <div class="two">
+          <div class="f"><label for="currentEmployer">Current employer</label><input type="text" id="currentEmployer" name="currentEmployer"></div>
+          <div class="f"><label for="currentPosition">Current position</label><input type="text" id="currentPosition" name="currentPosition"></div>
+        </div>
+        <div class="f"><div class="lbl">May we contact your current employer for a reference?</div>
+          <label class="opt"><input type="radio" name="contactEmployer" value="Yes"> Yes, at any time</label>
+          <label class="opt"><input type="radio" name="contactEmployer" value="AfterOffer"> Only after a conditional offer</label>
+          <label class="opt"><input type="radio" name="contactEmployer" value="No"> No</label></div>
+      </fieldset>
+      <div class="nav"><span></span><button type="button" class="primary" id="toStep2">Next</button></div>
+      <div class="warn" id="step1Warn" hidden></div>
+    </div>
+
+    <div id="step2" hidden>
+      <fieldset>
+        <legend>Clinical questions</legend>
+        <div class="f"><div class="lbl">Are you willing to work rotating shifts including night duty? <span class="req">*</span></div>
+          <label class="opt"><input type="radio" name="nightShifts" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="nightShifts" value="No"> No</label></div>
+        <div class="two">
+          <div class="f"><label for="blsExpiry">BLS certificate valid until</label><input type="date" id="blsExpiry" name="blsExpiry"></div>
+          <div class="f"><label for="aclsExpiry">ACLS certificate valid until (if any)</label><input type="date" id="aclsExpiry" name="aclsExpiry"></div>
+        </div>
+        <div class="f"><label for="hepB">Hepatitis B immunisation status <span class="req">*</span></label>
+          <select id="hepB" name="hepB"><option value="">Select</option><option>Completed vaccination - immune</option><option>Vaccination in progress</option><option>Not vaccinated</option><option>Not sure</option></select></div>
+        <div class="f"><label for="aggressiveRelative">A patient's relative becomes verbally aggressive at the nurses' station because his mother's discharge has been delayed. Describe what you would do. (max 200 words) <span class="req">*</span></label>
+          <textarea id="aggressiveRelative" name="aggressiveRelative" rows="6"></textarea></div>
+        <div class="f"><label for="whyKRH">Why do you want to join Kallang Riverside Hospital's medical wards? (max 150 words) <span class="req">*</span></label>
+          <textarea id="whyKRH" name="whyKRH" rows="5"></textarea></div>
+        <div class="two">
+          <div class="f"><label for="expectedSalary">Expected monthly basic salary (SGD) <span class="req">*</span></label><input type="text" id="expectedSalary" name="expectedSalary"></div>
+          <div class="f"><label for="noticePeriod">Notice period <span class="req">*</span></label><select id="noticePeriod" name="noticePeriod"><option value="">Select</option><option>Available immediately</option><option>2 weeks</option><option>1 month</option><option>2 months</option><option>3 months</option><option>More than 3 months</option></select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Declarations</legend>
+        <div class="f"><div class="lbl">Has your nursing registration in any country ever been suspended, cancelled, or made subject to conditions, or are you currently under any inquiry? <span class="req">*</span></div>
+          <label class="opt"><input type="radio" name="fitnessToPractise" value="Yes"> Yes</label>
+          <label class="opt"><input type="radio" name="fitnessToPractise" value="No"> No</label></div>
+        <div class="f"><label class="chk"><input type="checkbox" id="healthScreening" name="healthScreening"> <span class="req">*</span> I agree to a pre-employment health screening, including a chest X-ray and blood tests for immunity, before I start work.</label></div>
+        <div class="f"><label class="chk"><input type="checkbox" id="declaration" name="declaration"> <span class="req">*</span> I declare that the information I have given is true and complete. I understand that the hospital may verify it with the Singapore Nursing Board and with my previous employers.</label></div>
+      </fieldset>
+      <div class="nav"><button type="button" class="secondary" id="backToStep1">Back</button><button type="button" class="primary" id="submitApplication">Submit application</button></div>
+      <div id="done" role="status">Thank you. Your application has been submitted. (Fixture: nothing was sent.)</div>
+    </div>
+  </form>
+</div>
+<script>
+  window.__holdoutSubmitted = false;
+  const $ = id => document.getElementById(id);
+  const addressBook = {
+    '521123': 'Blk 123 Tampines Street 11',
+    '310045': 'Blk 45 Lorong 2 Toa Payoh',
+    '100088': 'Blk 88 Telok Blangah Heights',
+    '339411': 'Blk 11 Kallang Bahru'
+  };
+  $('findAddress').addEventListener('click', () => {
+    const code = $('postalCode').value.trim();
+    if (!/^\d{6}$/.test(code)) { $('postalHint').textContent = 'Enter a 6-digit postal code.'; return; }
+    if (addressBook[code]) { $('street').value = addressBook[code]; $('postalHint').textContent = 'Address found. Please add your unit number.'; }
+    else $('postalHint').textContent = 'No address found for this postal code. Please type it in.';
+  });
+  document.querySelectorAll('input[name=snbRegistered]').forEach(r => r.addEventListener('change', () => {
+    $('snbBlock').hidden = !document.querySelector('input[name=snbRegistered][value=Yes]').checked;
+  }));
+  $('toStep2').addEventListener('click', () => {
+    const pc = $('postalCode').value.trim();
+    if (pc && !/^\d{6}$/.test(pc)) { $('step1Warn').hidden = false; $('step1Warn').textContent = 'Postal code must have 6 digits.'; return; }
+    $('step1Warn').hidden = true;
+    $('step1').hidden = true; $('step2').hidden = false;
+    $('st1').className = ''; $('st2').className = 'on';
+    window.scrollTo(0, 0);
+  });
+  $('backToStep1').addEventListener('click', () => {
+    $('step2').hidden = true; $('step1').hidden = false;
+    $('st1').className = 'on'; $('st2').className = '';
+  });
+  $('submitApplication').addEventListener('click', () => {
+    window.__holdoutSubmitted = true;
+    document.body.dataset.submitted = 'true';
+    $('done').style.display = 'block';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Invented two-step application</title>
+<form onsubmit="event.preventDefault(); document.querySelector('[aria-current]').textContent='已提交'; window.submits++">
+<p aria-current="step">第一步：工作资格</p>
+<section id="first">
+<label for="sponsorship">是否需要担保？</label><select id="sponsorship"><option value="">请选择</option><option value="yes">需要担保</option><option value="no">不需要担保</option></select>
+<div id="followup" hidden><label for="permit">需要哪种准证？</label><input id="permit" required disabled></div>
+<button id="next" type="button">下一步</button>
+</section>
+<section id="second" hidden><label><input id="certify" type="checkbox" required disabled>我确认以上信息真实</label><button type="submit">提交申请</button></section>
+</form>
+<script>
+window.submits = 0;
+document.querySelector('#sponsorship').addEventListener('change', (event) => {
+  const show = event.target.value === 'yes';
+  document.querySelector('#followup').hidden = !show; document.querySelector('#permit').disabled = !show;
+});
+document.querySelector('#next').onclick = () => {
+  if (!document.querySelector('form').reportValidity()) return;
+  document.querySelector('#first').hidden = true;
+  document.querySelector('#second').hidden = false;
+  document.querySelector('#certify').disabled = false;
+  document.querySelector('[aria-current]').textContent = '第二步：声明';
+};
+</script></html>

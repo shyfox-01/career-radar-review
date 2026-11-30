@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invented bakery application</title>
+<h1>Assistant Outlet Manager</h1>
+<form id="send" onsubmit="event.preventDefault(); window.submits++">
+  <label for="n">Name</label><input id="n" name="n" required>
+  <label for="e">Email</label><input id="e" name="e" type="email">
+  <label for="p">Contact no.</label><input id="p" name="p" type="tel" required>
+  <input type="submit" value="Send">
+</form>
+<form id="apply" onsubmit="event.preventDefault(); window.submits++" hidden>
+  <label for="n2">Full name</label><input id="n2" name="n2">
+  <label for="c2">City</label><input id="c2" name="c2">
+  <button>Submit my application</button>
+</form>
+<form id="search" onsubmit="event.preventDefault(); window.submits++">
+  <label for="q">Search jobs</label><input id="q" name="q">
+  <button>Send</button>
+</form>
+<script>
+  window.submits = 0;
+  if (location.search === "?apply") {
+    document.getElementById("send").hidden = true;
+    document.getElementById("apply").hidden = false;
+  }
+</script></html>

@@ -1,0 +1,117 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  # A manual run builds both apps and starts each once, without publishing anything,
+  # whichever branch or tag it is started from.
+  workflow_dispatch:
+
+# Releases go to the public shyfox-01/career-radar repository, which the installed Windows
+# app reads its updates from. This repository's own token cannot write there, so
+# RELEASE_TOKEN is a fine-grained token limited to that repository with Contents read and
+# write.
+
+jobs:
+  draft:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches package.json
+        # The installers are named after package.json, so a forgotten version bump would
+        # put the wrong files in this release.
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - name: Create the draft release
+        # Never add files to a release that is already published: installed apps read it.
+        run: |
+          if draft=$(gh release view "$GITHUB_REF_NAME" --repo shyfox-01/career-radar --json isDraft --jq .isDraft 2> /dev/null); then
+            [ "$draft" = "true" ] && exit 0
+            echo "::error::Release $GITHUB_REF_NAME is already published"
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo shyfox-01/career-radar --draft --title "${GITHUB_REF_NAME#v}" --notes " "
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+  windows:
+    needs: draft
+    if: always() && (needs.draft.result == 'success' || needs.draft.result == 'skipped')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Syntax, formatting and tests
+        run: npm run check
+      - name: Build the installer and the portable app
+        run: npm run package:win -- --publish never
+      - name: Start the built app once
+        shell: pwsh
+        run: ./scripts/smoke-packaged.ps1 -Target unpacked
+      - name: Upload to the draft release
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          gh release upload $env:GITHUB_REF_NAME --repo shyfox-01/career-radar --clobber `
+            "dist/CareerRadar-Setup-$version.exe" "dist/CareerRadar-Setup-$version.exe.blockmap" `
+            "dist/CareerRadar-Portable-$version.exe" dist/latest.yml
+          exit $LASTEXITCODE
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+  mac:
+    needs: draft
+    if: always() && (needs.draft.result == 'success' || needs.draft.result == 'skipped')
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Build the Mac app
+        run: npm run package:mac -- --publish never
+      - name: Check the app signature
+        run: codesign --verify --deep --strict --verbose=2 "dist/mac-arm64/Career Radar.app"
+      - name: Start the built app once
+        run: |
+          export CAREER_RADAR_DATA_DIR="$RUNNER_TEMP/smoke-data"
+          export CAREER_RADAR_SMOKE_MARKER="$RUNNER_TEMP/smoke-marker.json"
+          "dist/mac-arm64/Career Radar.app/Contents/MacOS/Career Radar" --smoke-test \
+            --user-data-dir="$RUNNER_TEMP/smoke-user" &
+          app=$!
+          for _ in $(seq 1 60); do
+            grep -qs '"ok": true' "$CAREER_RADAR_SMOKE_MARKER" && break
+            kill -0 "$app" 2> /dev/null || break
+            sleep 1
+          done
+          kill "$app" 2> /dev/null || true
+          grep -q '"ok": true' "$CAREER_RADAR_SMOKE_MARKER"
+      - name: Upload to the draft release
+        if: github.event_name == 'push'
+        run: gh release upload "$GITHUB_REF_NAME" dist/*.dmg --repo shyfox-01/career-radar --clobber
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      - name: Keep the build of a manual run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-app
+          path: dist/*.dmg
+          retention-days: 3

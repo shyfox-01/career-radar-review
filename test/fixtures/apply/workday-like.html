@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Synthetic Workday-like application</title>
+    <style>
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      body {
+        font-family: sans-serif;
+      }
+      .file-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+      [data-automation-id="file-upload-drop-zone"] {
+        border: 1px dashed #888;
+        padding: 12px;
+      }
+      [role="dialog"] {
+        border: 1px solid #333;
+        padding: 12px;
+      }
+      [data-automation-id="activeListContainer"] {
+        border: 1px solid #333;
+        max-height: 200px;
+        overflow: auto;
+      }
+      canvas {
+        border: 1px solid #333;
+      }
+      .cover {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 10;
+      }
+      .cover > div {
+        background: #fff;
+        margin: 120px auto;
+        width: 420px;
+        padding: 16px;
+      }
+      .banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #fff;
+        border-top: 1px solid #333;
+        padding: 8px;
+        z-index: 5;
+      }
+      .robots {
+        position: absolute;
+        left: -10000px;
+        top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Synthetic test page. Workday detection on a local host comes from the form action. -->
+    <form action="https://acme.wd3.myworkdayjobs.com/synthetic-only" onsubmit="return false">
+      <header>
+        <input aria-label="Search for jobs" data-automation-id="keywordSearchInput" />
+        <button type="button" data-automation-id="utilityMenuButton" aria-haspopup="listbox">
+          English
+        </button>
+        <button type="button" data-automation-id="accountSettingsButton">Account</button>
+      </header>
+      <main id="app"></main>
+      <footer><p>Synthetic careers site</p></footer>
+      <div id="popup" data-automation-id="activeListContainer" role="listbox" hidden></div>
+    </form>
+    <script>
+      window.submits = 0;
+      window.nextClicks = 0;
+      window.uploads = 0;
+      window.promptQueries = [];
+      // Variants: ?late=1 draws Apply after a request; ?slowupload=1 shows the upload's
+      // success receipt later; ?cookie=cover|banner|acceptonly changes the cookie notice.
+      const mode = new URLSearchParams(location.search);
+      window.cookieChoice = null;
+      const steps = [
+        "Autofill with Resume",
+        "My Information",
+        "My Experience",
+        "Application Questions",
+        "Voluntary Disclosures",
+        "Self Identify",
+        "Review",
+      ];
+      const state = {
+        page: "job",
+        dialog: false,
+        resume: null,
+        country: "",
+        values: {},
+        chips: {},
+        error: "",
+        open: null,
+        applyShown: !mode.get("late"),
+        cookie: mode.get("cookie") || "dialog",
+        signIn: false,
+        uploading: false,
+        submitCaption: "Submit",
+      };
+      const menus = {
+        code: () => ["Singapore (+65)", "China (+86)", "Hong Kong (+852)"],
+        source: () => [
+          { text: "Job Board", nested: true },
+          { text: "Social Media", nested: true },
+          { text: "Employee Referral" },
+        ],
+        office: () => ["Singapore Office", "Singapore Central"],
+        ethnicity: () => ["Chinese", "Malay", "Indian", "Prefer not to say"],
+      };
+      const buttonMenus = {
+        country: ["Singapore", "China"],
+        authorized: ["Yes", "No"],
+        gender: ["Female", "Male", "Prefer not to say"],
+      };
+      const esc = (value) =>
+        String(value).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      function progress(active) {
+        return `<ol data-automation-id="progressBar">${steps
+          .map((name, i) =>
+            name === active
+              ? `<li data-automation-id="progressBarActiveStep"><span>current step ${i + 1} of ${steps.length}</span> <span>${name}</span></li>`
+              : `<li data-automation-id="progressBarInactiveStep">${name}</li>`,
+          )
+          .join("")}</ol>`;
+      }
+      function footer(caption, id = "bottom-navigation-next-button") {
+        return `<div data-automation-id="pageFooter"><button type="button" data-automation-id="${id}" data-action="next">${caption}</button></div>`;
+      }
+      function cookieNotice() {
+        const words = "We use cookies to run this site.";
+        if (state.cookie === "dialog")
+          // A tenant's cookie notice is a dialog too; it offers no application choice.
+          return `<div role="dialog" aria-label="Cookie notice" data-automation-id="legalNoticeDialog"><p>${words}</p><button type="button" data-cookie="declined">Decline</button> <button type="button" data-cookie="accepted">Accept Cookies</button></div>`;
+        if (state.cookie === "banner")
+          return `<div class="banner" id="privacy-banner"><p>${words}</p><button type="button">阅读完整的隐私消息</button> <button type="button" data-cookie="declined">拒绝</button> <button type="button" data-cookie="accepted">接受 Cookie</button></div>`;
+        if (state.cookie === "cover")
+          return `<div class="cover" id="consent-cover"><div role="dialog" aria-modal="true" aria-label="Cookie Preferences"><p>${words}</p><button type="button" data-cookie="preferences">Cookie Preferences</button> <button type="button" data-cookie="declined">Accept Necessary Cookies Only</button> <button type="button" data-cookie="accepted">Accept All</button></div></div>`;
+        if (state.cookie === "acceptonly")
+          return `<div class="cover" id="consent-cover"><div role="dialog" aria-modal="true"><p>${words}</p><button type="button" data-cookie="preferences">Cookies Settings</button> <button type="button" data-cookie="accepted">Accept All</button></div></div>`;
+        return "";
+      }
+      // A sign-in step drawn over the job page; it has no password field yet.
+      function signInCover() {
+        return `<div class="cover" id="sign-in-cover"><div role="dialog" aria-modal="true" data-automation-id="signInContent"><h2>Sign in to apply</h2><button type="button" data-automation-id="SignInWithEmailButton">Sign in with email</button> <button type="button" data-automation-id="createAccountLink">Create Account</button></div></div>`;
+      }
+      function text(id, label, extra = "") {
+        return `<div data-automation-id="formField-${id}"><label for="${id}">${label}</label><input id="${id}" data-automation-id="${id}" ${extra} value="${esc(state.values[id] ?? "")}" /></div>`;
+      }
+      function prompt(id, label) {
+        const chips = (state.chips[id] ?? [])
+          .map(
+            (chip) =>
+              `<li data-automation-id="selectedItem"><p data-automation-id="promptOption">${esc(chip)}</p></li>`,
+          )
+          .join("");
+        return `<div data-automation-id="formField-${id}"><label for="${id}">${label}</label><div data-automation-id="multiSelectContainer"><ul role="listbox" data-automation-id="selectedItemList">${chips}</ul><input id="${id}" data-uxi-widget-type="selectinput" data-automation-id="searchBox" data-menu="${id}" /></div></div>`;
+      }
+      function listbox(id, label) {
+        return `<div data-automation-id="formField-${id}"><label for="${id}">${label}</label><button type="button" id="${id}" aria-haspopup="listbox" data-button-menu="${id}">${esc(state.values[id] || "Select One")}</button></div>`;
+      }
+      function render() {
+        const app = document.getElementById("app");
+        const parts = [];
+        if (state.page === "job") {
+          parts.push(
+            `<h1>Analyst (Synthetic)</h1>${state.applyShown ? '<button type="button" data-automation-id="adventureButton" data-action="apply">Apply</button>' : ""}`,
+            // Workday announces page loads to screen readers in a 1px live region.
+            `<div role="alert" aria-live="assertive" class="sr-only">Analyst (Synthetic) page is loaded</div>`,
+            window.cookieChoice && window.cookieChoice !== "preferences" ? "" : cookieNotice(),
+            state.signIn ? signInCover() : "",
+          );
+          if (state.dialog)
+            parts.push(
+              `<div role="dialog" aria-modal="true" data-automation-id="wd-Popup"><h2>Start Your Application</h2><button type="button" data-action="autofill">Autofill with Resume</button> <button type="button" data-action="manual">Apply Manually</button> <button type="button" data-action="last">Use My Last Application</button></div>`,
+            );
+        } else {
+          parts.push(progress(state.page));
+          if (state.error)
+            parts.push(`<div data-automation-id="errorMessage">${esc(state.error)}</div>`);
+          if (state.page === "Autofill with Resume")
+            parts.push(
+              `<section><h3>Upload your resume</h3><div data-automation-id="file-upload-drop-zone"><span>Drop file here</span><input class="file-input" type="file" data-automation-id="file-upload-input-ref" /></div>${receipt()}</section>`,
+              footer("Continue"),
+            );
+          if (state.page === "My Information")
+            parts.push(
+              text("legalName--firstName", "First Name*", 'aria-required="true"'),
+              // A field for robots only, drawn off screen.
+              `<div class="robots" data-automation-id="formField-beecatcher"><label for="beecatcher">This input is for robots only, do not enter if you are human.</label><input id="beecatcher" data-automation-id="beecatcher" name="website" /></div>`,
+              prompt("source", "How Did You Hear About Us?"),
+              prompt("phoneNumber--countryPhoneCode", "Country Phone Code"),
+              text("phoneNumber--phoneNumber", "Phone Number"),
+              listbox("country--country", "Country"),
+              text("address--addressLine1", "Address Line 1"),
+              state.values["country--country"] === "China"
+                ? text("address--countryRegion", "Province")
+                : "",
+              text("address--postalCode", "Postal Code"),
+              prompt("office", "Nearest Office"),
+              `<div data-automation-id="formField-signature"><label>Signature</label><canvas width="200" height="40"></canvas></div>`,
+              footer("Save and Continue"),
+            );
+          if (state.page === "My Experience")
+            parts.push(
+              `<div role="group" aria-labelledby="work-1"><h4 id="work-1">Work Experience 1</h4>${text("workExperience-1--jobTitle", "Job Title")}${text("workExperience-1--companyName", "Company")}</div>`,
+              `<div role="group" aria-labelledby="work-2"><h4 id="work-2">Work Experience 2</h4>${text("workExperience-2--jobTitle", "Job Title")}${text("workExperience-2--companyName", "Company")}</div>`,
+              `<button type="button" data-automation-id="add-button">Add</button>`,
+              `<section><h3>Resume/CV</h3><div data-automation-id="file-upload-drop-zone"><input class="file-input" type="file" data-automation-id="file-upload-input-ref" /></div>${receipt()}</section>`,
+              footer("Save and Continue"),
+            );
+          if (state.page === "Application Questions")
+            parts.push(
+              listbox("authorized", "Are you legally authorized to work in Singapore?*"),
+              // Some tenants name the step button by this id and caption it in their own words.
+              footer("Proceed", "pageFooterNextButton"),
+            );
+          if (state.page === "Voluntary Disclosures")
+            parts.push(
+              `<div data-automation-id="voluntaryDisclosuresPage">`,
+              listbox("gender", "Gender"),
+              prompt("ethnicity", "Ethnicity"),
+              `<div data-automation-id="formField-terms"><input type="checkbox" id="terms" /><label for="terms">I have read and consent to the terms and conditions</label></div>`,
+              `</div>`,
+              footer("Save and Continue"),
+            );
+          if (state.page === "Self Identify")
+            parts.push(
+              `<fieldset data-automation-id="selfIdentificationPage"><legend>Disability Status</legend><label><input type="radio" name="disability" value="yes" ${state.values.disability === "yes" ? "checked" : ""} /> Yes, I have a disability</label><label><input type="radio" name="disability" value="no" ${state.values.disability === "no" ? "checked" : ""} /> No, I do not have a disability</label></fieldset>`,
+              footer("Save and Continue"),
+            );
+          if (state.page === "Review")
+            parts.push(
+              `<div data-automation-id="reviewJobApplicationPage"><h2>Review</h2><p>First Name: ${esc(state.values["legalName--firstName"] ?? "")}</p></div>`,
+              `<div data-automation-id="pageFooter"><button type="button" data-automation-id="bottom-navigation-next-button" data-action="submit">${esc(state.submitCaption)}</button></div>`,
+            );
+        }
+        app.innerHTML = parts.join("");
+      }
+      // The upload's item shows a progress bar first and its success receipt once the site has
+      // the file.
+      function receipt() {
+        if (!state.resume) return "";
+        const done = state.uploading
+          ? '<div role="progressbar" data-automation-id="file-upload-progress" aria-valuenow="40">Uploading</div>'
+          : '<div data-automation-id="file-upload-successful">Successfully Uploaded!</div>';
+        return `<div data-automation-id="file-upload-item"><div data-automation-id="file-upload-item-name">${esc(state.resume)}</div>${done}</div>`;
+      }
+      // Workday reads the resume and fills past jobs, then clears its own file input.
+      function uploaded(name) {
+        window.uploads++;
+        state.resume = name;
+        if (mode.get("slowupload")) {
+          save();
+          state.uploading = true;
+          render();
+          setTimeout(() => {
+            save();
+            state.uploading = false;
+            finishUpload();
+          }, 1500);
+          return;
+        }
+        finishUpload();
+      }
+      function finishUpload() {
+        state.values["workExperience-1--jobTitle"] = "Data Analyst";
+        state.values["workExperience-1--companyName"] = "Example Research";
+        state.values["workExperience-2--jobTitle"] = "Intern";
+        state.values["workExperience-2--companyName"] = "Example Labs";
+        render();
+      }
+      window.__mockUpload = uploaded;
+      window.__signIn = () => {
+        state.signIn = true;
+        render();
+      };
+      window.__submitCaption = (caption) => {
+        state.submitCaption = caption;
+        render();
+      };
+      document.addEventListener("change", (event) => {
+        if (event.target.type === "file" && event.target.files.length)
+          uploaded(event.target.files[0].name);
+      });
+      // Test hook standing in for the person choosing in the window.
+      window.__choose = (id, value) => {
+        save();
+        if (menus[id]) state.chips[id] = [value];
+        else state.values[id] = value;
+        render();
+      };
+      function save() {
+        for (const input of document.querySelectorAll("#app input[id]:not([data-menu])"))
+          if (input.type !== "checkbox" && input.type !== "radio")
+            state.values[input.id] = input.value;
+      }
+      function openMenu(id, query) {
+        const popup = document.getElementById("popup");
+        state.open = id;
+        const items = (menus[id] ?? (() => buttonMenus[id] ?? []))()
+          .map((item) => (typeof item === "string" ? { text: item } : item))
+          .filter((item) => !query || item.text.toLowerCase().includes(query.toLowerCase()));
+        popup.innerHTML = items
+          .map(
+            (item) =>
+              `<div role="option" data-automation-id="menuItem" data-choice="${esc(item.text)}">${esc(item.text)}${item.nested ? '<span data-uxi-multiselectlistitem-hassidecharm="true"></span>' : ""}</div>`,
+          )
+          .join("");
+        popup.hidden = !items.length;
+      }
+      function closeMenu() {
+        const popup = document.getElementById("popup");
+        popup.hidden = true;
+        popup.innerHTML = "";
+        state.open = null;
+      }
+      let timer = null;
+      document.addEventListener("input", (event) => {
+        const id = event.target.dataset?.menu;
+        if (!id) return;
+        window.promptQueries.push(id);
+        clearTimeout(timer);
+        const query = event.target.value;
+        if (!query) return closeMenu();
+        // Search results arrive a little later, as on the real site.
+        timer = setTimeout(() => openMenu(id, query), 200);
+      });
+      document.addEventListener("click", (event) => {
+        const cookie = event.target.closest("[data-cookie]");
+        if (cookie) {
+          // Preferences would open another panel; the test only records each choice.
+          window.cookieChoice = cookie.dataset.cookie;
+          render();
+          return;
+        }
+        const target = event.target.closest("[data-action],[data-button-menu],[data-choice]");
+        if (!target) return;
+        if (target.dataset.buttonMenu) {
+          save();
+          openMenu(target.dataset.buttonMenu, "");
+          return;
+        }
+        if (target.dataset.choice) {
+          const id = state.open;
+          const choice = target.dataset.choice;
+          if (target.querySelector("[data-uxi-multiselectlistitem-hassidecharm]")) return;
+          save();
+          if (buttonMenus[id]) {
+            const field = { country: "country--country" }[id] ?? id;
+            state.values[field] = choice;
+          } else state.chips[id] = [choice];
+          closeMenu();
+          render();
+          return;
+        }
+        const action = target.dataset.action;
+        if (action === "apply") state.dialog = true;
+        if (["autofill", "manual"].includes(action)) {
+          state.dialog = false;
+          state.page = action === "autofill" ? "Autofill with Resume" : "My Information";
+        }
+        if (action === "next") {
+          window.nextClicks++;
+          save();
+          if (state.page === "My Information" && !state.values["legalName--firstName"]) {
+            state.error = "Error: First Name is required";
+            render();
+            return;
+          }
+          state.error = "";
+          state.page = steps[steps.indexOf(state.page) + 1];
+        }
+        if (action === "submit") window.submits++;
+        render();
+      });
+      // The country button is read by its id; keep its menu id in step.
+      buttonMenus["country--country"] = buttonMenus.country;
+      menus["phoneNumber--countryPhoneCode"] = menus.code;
+      // The real job page asks the site for the job before it draws Apply.
+      if (!state.applyShown) {
+        const show = () => {
+          state.applyShown = true;
+          render();
+        };
+        fetch("/slow?ms=900").then(show, () => setTimeout(show, 900));
+      }
+      render();
+    </script>
+  </body>
+</html>

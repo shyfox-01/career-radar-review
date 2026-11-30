@@ -1,0 +1,37 @@
+{
+  "resumes": [
+    {
+      "id": "data",
+      "name": "数据分析实习（示例简历）",
+      "singaporeResidency": "citizen",
+      "queries": [
+        "data analyst",
+        "business analyst",
+        "data science",
+        "data",
+        "analytics",
+        "analyst",
+        {
+          "query": "data analyst",
+          "employmentType": "full_time"
+        },
+        {
+          "query": "business analyst",
+          "employmentType": "full_time"
+        }
+      ],
+      "text": "Chen Xiao\nEducation: BSc Data Science and Analytics, Example University (2023-2027). Relevant courses: statistics, databases, machine learning, data visualisation.\nSkills: Python, SQL, pandas, Tableau, Power BI, scikit-learn, Excel, basic R\nExperience:\n- Data Analyst Intern, Example Retail Pte Ltd (May-Aug 2026): built weekly sales dashboards in Tableau from SQL; automated reporting with Python, cutting manual work by six hours a week; cleaned point-of-sale data.\n- Research Assistant, Example University Lab (2025-2026): cleaned survey data of 3,000 respondents and ran regression analysis; wrote summaries for the supervisor.\n- Teaching Assistant, Introductory Statistics (2025): ran weekly tutorials for 30 students.\nProjects:\n- Customer churn prediction with scikit-learn (logistic regression, gradient boosting), presented to a panel.\n- Public transport ridership dashboard in Power BI with open government data.\n- SQL case study: retail basket analysis.\nActivities: Data science club treasurer; volunteer tutor.",
+      "summaryZh": "数据科学本科在读（2027 年毕业），做过一段数据分析实习和一段研究助理，主要会 Python、SQL、Tableau、Power BI，工作经验约 0–1 年。",
+      "textZh": "陈晓（Chen Xiao）\n教育：Example University 数据科学与分析学士（2023–2027）。相关课程：统计、数据库、机器学习、数据可视化。\n技能：Python、SQL、pandas、Tableau、Power BI、scikit-learn、Excel、基础 R\n经历：\n- 数据分析实习生，Example Retail Pte Ltd（2026 年 5–8 月）：用 SQL 取数，在 Tableau 做每周销售看板；用 Python 自动化报表，每周省下 6 小时手工工作；清洗门店收银数据。\n- 研究助理，Example University 实验室（2025–2026）：清洗 3,000 名受访者的问卷数据并做回归分析；为导师写结果摘要。\n- 助教，统计学入门（2025）：每周给 30 名学生上辅导课。\n项目：\n- 用 scikit-learn 做客户流失预测（逻辑回归、梯度提升），向评审小组汇报。\n- 用政府开放数据在 Power BI 做公共交通客流看板。\n- SQL 案例：零售购物篮分析。\n活动：数据科学社团财务；志愿家教。"
+    },
+    {
+      "id": "marketing",
+      "name": "市场传播实习（对照简历）",
+      "singaporeResidency": "pr",
+      "queries": ["marketing", "digital marketing", "communications"],
+      "text": "林嘉怡 Lin Jiayi\nEducation: BA Communications and New Media, Example University Singapore (2024-2028). 交换学期：复旦大学新闻学院 (2026)\nSkills: social media content (Instagram, TikTok, 小红书, WeChat), copywriting in English and Chinese, Canva, Adobe Premiere Pro, basic Excel, Google Analytics (beginner), event planning\nExperience:\n- Social Media Intern, Example Cafe Group (Jun-Aug 2026): planned a monthly content calendar, wrote bilingual captions, grew followers by 18% in two months, reported weekly reach in Excel.\n- 学生会宣传部 校园活动策划 (2025-2026)：组织三场 200 人以上的活动，负责海报、推文和报名统计。\n- Freelance video editor (2025): edited short promotional videos for two local brands.\nProjects:\n- Brand campaign proposal for a local bubble tea shop: survey of 150 students, customer personas, campaign plan and budget.\nLanguages: English, Mandarin (native), Cantonese (conversational).",
+      "summaryZh": "传播与新媒体本科在读（2028 年毕业），做过一段社交媒体实习，擅长中英文内容、短视频剪辑和活动策划，工作经验约 0–1 年。",
+      "textZh": "林嘉怡（Lin Jiayi）\n教育：Example University Singapore 传播与新媒体学士（2024–2028）。交换学期：复旦大学新闻学院（2026）\n技能：社交媒体内容（Instagram、TikTok、小红书、微信）、中英文文案、Canva、Adobe Premiere Pro、基础 Excel、Google Analytics（入门）、活动策划\n经历：\n- 社交媒体实习生，Example Cafe Group（2026 年 6–8 月）：规划每月内容日历，写中英双语文案，两个月粉丝增长 18%，每周用 Excel 汇报触达数据。\n- 学生会宣传部 校园活动策划（2025–2026）：组织三场 200 人以上的活动，负责海报、推文和报名统计。\n- 自由职业视频剪辑（2025）：为两个本地品牌剪辑短宣传片。\n项目：\n- 为本地奶茶店做品牌活动方案：调查 150 名学生，建立用户画像，制定活动计划和预算。\n语言：英语、普通话（母语）、粤语（日常交流）"
+    }
+  ]
+}

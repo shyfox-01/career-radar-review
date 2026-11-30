@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invented Greenhouse-shaped application</title>
+<style>[role=listbox]{height:70px;overflow:auto;border:1px solid #999} [role=option]{height:32px} .field{margin:8px} iframe{width:600px;height:700px}</style>
+<form id="application_form" action="https://boards.greenhouse.io/synthetic-only" onsubmit="event.preventDefault(); window.submits++">
+<p aria-current="step">Application details</p>
+<div class="field"><label for="controlled">Full name *</label><input id="controlled" required></div>
+<div class="field select__container"><label for="team">Team</label><input id="team" role="combobox" aria-controls="team-menu" aria-expanded="false"><span class="select__single-value"></span><div id="team-portal"></div></div>
+<div class="field select__container"><label for="location">Location</label><input id="location" role="combobox" aria-autocomplete="list" aria-controls="location-menu" aria-expanded="false"><span class="select__single-value"></span><div id="location-portal"></div></div>
+<div class="field"><label for="resume">Resume/CV *</label><input id="resume" type="file" required></div>
+<fieldset id="eeoc"><legend>Voluntary EEO disclosure</legend><label for="disclosure">Gender</label><select id="disclosure"><option value="">Select</option><option value="skip">Decline to self-identify</option><option value="other">Other</option></select></fieldset>
+<label><input id="consent" type="checkbox">I agree to the privacy notice</label>
+<label><input id="certify" type="checkbox">I certify that this application is accurate</label>
+<button type="submit">Submit application</button></form>
+<script>
+window.submits = 0; window.enterCount = 0; window.controlledState = '';
+const controlled = document.querySelector('#controlled');
+const nativeValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+Object.defineProperty(controlled, 'value', { get() { return nativeValue.get.call(this); }, set() { /* Intentionally ignore direct assignment. */ } });
+controlled.addEventListener('input', () => { window.controlledState = nativeValue.get.call(controlled); });
+const teams = ['Finance', 'Operations', 'Research', 'Technology'];
+function setupCombo(id, remote) {
+  const input = document.getElementById(id), portal = document.getElementById(id + '-portal');
+  const selected = input.parentElement.querySelector('.select__single-value');
+  let index = 0, timer;
+  function render(values, virtual) {
+    portal.replaceChildren();
+    const menu = document.createElement('div'); menu.id = id + '-menu'; menu.role = 'listbox';
+    values.forEach((value) => {
+      const option = document.createElement('div'); option.role = 'option'; option.textContent = value;
+      option.onclick = () => { selected.textContent = value; nativeValue.set.call(input, ''); portal.replaceChildren(); input.setAttribute('aria-expanded', 'false'); };
+      menu.append(option);
+    });
+    if (virtual) {
+      const spacer = document.createElement('div'); spacer.style.height = '250px'; menu.append(spacer);
+      menu.addEventListener('scroll', () => { if (index < 2) { index += 2; render(teams.slice(index, index + 2), true); } }, { once: true });
+    }
+    portal.append(menu); input.setAttribute('aria-expanded', 'true');
+  }
+  input.onclick = () => { index = 0; render(remote ? [] : teams.slice(0, 2), !remote); };
+  input.addEventListener('input', () => {
+    if (!remote) return; clearTimeout(timer);
+    const value = nativeValue.get.call(input);
+    timer = setTimeout(() => render(value.toLowerCase().startsWith('sing') ? ['Singapore', 'Singapore North'] : [], false), 180);
+  });
+  input.addEventListener('keydown', (event) => { if (event.key === 'Enter') window.enterCount++; });
+}
+setupCombo('team', false); setupCombo('location', true);
+</script></html>

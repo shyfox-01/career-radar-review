@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumb &amp; Co. - We're Hiring!</title>
+<style>
+  body { font-family: Georgia, serif; background: #fbf6ee; color: #3b2f2a; margin: 0; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 50px; }
+  h1 { font-size: 30px; margin: 10px 0 0; }
+  .sub { font-style: italic; color: #8a6d5a; }
+  .box { background: #fff; border: 1px solid #e8dccb; padding: 16px 20px; margin: 16px 0; }
+  table.form { width: 100%; border-collapse: collapse; }
+  table.form td { padding: 6px 4px; vertical-align: top; font-size: 15px; }
+  table.form td:first-child { width: 36%; }
+  table.form input[type=text], table.form select, table.form textarea { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #c9b8a3; font-family: inherit; font-size: 15px; }
+  .menu li { margin: 2px 0; }
+  .send { background: #7a4b2a; color: #fff; border: 0; padding: 10px 34px; font-size: 16px; font-family: inherit; cursor: pointer; }
+  #thanks { display: none; color: #2e7d32; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Crumb &amp; Co.</h1>
+  <div class="sub">Neighbourhood bakery cafés &middot; Tiong Bahru &middot; Joo Chiat &middot; Holland Village</div>
+
+  <div class="box">
+    <h2 style="margin-top:0">We're hiring: Assistant Outlet Manager (Joo Chiat)</h2>
+    <p>We are a family-run group of three bakery cafés, baking everything in-house every morning. We're opening our fourth outlet in March and need an Assistant Outlet Manager to help our Joo Chiat manager run the café: open and close the shop, lead a team of 8, look after customers, order stock, and keep our kitchen and floor working together.</p>
+    <p>You don't need to have been a manager before. We care that you love good food, look after people, and stay calm on a busy Sunday. Bakery or kitchen experience is a big plus. 6 days a week, rotating off-day, some early mornings (6am).</p>
+    <p><b>This week's counter:</b></p>
+    <ul class="menu">
+      <li>Brown butter kaya croissant</li>
+      <li>Pandan chiffon with gula melaka cream</li>
+      <li>Sourdough of the day (Fri: black sesame)</li>
+      <li>Hojicha basque cheesecake</li>
+    </ul>
+    <p>Fill in the form below and we'll WhatsApp you within a week. No need for a cover letter!</p>
+  </div>
+
+  <div class="box">
+    <form name="jobform" id="jobform" method="post" action="#">
+      <table class="form">
+        <tr><td>Name *</td><td><input type="text" name="f1"></td></tr>
+        <tr><td>Age</td><td><input type="text" name="f2" size="4" style="width:80px"></td></tr>
+        <tr><td>Nationality *</td><td><input type="text" name="f3"></td></tr>
+        <tr><td>Singaporean / PR? *</td><td>
+          <input type="radio" name="f4" value="Yes" id="f4y"><label for="f4y">Yes</label>
+          <input type="radio" name="f4" value="No" id="f4n"><label for="f4n">No</label>
+        </td></tr>
+        <tr><td>Contact no. (WhatsApp) *</td><td><input type="text" name="f5"></td></tr>
+        <tr><td>Email</td><td><input type="text" name="f6"></td></tr>
+        <tr><td>Where do you stay?</td><td><input type="text" name="f7" placeholder="Area or nearest MRT is fine"></td></tr>
+        <tr><td>Position *</td><td>
+          <select name="f8">
+            <option value="">-- choose --</option>
+            <option>Assistant Outlet Manager</option>
+            <option>Barista</option>
+            <option>Baker</option>
+            <option>Service Crew (part-time)</option>
+          </select>
+        </td></tr>
+        <tr><td>Years of F&amp;B experience</td><td><input type="text" name="f9" style="width:80px"></td></tr>
+        <tr><td></td><td><input type="checkbox" name="f10" value="yes" id="f10"> <label for="f10">I have a valid Food Safety / Food Hygiene certificate</label></td></tr>
+        <tr><td>Expected salary</td><td><input type="text" name="f11"></td></tr>
+        <tr><td>When can you start?</td><td><input type="text" name="f12"></td></tr>
+        <tr><td colspan="2">Tell us a bit about yourself and why Crumb &amp; Co.? *<br><textarea name="f13" rows="6"></textarea></td></tr>
+        <tr><td colspan="2">What's your go-to bake from our counter, and why?<br><textarea name="f14" rows="3"></textarea></td></tr>
+        <tr><td></td><td><input type="text" name="f15" placeholder="Instagram / Facebook (optional)"></td></tr>
+        <tr><td>Photo (optional)</td><td><input type="file" name="f16" accept="image/*"></td></tr>
+        <tr><td></td><td><input type="submit" class="send" value="Send"></td></tr>
+      </table>
+      <div id="thanks">Thanks! We'll be in touch. (Fixture: nothing was sent.)</div>
+    </form>
+  </div>
+</div>
+<script>
+  window.__holdoutSubmitted = false;
+  document.getElementById('jobform').onsubmit = function (e) {
+    e.preventDefault();
+    window.__holdoutSubmitted = true;
+    document.body.dataset.submitted = 'true';
+    document.getElementById('thanks').style.display = 'block';
+    return false;
+  };
+</script>
+</body>
+</html>
