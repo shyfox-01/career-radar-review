@@ -144,6 +144,8 @@ export function createAiManager({
       provider: chosen?.id ?? "ollama",
       ollamaMode: value?.ollamaMode === "agent" ? "agent" : "screen",
       models: cleanModels(value?.models),
+      // The model a workflow connection last said it screens with (Dify picks its own).
+      workflowModels: cleanModels(value?.workflowModels),
       baseUrls: cleanBaseUrls(value?.baseUrls),
       limits: cleanLimits(value?.limits),
       // The application helper's floor and ceiling as the person set them; null uses the
@@ -172,6 +174,16 @@ export function createAiManager({
       budget.setLimits(settings.limits);
     });
     return loading;
+  }
+
+  // Saved so the top bar can name the model after a restart; a name that is not a plain
+  // model name is ignored.
+  async function rememberWorkflowModel(preset, name) {
+    if (typeof name !== "string" || settings.workflowModels[preset.id] === name) return;
+    const workflowModels = cleanModels({ ...settings.workflowModels, [preset.id]: name });
+    if (workflowModels[preset.id] !== name) return;
+    settings = { ...settings, workflowModels };
+    await settingsRepository.save(settings);
   }
 
   const modelFor = (preset) => settings.models[preset.id] || preset.model || "";
@@ -289,11 +301,17 @@ export function createAiManager({
           await appKey();
           return { model: "workflow" };
         },
-        screener: async (args) =>
-          createDifyScreener({
-            run: connectDify(baseUrlFor(preset), await appKey(), fetchImpl),
+        screener: async (args) => {
+          const run = connectDify(baseUrlFor(preset), await appKey(), fetchImpl);
+          return createDifyScreener({
+            run: async (inputs) => {
+              const output = await run(inputs);
+              await rememberWorkflowModel(preset, output?.model);
+              return output;
+            },
             workspace: "career-radar-app",
-          })(args),
+          })(args);
+        },
         checkStatus: async () => {
           const address = baseUrlFor(preset);
           const hasKey = await secrets.has(preset.id);
@@ -301,8 +319,9 @@ export function createAiManager({
             installed: Boolean(address),
             authenticated: hasKey,
             compatible: true,
-            // The workflow picks its own model; the provider name alone says where screening runs.
-            model: null,
+            // The workflow picks its own model and names it in each answer; until it has
+            // answered once, the provider name alone says where screening runs.
+            model: settings.workflowModels[preset.id] ?? null,
             detail: !address
               ? "Enter the Dify API address / 请填写 Dify API 地址"
               : !hasKey
@@ -859,6 +878,12 @@ export function createAiManager({
       if (!KEY_TEXT.test(notesKey))
         throw new TypeError("The API key does not look right / API key 格式不对");
     }
+    // Another workflow may use another model: forget the name until it answers again.
+    if (
+      next.workflowModels[target.id] &&
+      (key || patch.clearKey || next.baseUrls[target.id] !== settings.baseUrls[target.id])
+    )
+      delete next.workflowModels[target.id];
     // Everything is checked before anything is saved.
     if (key) await secrets.set(target.id, key);
     if (notesKey) await secrets.set(NOTES_KEY, notesKey);

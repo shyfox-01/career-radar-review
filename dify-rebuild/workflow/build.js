@@ -186,6 +186,8 @@ export function workflow(model, dependency, { guard = true } = {}) {
         outputs: [
           ...fields.slice(0, 4).map((field) => output(field, "start")),
           output("decisions_json", "validate"),
+          // Which model screened, so the app can name it; the demo has none.
+          ...(model ? [output("model", "env", MODEL_VARIABLE)] : []),
         ],
       },
     ],
@@ -197,10 +199,23 @@ export function workflow(model, dependency, { guard = true } = {}) {
       description: "按编号回传职位筛选结果",
     },
     dependency,
+    model ? [modelVariable(model.name)] : [],
   );
 }
 
-export function graphApp(stages, metadata, dependency) {
+// The screening model's name, held as a workflow environment variable and returned with each
+// answer. It is a label only: the model node itself is configured above.
+export const MODEL_VARIABLE = "screening_model";
+export const modelVariable = (name) => ({
+  id: "6f1c2a4e-9b3d-4c8e-a1f0-5d7e8b9c0a12",
+  name: MODEL_VARIABLE,
+  value: name,
+  value_type: "string",
+  description: "The model the screening step uses",
+  selector: ["env", MODEL_VARIABLE],
+});
+
+export function graphApp(stages, metadata, dependency, environment = []) {
   const nodes = stages.map(([id, data], index) => ({
     id,
     type: "custom",
@@ -236,7 +251,7 @@ export function graphApp(stages, metadata, dependency) {
     },
     workflow: {
       conversation_variables: [],
-      environment_variables: [],
+      environment_variables: environment,
       features: {},
       graph: { nodes, edges, viewport: { x: 0, y: 0, zoom: 1 } },
     },

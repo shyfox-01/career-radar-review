@@ -427,3 +427,50 @@ test("writing suggestions through the app leaves every decision and the shortlis
   const second = await call("POST", "/api/workspaces/default/ai-notes");
   assert.deepEqual([second.asked, second.written], [0, 0]);
 });
+
+test("the top bar names the model the Dify workflow reports, and forgets it for another workflow", async () => {
+  const dataRoot = await mkdtemp(path.join(os.tmpdir(), "career-radar-dify-model-"));
+  const fetchImpl = async (_url, options) => {
+    const inputs = JSON.parse(options.body).inputs;
+    const cards = JSON.parse(inputs.cards_json);
+    return new Response(
+      JSON.stringify({
+        data: {
+          status: "succeeded",
+          total_tokens: 100,
+          outputs: {
+            schema_version: inputs.schema_version,
+            workspace_ref: inputs.workspace_ref,
+            operation_id: inputs.operation_id,
+            input_revision: inputs.input_revision,
+            decisions_json: JSON.stringify(
+              cards.map(({ id }) => ({ id, status: "keep", reason: "模型筛选" })),
+            ),
+            model: "qwen3.5:9b",
+          },
+        },
+      }),
+      { status: 200 },
+    );
+  };
+  try {
+    let manager = createAiManager({ dataRoot, allowPlanCli: false, env: {}, fetchImpl });
+    let view = await manager.update({
+      provider: "dify",
+      baseUrl: "http://127.0.0.1:4329/v1",
+      apiKey: "app-0123456789abcdef",
+    });
+    // Before the workflow has answered, only the connection is named.
+    assert.equal(view.status.model, null);
+    await manager.provider.screen(input([job(1)]));
+    assert.equal((await manager.view()).status.model, "qwen3.5:9b");
+    // Kept across a restart.
+    manager = createAiManager({ dataRoot, allowPlanCli: false, env: {}, fetchImpl });
+    assert.equal((await manager.view()).status.model, "qwen3.5:9b");
+    // Another workflow address: the name is forgotten until that workflow answers.
+    view = await manager.update({ baseUrl: "http://127.0.0.1:4330/v1" });
+    assert.equal(view.status.model, null);
+  } finally {
+    await rm(dataRoot, { recursive: true, force: true });
+  }
+});
