@@ -1,3 +1,5 @@
+// First, so the interface language is set before anything else draws on the page.
+import { LANG as INTERFACE_LANGUAGE } from "./i18n.js";
 import { runSearchBatches } from "./search-runner.js";
 import {
   collapsedByAvailability,
@@ -128,9 +130,10 @@ const EMPLOYMENT_NAMES = {
 };
 // Display names for the AI connections; the server's names are kept for the rest.
 // Shorter names for the top bar and status card.
-const SHORT_NAMES = { ollama: "Ollama" };
+const SHORT_NAMES = { ollama: "Ollama", dify: "Dify" };
 const PROVIDER_NAMES = {
   ollama: "Ollama（本机）",
+  dify: "Dify 工作流（自托管）",
   anthropic: "Anthropic API（Claude）",
   qwen: "阿里云通义千问 API",
   custom: "其他 OpenAI 兼容服务",
@@ -143,6 +146,7 @@ let sourceCatalog = [];
 let sourceConnections = [];
 let localModelStatus = null;
 let scanRunning = false;
+let notesWriting = false;
 let scanPollBusy = false;
 let scanPauseRequested = false;
 let aiView = null;
@@ -222,13 +226,16 @@ const byId = (id) => document.getElementById(id);
 const noteLabel = (code) => NOTE_LABELS[code] ?? code;
 const CJK = /[㐀-鿿]/u;
 
-// Server messages are "English / 中文"; the interface shows the Chinese half. A detail
-// in full-width brackets can itself be bilingual and is shortened the same way.
+// Server messages are "English / 中文"; the interface shows the Chinese half, or the
+// English half when the interface is in English (i18n.js sets the page's lang). A detail in
+// full-width brackets can itself be bilingual and is shortened the same way.
 function zh(text) {
   const value = String(text ?? "");
   let index = value.indexOf(" / ");
   while (index >= 0 && !CJK.test(value.slice(index + 3, index + 40)))
     index = value.indexOf(" / ", index + 3);
+  if (globalThis.document?.documentElement?.lang === "en")
+    return index >= 0 ? value.slice(0, index) : value;
   const tail = index >= 0 ? value.slice(index + 3) : value;
   return tail.replace(/（([^（）]*)）/gu, (_, inner) => `（${zh(inner)}）`);
 }
@@ -710,7 +717,9 @@ function renderSearchDiagnostics() {
   const unsupported = run?.unsupportedTaskIds ?? [];
   if (unsupported.length) {
     const names = [...new Set(unsupported.map((id) => sourceName(id.split(":")[1])))];
-    lines.push(`${unsupported.length} 个任务需在桌面版中搜索：${names.join("、")}`);
+    lines.push(
+      `${unsupported.length} 个任务需在桌面版中搜索：${names.join(globalThis.document?.documentElement?.lang === "en" ? ", " : "、")}`,
+    );
   }
   if (run?.providerFailure) lines.push(`AI 搜索不可用：${zh(run.providerFailure.message)}`);
   // Tasks already reported as needing the desktop app are not listed a second time.
@@ -719,7 +728,9 @@ function renderSearchDiagnostics() {
   );
   if (notSearched.length) {
     const names = [...new Set(sourceNames(notSearched.map((id) => id.split(":")[1])))];
-    lines.push(`${notSearched.length} 个任务未搜索，以下渠道暂不支持：${names.join("、")}`);
+    lines.push(
+      `${notSearched.length} 个任务未搜索，以下渠道暂不支持：${names.join(globalThis.document?.documentElement?.lang === "en" ? ", " : "、")}`,
+    );
   }
   if (run?.readerScreeningFailure)
     lines.push(
@@ -789,7 +800,10 @@ function renderSearchDiagnostics() {
       );
     }
   }
-  if (loginSources.length) lines.push(`以下渠道需登录或完成验证后继续：${loginSources.join("、")}`);
+  if (loginSources.length)
+    lines.push(
+      `以下渠道需登录或完成验证后继续：${loginSources.join(globalThis.document?.documentElement?.lang === "en" ? ", " : "、")}`,
+    );
   box.textContent = lines.join("　");
   box.hidden = lines.length === 0;
   renderAiScreening();
@@ -1791,6 +1805,19 @@ function jobDetail(job) {
         list(job.matchReasons, "ok", "check"),
       ),
     );
+  else if (job.aiNote?.fit && !job.aiDropped)
+    left.append(
+      h(
+        "div",
+        {},
+        h("div", { class: "d-label" }, icon("sparkle", "i sm ai"), "适合之处（AI 建议）"),
+        list([job.aiNote.fit], "ok", "check"),
+        h("p", {
+          class: "d-label",
+          text: "建议在筛选决定之后才写，不影响是否入选和排名。",
+        }),
+      ),
+    );
   else if (keptByAi(job))
     left.append(
       h(
@@ -1840,6 +1867,15 @@ function jobDetail(job) {
         list(job.missingRequirements, "gap", "minus"),
       ),
     );
+  if (job.aiNote?.gap && !job.aiDropped)
+    right.append(
+      h(
+        "div",
+        {},
+        h("div", { class: "d-label" }, icon("sparkle", "i sm ai"), "可以补强（AI 建议）"),
+        list([job.aiNote.gap], "gap", "minus"),
+      ),
+    );
   if (job.dataWarnings?.length)
     right.append(
       h(
@@ -1852,6 +1888,18 @@ function jobDetail(job) {
         },
         h("div", { class: "d-label" }, "数据提示"),
         list(job.dataWarnings.map(noteLabel), "gap", "info"),
+      ),
+    );
+  if (job.aiHold)
+    right.prepend(
+      h(
+        "div",
+        {},
+        h("div", { class: "d-label" }, "待人工判断"),
+        h("p", {
+          class: "d-label",
+          text: `${zh(job.aiHold)}。筛选工作流没有替你做决定，请自己看一下这个职位。`,
+        }),
       ),
     );
   if (job.reviewStatus === "needs_review")
@@ -2109,6 +2157,9 @@ function jobRow(job) {
             })
           : null,
         review ? h("span", { class: "review-flag", text: "待复核" }) : null,
+        job.aiHold
+          ? h("span", { class: "review-flag", text: "待人工判断", title: zh(job.aiHold) })
+          : null,
       ),
     ),
     h(
@@ -2233,6 +2284,15 @@ function renderJobs() {
   byId("apply-shortlist").hidden = jobMode !== "shortlist" || !features.applyHelper;
   byId("apply-shortlist").textContent = `全部加入申请（${applyJobs.length}）`;
   byId("apply-shortlist").disabled = !applyJobs.length;
+  // Suggestions are written after screening, 12 shortlisted jobs at a time.
+  const unwritten = allJobs.filter((job) => job.shortlist?.listed && !job.aiNote).length;
+  byId("ai-notes").hidden = jobMode !== "shortlist" || !aiView?.notes?.available;
+  byId("ai-notes").disabled = notesWriting || scanRunning || !unwritten;
+  byId("ai-notes-label").textContent = notesWriting
+    ? "正在写建议…"
+    : unwritten
+      ? "为投递清单写建议"
+      : "建议已写完";
   byId("mode-shortlist").textContent =
     `投递清单 ${allJobs.filter((job) => job.shortlist?.listed).length}`;
   byId("mode-all").textContent = `全部 ${allJobs.length}`;
@@ -2303,6 +2363,25 @@ for (const button of document.querySelectorAll("[data-job-mode]"))
     if (jobMode === "shortlist") outsideOnly = false;
     renderJobs();
   });
+byId("ai-notes").addEventListener("click", async () => {
+  notesWriting = true;
+  renderJobs();
+  try {
+    const result = await request(`${API}/ai-notes`, { method: "POST" });
+    workspace = result.workspace;
+    toast(
+      result.failed
+        ? `已为 ${result.written} 个职位写建议，${result.failed} 个没有写成，可以再点一次。`
+        : `已为 ${result.written} 个职位写建议。筛选结果和排序没有变化。`,
+      Boolean(result.failed && !result.written),
+    );
+  } catch (error) {
+    toast(`写建议失败：${error.message}`, true);
+  } finally {
+    notesWriting = false;
+    renderJobs();
+  }
+});
 byId("apply-shortlist").addEventListener("click", () =>
   getApplyUi().queueJobs(
     listedJobs().filter((job) => job.shortlist?.listed),
@@ -2396,6 +2475,7 @@ byId("add-job-toggle").addEventListener("click", (event) => {
 
 const AI_GROUPS = [
   ["local", "本机"],
+  ["workflow", "自托管工作流"],
   ["api", "自带 API key"],
   ["plan", "会员账号（实验）"],
 ];
@@ -2439,16 +2519,25 @@ function renderAiForm() {
   select.value = chosen.id;
   const model = byId("ai-model");
   const local = chosen.kind === "ollama";
-  // The local model is picked automatically from what Ollama has installed.
-  model.disabled = local;
+  const workflow = chosen.kind === "dify";
+  // The local model is picked automatically from what Ollama has installed; a Dify
+  // workflow names its own model.
+  model.disabled = local || workflow;
   model.value = local
     ? aiView.status.mode === "local"
       ? (aiView.status.model ?? "")
       : ""
     : (aiView.settings.models[chosen.id] ?? chosen.model ?? "");
-  model.placeholder = local ? "自动选择" : chosen.kind === "cli" ? "留空使用默认模型" : "模型名称";
+  model.placeholder = local
+    ? "自动选择"
+    : workflow
+      ? "在 Dify 工作流中设置"
+      : chosen.kind === "cli"
+        ? "留空使用默认模型"
+        : "模型名称";
+  if (workflow) model.value = "";
   const api = chosen.group === "api";
-  byId("ai-key-field").hidden = !api;
+  byId("ai-key-field").hidden = !api && !workflow;
   const key = byId("ai-key");
   key.value = "";
   key.placeholder = aiView.keys[chosen.id]
@@ -2457,9 +2546,23 @@ function renderAiForm() {
       : "重启后失效，留空不变"
     : chosen.id === "custom"
       ? "可不填"
-      : "粘贴 API key";
+      : workflow
+        ? "粘贴 Dify 应用的 API 密钥"
+        : "粘贴 API key";
+  // The Dify connection can also name a notes workflow, which writes suggestions for the
+  // shortlist after screening has decided.
+  byId("ai-notes-key-field").hidden = !workflow;
+  byId("ai-notes-key").value = "";
+  byId("ai-notes-key").placeholder = aiView.notes?.hasKey
+    ? aiView.keysPersist
+      ? "已加密保存，留空不变"
+      : "重启后失效，留空不变"
+    : "为投递清单写建议时使用";
   byId("ai-base-field").hidden = !chosen.editableBaseUrl;
   byId("ai-base-url").value = aiView.settings.baseUrls[chosen.id] ?? "";
+  byId("ai-base-url").placeholder = workflow
+    ? "http://127.0.0.1:4329/v1"
+    : "https://example.com/v1";
   byId("ai-mode-field").hidden = !local;
   byId("ai-ollama-mode").value = aiView.settings.ollamaMode;
   const link = byId("ai-key-link");
@@ -2506,7 +2609,9 @@ function renderLocalModel() {
       ? "本机运行，不产生费用"
       : model.mode === "cli"
         ? "使用会员额度"
-        : "按 API key 计费";
+        : model.mode === "workflow"
+          ? "在本机自托管的工作流上运行，不产生费用"
+          : "按 API key 计费";
   const container = byId("provider-list");
   container.classList.remove("empty");
   container.replaceChildren(
@@ -3390,10 +3495,13 @@ async function saveAiForm({ completeSetup = true } = {}) {
     limits,
     completeSetup,
   };
-  if (preset.kind !== "ollama") body.model = byId("ai-model").value.trim();
+  if (preset.kind !== "ollama" && preset.kind !== "dify")
+    body.model = byId("ai-model").value.trim();
   if (preset.editableBaseUrl) body.baseUrl = byId("ai-base-url").value.trim();
   const key = byId("ai-key").value.trim();
-  if (preset.group === "api" && key) body.apiKey = key;
+  if ((preset.group === "api" || preset.kind === "dify") && key) body.apiKey = key;
+  const notesKey = byId("ai-notes-key").value.trim();
+  if (preset.kind === "dify" && notesKey) body.notesKey = notesKey;
   const view = await request("/api/ai/settings", {
     method: "PUT",
     headers: { "content-type": "application/json" },

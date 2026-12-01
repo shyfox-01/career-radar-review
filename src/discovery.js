@@ -111,6 +111,9 @@ function applyReaderVerdicts(current, verdicts) {
     if (!verdict) return job;
     const next = { ...job, selectedBy: verdict.selectedBy };
     delete next.dropReason;
+    delete next.aiHold;
+    // Kept, but held for the person to judge, with why.
+    if (verdict.keep && verdict.hold) next.aiHold = verdict.hold;
     if (verdict.keep) {
       next.matchReasons = verdict.matchReasons;
       next.missingRequirements = verdict.missingRequirements;

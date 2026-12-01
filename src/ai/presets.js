@@ -17,6 +17,18 @@ export const AI_PRESETS = Object.freeze(
       note: "Free and private; quality depends on the model you install / 免费，数据留在本地；效果取决于所装模型",
     },
     {
+      id: "dify",
+      kind: "dify",
+      group: "workflow",
+      name: "Dify workflow (self-hosted)",
+      // The published screening workflow's API address, for example http://127.0.0.1:4329/v1.
+      baseUrl: "",
+      editableBaseUrl: true,
+      batchSize: 12,
+      overheadTokens: 0,
+      note: "Screening runs on your own Dify workflow (rules, injection check, local model); the app key is the workflow's API key / 筛选在你自托管的 Dify 工作流上运行（规则、注入检查、本机模型）；密钥填该工作流的 API 密钥",
+    },
+    {
       id: "openai",
       kind: "openai",
       group: "api",

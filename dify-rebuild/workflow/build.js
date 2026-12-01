@@ -44,7 +44,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
   const decisions = model
     ? {
         type: "llm",
-        title: "Screen jobs · 筛选职位",
+        title: "Screen jobs",
         model,
         context: { enabled: false, variable_selector: [] },
         vision: { enabled: false },
@@ -84,7 +84,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
         default_value: [{ key: "structured_output", type: "object", value: "{}" }],
       }
     : code(
-        "Simulated model · 模拟模型结果",
+        "Simulated model",
         simulate,
         [output("candidates_json", batch), output("scenario", "start")],
         ["text"],
@@ -92,7 +92,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
   const detector = model
     ? {
         type: "llm",
-        title: "Injection check · 检查注入",
+        title: "Injection check",
         model,
         context: { enabled: false, variable_selector: [] },
         vision: { enabled: false },
@@ -116,18 +116,13 @@ export function workflow(model, dependency, { guard = true } = {}) {
         error_strategy: "default-value",
         default_value: [{ key: "structured_output", type: "object", value: "{}" }],
       }
-    : code(
-        "Simulated check · 模拟注入检查",
-        noFlags,
-        [output("candidates_json", "rules")],
-        ["text"],
-      );
+    : code("Simulated check", noFlags, [output("candidates_json", "rules")], ["text"]);
   const stages = [
     [
       "start",
       {
         type: "start",
-        title: "Input · 脱敏资料与职位",
+        title: "Input",
         variables: fields.map((variable) => ({
           variable,
           label: variable,
@@ -140,7 +135,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
     [
       "rules",
       code(
-        "Rules · 规则与候选",
+        "Rules",
         prepare,
         [output("cards_json", "start")],
         ["candidates_json", "fixed_json"],
@@ -153,7 +148,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
           [
             "sift",
             code(
-              "Remove flagged · 移出注入职位",
+              "Remove flagged",
               sift,
               [
                 output("candidates_json", "rules"),
@@ -171,7 +166,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
     [
       "validate",
       code(
-        "Validate · 校验筛选结果",
+        "Validate",
         finalize,
         [
           output("candidates_json", batch),
@@ -187,7 +182,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
       "end",
       {
         type: "end",
-        title: "Decisions · 筛选结果",
+        title: "Decisions",
         outputs: [
           ...fields.slice(0, 4).map((field) => output(field, "start")),
           output("decisions_json", "validate"),
@@ -198,7 +193,7 @@ export function workflow(model, dependency, { guard = true } = {}) {
   return graphApp(
     stages,
     {
-      name: model ? "Career Radar · Screening 职位筛选" : "Career Radar · Screening demo 筛选演示",
+      name: model ? "Career Radar · Screening" : "Career Radar · Screening demo",
       description: "按编号回传职位筛选结果",
     },
     dependency,
@@ -285,7 +280,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   );
   // JSON uses the YAML 1.2 flow syntax. Dify parses this file as a YAML app DSL.
   const app = workflow(model, dependency, { guard });
-  if (!guard) app.app.name += " · 无注入检查（仅评测）";
+  if (!guard) app.app.name += " · no injection check (eval only)";
   writeFileSync(target, JSON.stringify(app, null, 2) + "\n");
   for (const scenario of ["normal", "failure"]) {
     const inputs = workflowInputs(demo, uniqueCards(demo.cards), scenario);

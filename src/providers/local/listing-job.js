@@ -26,6 +26,8 @@ export function listingToJob(
     verification: "source_checked",
     matchReasons: notes.matchReasons,
     missingRequirements: notes.missingRequirements,
+    // Kept, but held for the person to judge, with why (a Dify workflow's hold).
+    ...(notes.hold ? { aiHold: notes.hold } : {}),
     selectedBy,
     salary: typeof listing.salary === "string" ? listing.salary : "",
     skills: listing.skills,

@@ -21,6 +21,7 @@ import { mergeAcrossSources, rankJobs } from "./ranking.js";
 import { applicationRoutes } from "./applications/routes.js";
 import { readNotes, writeNotes } from "./notes.js";
 import { languageOf, languageSwitch, translator } from "./i18n.js";
+import { shell } from "./shell.js";
 import { planWith, runChannelAgent } from "./channel-agent.js";
 import { readFileSync, existsSync } from "node:fs";
 import {
@@ -42,7 +43,7 @@ function haltBanner(t, halt, waiting) {
       ? "Dify 工作流不可用"
       : "Dify 运行完成，但模型没有给出筛选结论（模型步骤失败或输出不完整）",
   );
-  return `<p role="alert" class="halt">${escape(
+  return `<p role="alert" class="callout halt">${escape(
     t(
       "筛选已停止：{why}。之后读取的页面照常保存，{waiting} 条职位等候筛选，不会被当成正常结果。检查 Dify 和模型后，点“筛选待判断职位”重试。",
       { why, waiting },
@@ -60,19 +61,31 @@ const escape = (value) =>
     .replaceAll('"', "&quot;");
 const labels = { keep: "匹配", drop: "排除", pending: "待判断" };
 
+const tones = {
+  ready: "",
+  more: "info",
+  complete: "ok",
+  login_required: "warn",
+  verification_required: "warn",
+  unreadable: "danger",
+  end_unconfirmed: "warn",
+  partial_page: "info",
+  ineligible: "warn",
+};
+const markets = { SG: "新加坡", CN: "中国大陆", HK: "香港" };
+
 function render(
   jobs,
   notice,
   {
     base,
-    readSource,
     source,
     scan,
     directory,
     combined,
     query,
     view,
-    applyEnabled,
+    market = "all",
     notesEnabled,
     channelsEnabled,
     lang = "en",
@@ -82,17 +95,21 @@ function render(
   const t = translator(lang);
   const live = Boolean(source);
   const title = source?.name ?? t(combined ? "三地职位清单" : directory ? "招聘渠道" : "职位筛选");
+  // The combined list can be narrowed to one market, then to one view.
+  const inMarket = (job) => market === "all" || sourceById(job.sourceId)?.market === market;
   const visible =
     !combined || view === "all"
-      ? jobs
-      : jobs.filter((job) =>
-          view === "shortlist"
-            ? job.shortlist?.listed
-            : view === "mcf_only"
-              ? job.sourceId === MCF_SOURCE &&
-                ["mcf_only", "incomplete"].includes(job.channel?.state)
-              : job.status === view,
-        );
+      ? jobs.filter((job) => !combined || inMarket(job))
+      : jobs
+          .filter(inMarket)
+          .filter((job) =>
+            view === "shortlist"
+              ? job.shortlist?.listed
+              : view === "mcf_only"
+                ? job.sourceId === MCF_SOURCE &&
+                  ["mcf_only", "incomplete"].includes(job.channel?.state)
+                : job.status === view,
+          );
   // For MCF jobs: where else the same job can be applied for, or why not.
   const channel = (job) => {
     if (job.sourceId !== MCF_SOURCE || !job.channel) return "";
@@ -112,46 +129,26 @@ function render(
       (
         job,
       ) => `<tr><td><strong>${escape(job.title)}</strong><small>${escape(job.company)}</small></td>
-    <td>${job.shortlist?.rank ?? ""}</td><td><span class="${job.status}">${t(labels[job.status])}</span></td><td>${escape(t(job.reason))}${note(job)}</td>
-    <td><small>${escape(job.id)}</small><a href="${escape(job.url)}" rel="noreferrer">${escape(job.source)}</a>${channel(job)}</td></tr>`,
+    <td>${job.shortlist?.rank ?? ""}</td><td><span class="badge ${job.status}">${t(labels[job.status])}</span></td><td>${escape(t(job.reason))}${note(job)}</td>
+    <td><a href="${escape(job.url)}" rel="noreferrer">${escape(job.source)}</a><small>${escape(job.id)}</small>${channel(job)}</td></tr>`,
     )
     .join("");
-  const nav = readSource
-    ? `<a href="/sources">${t("招聘渠道")}</a> · <a href="/results">${t("三地清单")}</a> · `
+  const table = rows
+    ? `<section class="card results"><table><thead><tr><th>${t("职位")}</th><th>${t("排名")}</th><th>${t("筛选结果")}</th><th>${t("依据")}</th><th>${t("来源")}</th></tr></thead><tbody>${rows}</tbody></table></section>`
+    : `<section class="card"><p class="empty">${t(live || combined ? "当前视图没有职位。" : "运行样例后，这里会显示职位与筛选结果。")}</p></section>`;
+  const status = notice
+    ? `<p role="status" class="callout">${escape(t(notice.text ?? notice, notice.values))}</p>`
     : "";
-  return `<!doctype html><html lang="${lang === "en" ? "en" : "zh-CN"}"><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1"><title>Career Radar</title>
-  <style>
-    :root{font:16px "Segoe UI","Microsoft YaHei",sans-serif;color:#1c312c;background:#f1f7f4}
-    body{max-width:980px;margin:3rem auto;padding:0 1.25rem} header{margin-bottom:1.5rem}
-    h1{font-size:2.1rem;margin:0 0 .5rem} p,small{color:#4a625a} small{display:block;margin:.2rem 0}
-    form{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.1rem 0}
-    button{font:inherit;background:#155743;color:white;border:1px solid #155743;border-radius:.45rem;padding:.55rem .85rem;cursor:pointer}
-    button+button{background:white;color:#155743}.results{overflow:auto;background:white;border:1px solid #dce9e2;border-radius:.7rem}
-    .lang{float:right;margin:0}
-    .note{display:block;color:#3d5a52;margin-top:.3rem}
-    .halt{background:#fdecea;border:1px solid #e3a59d;border-radius:.5rem;padding:.6rem .8rem;color:#7a271a}
-    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.8rem;border-bottom:1px solid #e3eee8}
-    th{background:#e6f0eb}tr:last-child td{border-bottom:0}a{color:#155743}
-    td span{white-space:nowrap}.keep{color:#065b43}.drop{color:#7b3338}.pending{color:#755000}.empty{padding:1rem}
-  </style>
-  <header>${languageSwitch(lang, back)}<h1>${escape(title)}</h1><p>Career Radar · ${t(base ? "Dify 工作流" : "本机模式")}${scan ? ` · ${escape(scan.role)}` : ""}</p>
-  ${readSource || applyEnabled ? `<nav>${nav}<a href="/">${t("职位样例")}</a>${applyEnabled ? ` · <a href="/applications">${t("申请助手")}</a>` : ""}</nav>` : ""}</header>
-  ${
-    live
-      ? searchControls(t, source, scan, jobs, base, query, channelsEnabled)
-      : directory || combined
-        ? ""
-        : `<form method="post" action="/run">
-    <button>${t("筛选十条样例")}</button>${base ? "" : `<button formaction="/run/failure">${t("模拟模型失败")}</button>`}
-  </form>`
-  }
-  ${notice ? `<p role="status">${escape(t(notice.text ?? notice, notice.values))}</p>` : ""}
-  ${directory ? sourceDirectory(t, directory) : ""}
-  ${
-    combined
-      ? `<p><a href="/results/export.xlsx">${t("导出三地 Excel")}</a></p>
-    <nav aria-label="${t("职位筛选")}">${Object.entries({
+  let page;
+  if (directory) {
+    page = {
+      active: "sources",
+      eyebrow: t("新加坡 · 中国大陆 · 香港"),
+      sub: t("每个渠道在本次运行中的状态"),
+      body: status + sourceDirectory(t, directory),
+    };
+  } else if (combined) {
+    const tabs = Object.entries({
       all: "全部",
       shortlist: "投递清单",
       ...labels,
@@ -159,60 +156,86 @@ function render(
     })
       .map(
         ([value, label]) =>
-          `<a href="/results?view=${value}"${view === value ? ' aria-current="page"' : ""}>${t(label)}</a>`,
+          `<a href="/results?view=${value}${market === "all" ? "" : `&amp;market=${market}`}"${view === value ? ' aria-current="page"' : ""}>${t(label)}</a>`,
       )
-      .join(
-        " · ",
-      )}</nav>${notesEnabled && view === "shortlist" ? `<form method="post" action="/results/notes"><button>${t("为投递清单写建议")}</button></form>` : ""}`
-      : ""
+      .join("");
+    const marketTabs = Object.entries({ all: "全部地区", ...markets })
+      .map(
+        ([value, label]) =>
+          `<a href="/results?view=${view}${value === "all" ? "" : `&amp;market=${value}`}"${market === value ? ' aria-current="page"' : ""}>${t(label)}</a>`,
+      )
+      .join("");
+    const notesButton =
+      notesEnabled && view === "shortlist"
+        ? `<form method="post" action="/results/notes${market === "all" ? "" : `?market=${market}`}"><button>${t("为投递清单写建议")}</button></form>`
+        : "";
+    page = {
+      active: "results",
+      eyebrow: t("新加坡 · 中国大陆 · 香港"),
+      sub: t("按原帖去重，由 Dify 工作流筛选"),
+      body: `${status}<div class="toolbar"><nav class="tabs" aria-label="${t("地区")}">${marketTabs}</nav></div><div class="toolbar"><nav class="tabs" aria-label="${t("职位筛选")}">${tabs}</nav><div class="actions">${notesButton}<a href="/results/export.xlsx">${t("导出三地 Excel")}</a></div></div>${table}`,
+    };
+  } else if (live) {
+    page = {
+      active: "sources",
+      eyebrow: t(markets[source.market] ?? ""),
+      sub: scan ? escape(scan.role) : t("读取、筛选与导出"),
+      body: status + searchControls(t, source, scan, jobs, base, query, channelsEnabled) + table,
+    };
+  } else {
+    const failure = base ? "" : `<button formaction="/run/failure">${t("模拟模型失败")}</button>`;
+    page = {
+      active: "sample",
+      eyebrow: "Career Radar",
+      sub: "",
+      body: `<section class="card"><div class="card-body"><form method="post" action="/run"><button>${t("筛选十条样例")}</button>${failure}</form></div></section>${status}${table}`,
+    };
   }
-  ${
-    directory
-      ? ""
-      : `
-  <section class="results">${
-    rows
-      ? `<table><thead><tr><th>${t("职位")}</th><th>${t("排名")}</th><th>${t("筛选结果")}</th><th>${t("依据")}</th><th>${t("来源")}</th></tr></thead><tbody>${rows}</tbody></table>`
-      : `<p class="empty">${t(live || combined ? "当前视图没有职位。" : "运行样例后，这里会显示职位与筛选结果。")}</p>`
-  }</section>`
-  }
-  </html>`;
+  return shell({ t, lang, escape, title, base, switcher: languageSwitch(lang, back), ...page });
 }
 
 const sourcePath = (source) =>
   source.id === "sg-jobstreet" ? "/jobstreet" : `/sources/${source.id}`;
 
 function sourceDirectory(t, scans) {
-  return Object.entries({ SG: "新加坡", CN: "中国大陆", HK: "香港" })
-    .map(
-      ([market, label]) =>
-        `<h2>${t(label)}</h2><ul>${sources
-          .filter((source) => source.market === market)
-          .map((source) => {
-            const state =
-              scanLabels[scans.get(source.id)?.status] ??
-              (hasReader(source) ? "未开始" : "手动搜索");
-            return `<li><a href="${sourcePath(source)}">${escape(source.name)}</a> · ${escape(t(state))}</li>`;
-          })
-          .join("")}</ul>`,
-    )
-    .join("");
+  const cards = Object.entries(markets).map(([market, label]) => {
+    const list = sources.filter((source) => source.market === market);
+    const items = list
+      .map((source) => {
+        const code = scans.get(source.id)?.status;
+        const state = scanLabels[code] ?? (hasReader(source) ? "未开始" : "手动搜索");
+        return `<li><a href="${sourcePath(source)}">${escape(source.name)}</a><span class="badge ${tones[code] ?? ""}">${escape(t(state))}</span></li>`;
+      })
+      .join("");
+    const count = t("{count} 个渠道", { count: list.length });
+    return `<section class="card"><div class="card-head"><h2>${t(label)}</h2><span class="card-sub">${count}</span></div><ul class="rows">${items}</ul></section>`;
+  });
+  return `<div class="markets">${cards.join("")}</div>`;
 }
 
 function searchControls(t, source, scan, jobs, base, query, channelsEnabled) {
   const path = sourcePath(source);
   const openSite = `<a href="${escape(source.searchUrl(scan?.role ?? query ?? ""))}">${t("打开原站")}</a>`;
+  const card = (head, inner) =>
+    `<section class="card">${head ? `<div class="card-head">${head}</div>` : ""}<div class="card-body">${inner}</div></section>`;
   if (!hasReader(source))
-    return `<form method="get" action="${path}">
-    <label>${t("岗位")} <input name="role" value="${escape(query ?? "")}" maxlength="80"></label><button>${t("更新搜索链接")}</button>
-    </form><p>${openSite}</p>`;
-  if (!scan)
-    return `<form method="post" action="${path}">
+    return card(
+      `<h2>${t("手动搜索")}</h2>`,
+      `<form method="get" action="${path}"><label>${t("岗位")} <input name="role" value="${escape(query ?? "")}" maxlength="80"></label><button>${t("更新搜索链接")}</button></form><div class="actions">${openSite}</div>`,
+    );
+  if (!scan) {
+    const eligibility =
+      source.id === "sg-mcf"
+        ? `<label>${t("新加坡身份")} <select name="eligibility" required><option value="">${t("请选择")}</option><option value="citizen">${t("公民")}</option><option value="pr">${t("永久居民")}</option><option value="other">${t("两者都不是（通过其他网站投递）")}</option></select></label>`
+        : "";
+    return card(
+      "",
+      `<form method="post" action="${path}">
     <label>${t("岗位")} <input name="role" value="${source.market === "CN" ? "数据分析" : "Data Analyst"}" required maxlength="80"></label>
     <label>${t("已脱敏简历")} <textarea name="resume" maxlength="4000" rows="3" ${base ? "required" : ""}></textarea></label>
-    ${source.id === "sg-mcf" ? `<label>${t("新加坡身份")} <select name="eligibility" required><option value="">${t("请选择")}</option><option value="citizen">${t("公民")}</option><option value="pr">${t("永久居民")}</option><option value="other">${t("两者都不是（通过其他网站投递）")}</option></select></label>` : ""}
-    <button>${t("读取第 1 页")}</button>
-  </form><p>${openSite}</p>`;
+    ${eligibility}<button>${t("读取第 1 页")}</button></form><div class="actions">${openSite}</div>`,
+    );
+  }
   const pendingCount = jobs.filter(canScreen).length;
   const waiting = jobs.filter(({ reason }) => reason === "等候筛选").length;
   const unchecked = jobs.filter((job) => !job.channel).length;
@@ -220,14 +243,28 @@ function searchControls(t, source, scan, jobs, base, query, channelsEnabled) {
     pages: scan.pages,
     jobs: jobs.length,
   });
-  return `<p>${escape(t(scanLabels[scan.status]))} · ${escape(progress)}</p>
-  ${haltBanner(t, screeningHalt(scan), waiting)}
-  ${isScreening(scan.workspace) ? `<p role="status">${escape(t("后台筛选中，还有 {waiting} 条等候筛选。可以继续读取下一页。", { waiting }))}</p>` : ""}
-  <form method="post" action="${path}">
-    ${scan.next ? `<button>${t(scan.status === "more" ? "读取下一页" : "重试当前页")}</button>` : ""}
-    ${base && pendingCount ? `<button formaction="${path}/screen">${escape(t("筛选待判断职位（{count}）", { count: pendingCount }))}</button>` : ""}
-    ${channelsEnabled && source.id === MCF_SOURCE && unchecked ? `<button formaction="${path}/channels">${escape(t("查找其他投递渠道（{count} 条待查）", { count: unchecked }))}</button>` : ""}
-  </form><p><a href="${path}/export.xlsx">${t("导出 Excel")}</a> · ${openSite}</p>`;
+  const screening = isScreening(scan.workspace)
+    ? `<p role="status" class="callout">${escape(t("后台筛选中，还有 {waiting} 条等候筛选。可以继续读取下一页。", { waiting }))}</p>`
+    : "";
+  const next = scan.next
+    ? `<button>${t(scan.status === "more" ? "读取下一页" : "重试当前页")}</button>`
+    : "";
+  const screen =
+    base && pendingCount
+      ? `<button formaction="${path}/screen">${escape(t("筛选待判断职位（{count}）", { count: pendingCount }))}</button>`
+      : "";
+  const channels =
+    channelsEnabled && source.id === MCF_SOURCE && unchecked
+      ? `<button formaction="${path}/channels">${escape(t("查找其他投递渠道（{count} 条待查）", { count: unchecked }))}</button>`
+      : "";
+  const buttons =
+    next || screen || channels
+      ? `<form method="post" action="${path}">${next}${screen}${channels}</form>`
+      : "";
+  return card(
+    `<div class="stats"><span class="badge ${tones[scan.status] ?? ""}">${escape(t(scanLabels[scan.status]))}</span><span class="card-sub">${escape(progress)}</span></div>`,
+    `${haltBanner(t, screeningHalt(scan), waiting)}${screening}${buttons}<div class="actions"><a href="${path}/export.xlsx">${t("导出 Excel")}</a>${openSite}</div>`,
+  );
 }
 
 async function readForm(request) {
@@ -345,6 +382,8 @@ export function startWorkbench({
     const view = ["all", "shortlist", "keep", "pending", "drop", "mcf_only"].includes(selectedView)
       ? selectedView
       : "all";
+    const selectedMarket = url.searchParams.get("market");
+    const market = ["SG", "CN", "HK"].includes(selectedMarket) ? selectedMarket : "all";
     const directory = Boolean(readSource && path === "/sources");
     const scanFor = (entry) => {
       const task = scans.get(workspaceFor(entry));
@@ -382,10 +421,16 @@ export function startWorkbench({
       }
       pending = true;
       try {
-        // The next 12 kept jobs without notes, in shortlist order, grouped by the search
-        // (resume and role) they came from.
+        // The next 12 kept jobs without notes, in shortlist order, in the market the list is
+        // narrowed to, grouped by the search (resume and role) they came from.
         const next = readResults()
-          .jobs.filter((job) => job.shortlist?.listed && job.status === "keep" && !job.note)
+          .jobs.filter(
+            (job) =>
+              job.shortlist?.listed &&
+              job.status === "keep" &&
+              !job.note &&
+              (market === "all" || sourceById(job.sourceId)?.market === market),
+          )
           .slice(0, 12);
         for (const entry of sources) {
           const task = scans.get(workspaceFor(entry));
@@ -396,7 +441,11 @@ export function startWorkbench({
       } finally {
         pending = false;
       }
-      response.writeHead(303, { Location: "/results?view=shortlist" }).end();
+      response
+        .writeHead(303, {
+          Location: `/results?view=shortlist${market === "all" ? "" : `&market=${market}`}`,
+        })
+        .end();
       return;
     }
     const failureDemo = !base && request.url === "/run/failure";
@@ -585,6 +634,7 @@ export function startWorkbench({
           source,
           combined,
           view,
+          market,
           applyEnabled: Boolean(handleApplication),
           notesEnabled: Boolean(notesRun),
           channelsEnabled: Boolean(searchSource && inspectPage),

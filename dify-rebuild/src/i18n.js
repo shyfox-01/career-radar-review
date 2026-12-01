@@ -189,6 +189,23 @@ const english = {
   "这份申请已更新，请重新打开审阅。": "This application changed. Open the review again.",
   是: "Yes",
   否: "No",
+  工作流: "Workflow",
+  全部地区: "All",
+  演示: "Demo",
+  数据存储在本地: "Data stays on this computer",
+  "三地 27 个渠道": "27 channels, three markets",
+  筛选结果与投递清单: "Screened jobs and shortlist",
+  "只起草，不提交": "Drafts only, never submits",
+  "新加坡 · 中国大陆 · 香港": "Singapore · Mainland China · Hong Kong",
+  "{count} 个渠道": "{count} channels",
+  "读取、筛选与导出": "Read, screen and export",
+  "按原帖去重，由 Dify 工作流筛选":
+    "Deduplicated by original posting, screened by the Dify workflow",
+  每个渠道在本次运行中的状态: "Each channel's state in this run",
+  "已读 {pages} 页": "{pages} pages read",
+  "{jobs} 条职位": "{jobs} jobs",
+  "{count} 条": "{count}",
+  开始读取: "Start reading",
 };
 
 // Strips a trailing full stop so "当前操作正在运行。" and "当前操作正在运行" share one entry.
@@ -212,11 +229,11 @@ export function languageOf(request, fallback = "en") {
   return match?.[1] ?? (LANGUAGES.includes(fallback) ? fallback : "en");
 }
 
-// "English · 中文" links; the current one is plain text.
+// "English | 中文" links; the current one is plain text.
 export function languageSwitch(lang, back) {
   const target = (to, label) =>
     to === lang
       ? `<strong>${label}</strong>`
       : `<a href="/lang?to=${to}&amp;back=${encodeURIComponent(back)}">${label}</a>`;
-  return `<p class="lang">${target("en", "English")} · ${target("zh", "中文")}</p>`;
+  return `<nav class="lang" aria-label="Language">${target("en", "English")}${target("zh", "中文")}</nav>`;
 }

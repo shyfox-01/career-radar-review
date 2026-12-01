@@ -328,6 +328,26 @@ body[data-view="ai"] .btn-frame {
   margin-top: var(--s1);
 }
 
+.lang-switch {
+  display: flex;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--frame-line);
+  border-radius: var(--radius);
+  background: var(--frame-raised);
+}
+.lang-switch button {
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.lang-switch button[aria-pressed="true"] {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
 /* ---------- Sidebar ---------- */
 .sidebar {
   display: flex;
@@ -644,6 +664,8 @@ body[data-view="ai"] .btn-frame {
 }
 .diagnostics {
   max-width: 760px;
+  /* The English interface puts each status line on its own line. */
+  white-space: pre-line;
   margin-top: var(--s2);
   padding: 8px 12px;
   border-radius: var(--radius);

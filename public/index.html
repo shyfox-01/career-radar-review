@@ -204,6 +204,10 @@
                   <span class="field-label">服务地址</span>
                   <input id="ai-base-url" type="url" spellcheck="false" placeholder="https://example.com/v1" />
                 </label>
+                <label class="field" id="ai-notes-key-field" hidden>
+                  <span class="field-label">建议工作流密钥（可选）</span>
+                  <input id="ai-notes-key" type="password" spellcheck="false" />
+                </label>
                 <label class="field" id="ai-mode-field">
                   <span class="field-label">本地模式</span>
                   <select id="ai-ollama-mode">
@@ -498,7 +502,7 @@
           </section>
 
           <section class="jobs card" id="jobs-panel" aria-label="职位">
-            <div class="shortlist-controls"><div class="seg" role="group" aria-label="职位范围"><button id="mode-shortlist" type="button" data-job-mode="shortlist" aria-pressed="true">投递清单</button><button id="mode-all" type="button" data-job-mode="all" aria-pressed="false">全部</button></div><button class="btn btn-outline sm" type="button" id="apply-shortlist" data-feature="apply-helper" hidden>全部加入申请（0）</button><button class="btn btn-ghost sm" type="button" id="company-filter" hidden></button><button class="btn btn-ghost sm" type="button" id="outside-filter" hidden>只看：未入清单 · 清除</button><p class="shortlist-summary" id="shortlist-summary"></p><p class="role-change-note" id="role-change-note" role="status" hidden></p></div>
+            <div class="shortlist-controls"><div class="seg" role="group" aria-label="职位范围"><button id="mode-shortlist" type="button" data-job-mode="shortlist" aria-pressed="true">投递清单</button><button id="mode-all" type="button" data-job-mode="all" aria-pressed="false">全部</button></div><button class="btn btn-outline sm" type="button" id="apply-shortlist" data-feature="apply-helper" hidden>全部加入申请（0）</button><button class="btn btn-outline sm" type="button" id="ai-notes" hidden><svg class="i sm ai" aria-hidden="true"><use href="#i-sparkle" /></svg><span id="ai-notes-label">为投递清单写建议</span></button><button class="btn btn-ghost sm" type="button" id="company-filter" hidden></button><button class="btn btn-ghost sm" type="button" id="outside-filter" hidden>只看：未入清单 · 清除</button><p class="shortlist-summary" id="shortlist-summary"></p><p class="role-change-note" id="role-change-note" role="status" hidden></p></div>
             <div class="toolbar">
               <div class="seg" role="group" aria-label="按匹配筛选" id="fit-filter">
                 <button type="button" data-fit="all" aria-pressed="true">全部<span class="n" data-fit-count="all">0</span></button>

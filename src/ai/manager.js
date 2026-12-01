@@ -11,6 +11,7 @@ import { outputCapFor } from "./screen.js";
 import { createOpenAiCompatibleClient } from "./clients/openai-compatible.js";
 import { createAnthropicClient } from "./clients/anthropic.js";
 import { checkedBaseUrl } from "./clients/http.js";
+import { connectDify, createDifyNotes, createDifyScreener } from "./dify.js";
 import {
   CLI_PROGRAMS,
   cliSignInStatus,
@@ -35,6 +36,10 @@ import { cleanWalletSettings, createWallets, walletName } from "./wallets.js";
 import { cleanApplyLimits } from "../apply/agent/limits.js";
 import { createAgentModels } from "../apply/agent/models.js";
 
+// Connections whose key the settings store: an API's key, or a Dify workflow's app key.
+const takesKey = (preset) => preset.group === "api" || preset.kind === "dify";
+// The optional key of the Dify notes workflow, stored next to the screening app key.
+const NOTES_KEY = "dify-notes";
 const MODEL_NAME = /^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,99}$/u;
 // Printable characters without spaces; a pasted key with a line break is cut at it.
 const KEY_TEXT = /^[\x21-\x7e]{8,500}$/u;
@@ -260,6 +265,52 @@ export function createAiManager({
         ensureRunning: () => ollama.ensureRunning?.() ?? false,
         prepare: () => ollama.prepare?.(),
       };
+    }
+    if (preset.kind === "dify") {
+      // Only screening goes to the workflow; everything else in the app is unchanged.
+      const appKey = async () => {
+        const key = await secrets.get(preset.id);
+        if (!key)
+          throw new AiCallError(
+            "ai_auth_failed",
+            "Add the Dify app key in AI settings / 请先在 AI 设置中填写 Dify 应用密钥",
+          );
+        if (!baseUrlFor(preset))
+          throw new AiCallError(
+            "ai_auth_failed",
+            "Enter the Dify API address in AI settings / 请先在 AI 设置中填写 Dify API 地址",
+          );
+        return key;
+      };
+      return screening(preset, {
+        mode: "workflow",
+        metered: false,
+        getClient: async () => {
+          await appKey();
+          return { model: "workflow" };
+        },
+        screener: async (args) =>
+          createDifyScreener({
+            run: connectDify(baseUrlFor(preset), await appKey(), fetchImpl),
+            workspace: "career-radar-app",
+          })(args),
+        checkStatus: async () => {
+          const address = baseUrlFor(preset);
+          const hasKey = await secrets.has(preset.id);
+          return {
+            installed: Boolean(address),
+            authenticated: hasKey,
+            compatible: true,
+            // The workflow picks its own model; the provider name alone says where screening runs.
+            model: null,
+            detail: !address
+              ? "Enter the Dify API address / 请填写 Dify API 地址"
+              : !hasKey
+                ? "Add the Dify app key / 请填写 Dify 应用密钥"
+                : null,
+          };
+        },
+      });
     }
     if (preset.group === "api") {
       return screening(preset, {
@@ -731,7 +782,7 @@ export function createAiManager({
     await ready();
     const keys = {};
     for (const preset of offered)
-      if (preset.group === "api") keys[preset.id] = await secrets.has(preset.id);
+      if (takesKey(preset)) keys[preset.id] = await secrets.has(preset.id);
     return {
       settings: {
         provider: settings.provider,
@@ -743,6 +794,15 @@ export function createAiManager({
       },
       presets: offered.map(publicPreset),
       keys,
+      // Suggestions after the decision: offered while the Dify connection is chosen and its
+      // notes workflow has a key.
+      notes: {
+        hasKey: await secrets.has(NOTES_KEY),
+        available:
+          findPreset(settings.provider)?.kind === "dify" &&
+          Boolean(baseUrlFor(findPreset(settings.provider))) &&
+          (await secrets.has(NOTES_KEY)),
+      },
       keysPersist: await secrets.persistent(),
       status: await activeStatus(),
       usage: await budget.status(),
@@ -783,14 +843,26 @@ export function createAiManager({
     if (patch.limits !== undefined) next.limits = cleanLimits({ ...next.limits, ...patch.limits });
     let key = null;
     if (patch.apiKey !== undefined && patch.apiKey !== "") {
-      if (target.group !== "api")
+      if (!takesKey(target))
         throw new TypeError("This connection takes no API key / 此连接不需要 API key");
       key = String(patch.apiKey).trim();
       if (!KEY_TEXT.test(key))
         throw new TypeError("The API key does not look right / API key 格式不对");
     }
+    let notesKey = null;
+    if (patch.notesKey !== undefined && patch.notesKey !== "") {
+      if (target.kind !== "dify")
+        throw new TypeError(
+          "Only the Dify connection has a notes workflow / 只有 Dify 连接有建议工作流",
+        );
+      notesKey = String(patch.notesKey).trim();
+      if (!KEY_TEXT.test(notesKey))
+        throw new TypeError("The API key does not look right / API key 格式不对");
+    }
     // Everything is checked before anything is saved.
     if (key) await secrets.set(target.id, key);
+    if (notesKey) await secrets.set(NOTES_KEY, notesKey);
+    if (patch.clearNotesKey) await secrets.remove(NOTES_KEY);
     if (patch.clearKey) await secrets.remove(target.id);
     // Saving a choice ends the first-run setup; saving it only to test it does not.
     if (patch.completeSetup !== false) next.setupComplete = true;
@@ -852,5 +924,21 @@ export function createAiManager({
       return view();
     },
     clearCache: () => cache.clear(),
+    // Writes suggestions for kept jobs on the Dify notes workflow. jobs: [{id, title, company,
+    // description}]; returns {notes: [{id, fit, gap}], failed, tokens}.
+    async writeNotes({ resume, role, jobs }) {
+      await ready();
+      const preset = findPreset(settings.provider);
+      const key = await secrets.get(NOTES_KEY);
+      if (preset?.kind !== "dify" || !key || !baseUrlFor(preset))
+        throw new AiCallError(
+          "ai_auth_failed",
+          "Choose the Dify connection and add the notes workflow key / 请选择 Dify 连接并填写建议工作流密钥",
+        );
+      return createDifyNotes({
+        run: connectDify(baseUrlFor(preset), key, fetchImpl),
+        workspace: "career-radar-app",
+      })({ resume, role, jobs });
+    },
   };
 }

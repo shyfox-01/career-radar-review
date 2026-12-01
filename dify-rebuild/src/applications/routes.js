@@ -1,6 +1,7 @@
 import { fixtureFor, fixtureList } from "./fixtures.js";
 import { matchingReadback } from "./fields.js";
 import { languageOf, languageSwitch, translator } from "../i18n.js";
+import { shell } from "../shell.js";
 import {
   ApplicationError,
   choices,
@@ -12,22 +13,18 @@ import {
 
 function layout(title, body, escape, t = translator("zh"), back = "/applications") {
   const lang = t("是") === "Yes" ? "en" : "zh";
-  return `<!doctype html><html lang="${lang === "en" ? "en" : "zh-CN"}"><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title>
-  <style>
-    :root{font:16px "Microsoft YaHei",sans-serif;color:#17362c;background:#f1f7f4}
-    body{max-width:890px;margin:2rem auto;padding:0 1rem}a{color:#175e49}
-    .muted,small{color:#496358} h1{margin:1.1rem 0 .4rem}
-    article,fieldset,li{background:white;border:1px solid #d6e6de;border-radius:.55rem;margin:.7rem 0;padding:.8rem}
-    ul{padding-left:0;list-style:none} legend{font-weight:600} label{display:block;margin:.5rem 0}
-    button,input,select,textarea{font:inherit} input:not([type=checkbox]),select,textarea{box-sizing:border-box;max-width:100%}
-    textarea{width:100%;min-height:4rem} button{padding:.5rem .8rem;border:1px solid #175e49;background:#175e49;color:white;border-radius:.35rem;cursor:pointer}
-    .draft{border-left:3px solid #175e49;padding-left:.6rem}.error{color:#952f37}
-    dt{font-weight:600}dd{margin:0 0 .9rem;white-space:pre-wrap;overflow-wrap:anywhere}
-    .lang{float:right;margin:0}
-  </style>
-  ${languageSwitch(lang, back)}<nav><a href="/sources">${t("招聘渠道")}</a> · <a href="/results">${t("三地清单")}</a> · <a href="/applications">${t("申请助手")}</a></nav>
-  <h1>${escape(title)}</h1><p class="muted">${t("本机模拟申请")}</p>${body}</html>`;
+  return shell({
+    t,
+    lang,
+    escape,
+    title,
+    eyebrow: t("申请助手"),
+    sub: t("本机模拟申请"),
+    body,
+    active: "applications",
+    base: process.env.DIFY_BASE_URL ?? "",
+    switcher: languageSwitch(lang, back),
+  });
 }
 
 const kindLabels = {

@@ -71,6 +71,10 @@ export function createScreeningProvider({
   overheadTokens = 0,
   // The fixed rules that settle a listing before the model (see rules.js); null runs none.
   rules = null,
+  // Replaces the model calls for screening, with screenListings' arguments and result. A
+  // Dify connection (dify.js) uses it; such a connection only screens, so the other model
+  // tasks (role suggestions, question help, resume reading) are not offered.
+  screener = null,
   now = () => new Date().toISOString(),
 }) {
   const tools = new Map(searchTools.map((tool) => [tool.sourceId, tool]));
@@ -85,9 +89,9 @@ export function createScreeningProvider({
     // It can also judge listings a site reader has already read.
     screensListings: true,
     // And suggest job titles to search for from the resume.
-    suggestsRoles: true,
-    explainsQuestions: true,
-    seedsResume: true,
+    suggestsRoles: !screener,
+    explainsQuestions: !screener,
+    seedsResume: !screener,
   });
 
   async function status() {
@@ -224,7 +228,7 @@ export function createScreeningProvider({
     await onDecided(decisions);
 
     const pending = [...entries.values()].filter((entry) => !decisions.has(entry.key));
-    const { failed, stopped, usage } = await screenListings({
+    const { failed, stopped, usage } = await (screener ?? screenListings)({
       client,
       budget,
       allowance,
@@ -418,6 +422,8 @@ export function createScreeningProvider({
           missingRequirements: decision.keep ? (decision.missingRequirements ?? []) : [],
           selectedBy: decision.selectedBy ?? selectedBy,
           ...(decision.reason ? { reason: decision.reason } : {}),
+          // Kept, but held for the person to judge (a Dify workflow's hold).
+          ...(decision.keep && decision.hold ? { hold: decision.hold } : {}),
         });
     }
     screening.unjudged = entries.size - decisions.size;
@@ -518,18 +524,22 @@ export function createScreeningProvider({
     capabilities: () => capabilities,
     discover,
     screen,
-    suggestRoles,
-    explainQuestions,
-    chooseOne,
-    seedResume: ({ workspace, bank }) =>
-      prepareResumeSeed({
-        workspace,
-        bank,
-        getClient,
-        budget,
-        providerId: id,
-        metered,
-        overheadTokens,
-      }),
+    ...(screener
+      ? {}
+      : {
+          suggestRoles,
+          explainQuestions,
+          chooseOne,
+          seedResume: ({ workspace, bank }) =>
+            prepareResumeSeed({
+              workspace,
+              bank,
+              getClient,
+              budget,
+              providerId: id,
+              metered,
+              overheadTokens,
+            }),
+        }),
   };
 }

@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -966,6 +966,8 @@ export function createCareerRadarServer({
           redactionFindings: redacted.findings,
         };
         if (workspace.roleSuggestionInfo) workspace.roleSuggestionInfo.stale = true;
+        // Suggestions were written for the previous resume.
+        workspace.jobs = (workspace.jobs ?? []).map(({ aiNote, ...job }) => job);
         await store.saveWorkspace(workspaceId, workspace);
         return sendJson(response, 200, workspace.resume);
       }
@@ -1093,6 +1095,67 @@ export function createCareerRadarServer({
         );
       }
 
+      // Suggestions after the decision, for the next 12 shortlisted jobs without one for this
+      // resume. They are saved as aiNote beside the decision; nothing in screening, ranking or
+      // the shortlist reads them, so writing them cannot change which jobs are kept.
+      if (request.method === "POST" && /^\/api\/workspaces\/[^/]+\/ai-notes$/u.test(pathname)) {
+        const workspaceId = workspaceIdFrom(pathname);
+        if (activeDiscovery.has(workspaceId))
+          throw new TypeError("Wait for the search to finish / 搜索结束后再写建议");
+        const workspace = await store.loadWorkspace(workspaceId);
+        const resume = workspace.resume?.redactedPreview;
+        if (!resume) throw new RangeError("Upload a resume first / 请先上传简历");
+        const resumeHash = createHash("sha256").update(resume).digest("hex");
+        const next = withJobReviews(workspace)
+          .jobs.filter((job) => job.shortlist?.listed && job.aiNote?.resume !== resumeHash)
+          .sort((left, right) => left.shortlist.rank - right.shortlist.rank)
+          .slice(0, 12);
+        const result = next.length
+          ? await ai.writeNotes({
+              resume,
+              role: (workspace.approvedRoles ?? []).join(", "),
+              jobs: next.map(({ id, title, company, description, snippet }) => ({
+                id,
+                title,
+                company,
+                description,
+                snippet,
+              })),
+            })
+          : { notes: [], failed: 0 };
+        // Written under the workspace lock against the latest copy: it may have changed while
+        // the workflow ran, and a note for another resume is not saved.
+        const written = new Map(result.notes.map((note) => [note.id, note]));
+        const at = new Date().toISOString();
+        const saved = await store.updateWorkspace(workspaceId, (latest) => {
+          const current = latest.resume?.redactedPreview;
+          if (!current || createHash("sha256").update(current).digest("hex") !== resumeHash) {
+            written.clear();
+            return latest;
+          }
+          latest.jobs = (latest.jobs ?? []).map((job) =>
+            written.has(job.id)
+              ? {
+                  ...job,
+                  aiNote: {
+                    fit: written.get(job.id).fit,
+                    gap: written.get(job.id).gap,
+                    at,
+                    resume: resumeHash,
+                  },
+                }
+              : job,
+          );
+          return latest;
+        });
+        return sendJson(response, 200, {
+          workspace: withJobReviews(saved),
+          asked: next.length,
+          written: written.size,
+          failed: result.failed,
+        });
+      }
+
       if (request.method === "POST" && /^\/api\/workspaces\/[^/]+\/discover$/u.test(pathname)) {
         const workspaceId = workspaceIdFrom(pathname);
         if (activeDiscovery.has(workspaceId))
@@ -1183,12 +1246,12 @@ export function createCareerRadarServer({
     const pathname = new URL(request.url, "http://127.0.0.1").pathname;
     const match = pathname.match(/^\/api\/workspaces\/([^/]+)(?:\/|$)/u);
     const mutation = match && ["POST", "PUT", "PATCH", "DELETE"].includes(request.method);
-    // Discovery writes in page-sized transactions. Status and company edits have their own
-    // transaction; other endpoints are serialized as a whole and cannot change
-    // the search configuration while a scan is running.
-    const independentlyLocked = /\/(discover|cancel-search|status|company-preference)$/u.test(
-      pathname,
-    );
+    // Discovery writes in page-sized transactions. Status and company edits, and suggestions
+    // (which wait on the notes workflow first), have their own transaction; other endpoints
+    // are serialized as a whole and cannot change the search configuration while a scan is
+    // running.
+    const independentlyLocked =
+      /\/(discover|cancel-search|status|company-preference|ai-notes)$/u.test(pathname);
     if (!mutation || independentlyLocked) return handleRequest(request, response);
     try {
       return await store.runExclusive(match[1], () => {

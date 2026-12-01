@@ -14,11 +14,18 @@ versions in this snapshot:
 
 | Path | What it is |
 | --- | --- |
-| `src/`, `test/` | The released Electron app (0.11.x). Screening, sources, resume redaction, and an application-form assistant that only fills forms after the user reviews them |
-| `dify-rebuild/` | A rebuild that moves screening into a versioned workflow on self-hosted Dify 1.20.0 (Docker, local Ollama `qwen3.5:9b`). Browser sessions, storage and human approval stay on the user's computer. It adds a prompt-injection check, and a search for other ways to apply to MyCareersFuture jobs |
+| `src/`, `test/` | The released Electron app (0.12.0). Screening, sources, resume redaction, and an application-form assistant that only submits after the user approves. It can screen on the Dify workflow below as one of its AI connections, write suggestions after the decision, and switch between a Chinese and an English interface |
+| `dify-rebuild/` | The test bench where screening moved into a versioned workflow on self-hosted Dify 1.20.0 (Docker, local Ollama `qwen3.5:9b`). Browser sessions, storage and human approval stay on the user's computer. It adds a prompt-injection check, and a search for other ways to apply to MyCareersFuture jobs |
 | `eval/` | The screening evaluation: rule baselines, paired tests with Holm correction, label agreement, explanation faithfulness, prompt injection, dedup sampling. The collected listings, labels and results are not included |
 
 ## Where to start reading
+
+- `src/ai/dify.js` and the `dify` branch in `src/ai/manager.js`: the released app's Dify
+  connection. It sends listing IDs and compressed text with a versioned contract, maps
+  keep / drop / pending onto the app's verdicts, stops when the model step gives no verdict,
+  and writes suggestions after the decision (`POST /api/workspaces/:id/ai-notes` in
+  `src/server.js`). `test/dify-screening.test.js` checks that writing suggestions through the
+  app leaves every decision and shortlist rank unchanged.
 
 - `dify-rebuild/workflow/build.js` and `logic.js`: build the Dify workflow DSL. The same
   JavaScript functions run as Dify code nodes and in the Node tests.
@@ -44,6 +51,9 @@ versions in this snapshot:
 
 ## Verification records
 
+- `docs/dify-connection-verification-2026-12-01.md`: the desktop app with Dify screening,
+  2,870 unique listings from 23 sources in three markets; the shortlist and its Excel export
+  matched link by link, and writing suggestions changed no decision.
 - `dify-rebuild/docs/markets-verification-2026-11-29.md`: 343 unique listings from 16
   sources in three markets in one run with a made-up resume.
 - `dify-rebuild/docs/speed-verification-2026-11-30.md`: stage timings across six sources.

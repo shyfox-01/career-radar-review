@@ -69,6 +69,8 @@ export function buildShortlist(jobs, options = {}) {
       (job.aiDropped ||
         job.ruledOut ||
         job.reviewStatus === "needs_review" ||
+        // Held by the screening workflow for the person to judge.
+        job.aiHold ||
         ["expired", "possibly_removed"].includes(
           job.availability ?? job.freshness ?? job.freshnessStatus,
         ) ||
