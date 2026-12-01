@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { classifyPage, searchUrl } from "./jobstreet.js";
-import { listJobs, screenBatch } from "./screening.js";
+import { fitBatch, listJobs, screenBatch } from "./screening.js";
 import { sourceById } from "./sources.js";
 
 export function createScans(db) {
@@ -16,12 +16,42 @@ export function createScans(db) {
   );
   if (!columns.has("eligibility")) db.exec("ALTER TABLE scans ADD COLUMN eligibility TEXT");
   if (!columns.has("evidence")) db.exec("ALTER TABLE scans ADD COLUMN evidence TEXT");
+  // Why screening stopped, as JSON {reason, at}; null while screening may run.
+  if (!columns.has("halt")) db.exec("ALTER TABLE scans ADD COLUMN halt TEXT");
   db.exec(`CREATE TABLE IF NOT EXISTS timings (
     workspace TEXT NOT NULL, at TEXT NOT NULL, kind TEXT NOT NULL, status TEXT,
     read_ms REAL, navigate_ms REAL, script_ms REAL, save_ms REAL, screen_ms REAL,
     cards INTEGER, new_cards INTEGER, screened INTEGER, workflow_error INTEGER
   )`);
+  const timingColumns = new Set(
+    db
+      .prepare("PRAGMA table_info(timings)")
+      .all()
+      .map(({ name }) => name),
+  );
+  if (!timingColumns.has("model_unanswered"))
+    db.exec("ALTER TABLE timings ADD COLUMN model_unanswered INTEGER");
   return db.prepare("SELECT * FROM scans WHERE workspace=?");
+}
+
+// A screening result that is not a normal run: Dify failed, or Dify "succeeded" while its
+// model step gave no verdicts. Either one stops screening until the person retries, so a
+// broken model never quietly turns a whole search into "pending".
+export function screeningFailure(result) {
+  if (result.workflowError) return "dify";
+  if (result.modelUnanswered) return "model";
+  return null;
+}
+
+export function haltScreening(db, workspace, reason) {
+  db.prepare("UPDATE scans SET halt=? WHERE workspace=?").run(
+    reason ? JSON.stringify({ reason, at: new Date().toISOString() }) : null,
+    workspace,
+  );
+}
+
+export function screeningHalt(scan) {
+  return scan?.halt ? JSON.parse(scan.halt) : null;
 }
 
 // One row per page read or screening action, so speed can be broken down by stage:
@@ -29,7 +59,7 @@ export function createScans(db) {
 function recordTiming(db, workspace, kind, row) {
   db.prepare(
     `INSERT INTO timings (workspace,at,kind,status,read_ms,navigate_ms,script_ms,save_ms,screen_ms,
-      cards,new_cards,screened,workflow_error) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      cards,new_cards,screened,workflow_error,model_unanswered) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
   ).run(
     workspace,
     new Date().toISOString(),
@@ -44,6 +74,7 @@ function recordTiming(db, workspace, kind, row) {
     row.new_cards ?? null,
     row.screened ?? null,
     row.workflow_error == null ? null : Number(row.workflow_error),
+    row.model_unanswered ?? null,
   );
 }
 
@@ -57,7 +88,7 @@ export function configure(
 ) {
   const source = sourceById(sourceId);
   if (!source || !role.trim() || role.length > 80) throw new Error("请填写 1–80 字的目标岗位。");
-  if (sourceId === "sg-mcf" && !["citizen", "pr"].includes(eligibility)) {
+  if (sourceId === "sg-mcf" && !["citizen", "pr", "other"].includes(eligibility)) {
     throw new Error("请先确认新加坡公民或永久居民资格。");
   }
   const next = sourceId === "sg-jobstreet" ? searchUrl(role) : source.searchUrl(role);
@@ -157,10 +188,15 @@ export async function readNext(
   const saveMs = performance.now() - saveStarted;
   const screenStarted = performance.now();
   let screened = null;
-  if (result.cards?.length && run) {
+  // After a failure, pages are still read and saved, but nothing is screened until the
+  // person retries; the saved cards wait as "等候筛选".
+  if (result.cards?.length && run && !screeningHalt(scans.get(workspace))) {
     // In the background, screening this page overlaps with reading the next one.
     if (background) screenInBackground(db, workspace, run);
-    else screened = await screenSaved(db, workspace, run, { newOnly: true, record: false });
+    else {
+      screened = await screenSaved(db, workspace, run, { newOnly: true, record: false });
+      haltScreening(db, workspace, screeningFailure(screened));
+    }
   }
   recordTiming(db, workspace, "page", {
     status: repeated ? "end_unconfirmed" : result.status,
@@ -173,6 +209,7 @@ export async function readNext(
     new_cards: newCards,
     screened: screened?.processed ?? 0,
     workflow_error: screened?.workflowError,
+    model_unanswered: screened?.modelUnanswered,
   });
   return scans.get(workspace);
 }
@@ -200,8 +237,13 @@ export function screenInBackground(db, workspace, run) {
     try {
       for (;;) {
         const result = await screenSaved(db, workspace, run, { newOnly: true });
-        // A failed workflow leaves the cards pending for a manual retry instead of looping.
-        if (result.workflowError) break;
+        // Stop at the first failed batch instead of sending more. The cards stay pending,
+        // the reason is saved for the workbench, and a manual retry clears it.
+        const failure = screeningFailure(result);
+        if (failure) {
+          haltScreening(db, workspace, failure);
+          break;
+        }
         if (!result.processed) {
           if (!entry.again) break;
           entry.again = false;
@@ -227,6 +269,7 @@ export async function screenSaved(db, workspace, run, { newOnly = false, record 
       screen_ms: performance.now() - started,
       screened: result.processed,
       workflow_error: result.workflowError,
+      model_unanswered: result.modelUnanswered,
     });
   }
   return result;
@@ -236,8 +279,8 @@ function screenPending(db, scan, workspace, run, newOnly) {
   const pending = listJobs(db, workspace)
     .filter((job) => canScreen(job) && (!newOnly || job.reason === "等候筛选"))
     .sort((left, right) => Number(right.reason === "等候筛选") - Number(left.reason === "等候筛选"))
-    .slice(0, 12)
     .map(({ status, reason, ...card }) => card);
+  const batch = pending.slice(0, fitBatch(scan.resume, pending));
   return screenBatch(
     db,
     {
@@ -246,7 +289,7 @@ function screenPending(db, scan, workspace, run, newOnly) {
       schema_version: "1",
       resume: scan.resume,
       role: scan.role,
-      cards: pending,
+      cards: batch,
     },
     run,
   );

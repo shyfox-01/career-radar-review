@@ -1,5 +1,6 @@
 import { fixtureFor, fixtureList } from "./fixtures.js";
 import { matchingReadback } from "./fields.js";
+import { languageOf, languageSwitch, translator } from "../i18n.js";
 import {
   ApplicationError,
   choices,
@@ -9,8 +10,9 @@ import {
   unanswered,
 } from "./store.js";
 
-function layout(title, body, escape) {
-  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+function layout(title, body, escape, t = translator("zh"), back = "/applications") {
+  const lang = t("是") === "Yes" ? "en" : "zh";
+  return `<!doctype html><html lang="${lang === "en" ? "en" : "zh-CN"}"><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title>
   <style>
     :root{font:16px "Microsoft YaHei",sans-serif;color:#17362c;background:#f1f7f4}
@@ -22,9 +24,10 @@ function layout(title, body, escape) {
     textarea{width:100%;min-height:4rem} button{padding:.5rem .8rem;border:1px solid #175e49;background:#175e49;color:white;border-radius:.35rem;cursor:pointer}
     .draft{border-left:3px solid #175e49;padding-left:.6rem}.error{color:#952f37}
     dt{font-weight:600}dd{margin:0 0 .9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+    .lang{float:right;margin:0}
   </style>
-  <nav><a href="/sources">招聘渠道</a> · <a href="/results">三地清单</a> · <a href="/applications">申请助手</a></nav>
-  <h1>${escape(title)}</h1><p class="muted">本机模拟申请</p>${body}</html>`;
+  ${languageSwitch(lang, back)}<nav><a href="/sources">${t("招聘渠道")}</a> · <a href="/results">${t("三地清单")}</a> · <a href="/applications">${t("申请助手")}</a></nav>
+  <h1>${escape(title)}</h1><p class="muted">${t("本机模拟申请")}</p>${body}</html>`;
 }
 
 const kindLabels = {
@@ -37,46 +40,53 @@ const kindLabels = {
   preference: "个人偏好",
 };
 
-function fieldEditor(field, application, escape) {
+function fieldEditor(field, application, escape, t) {
   const key = field.key;
   const options = choices(field);
   const answer = application.answers[key];
   const draft = application.drafts[key];
   const value = answer?.value ?? "";
-  const current = answer?.mode === "skip" ? "已选择跳过" : answer ? "已确认答案" : "待答";
+  const current = t(answer?.mode === "skip" ? "已选择跳过" : answer ? "已确认答案" : "待答");
   const controlName = `value-${key}`;
   const textTypes = ["email", "tel", "number", "date", "month"];
   const control = options.length
-    ? `<select id="${controlName}" name="${controlName}"><option value="">请选择</option>${options
+    ? `<select id="${controlName}" name="${controlName}"><option value="">${t("请选择")}</option>${options
         .map((option) => `<option${option === value ? " selected" : ""}>${escape(option)}</option>`)
         .join("")}</select>`
     : field.type === "textarea"
       ? `<textarea id="${controlName}" name="${controlName}" maxlength="${field.maxLength ?? 2000}">${escape(value)}</textarea>`
       : `<input id="${controlName}" name="${controlName}" type="${textTypes.includes(field.type) ? field.type : "text"}" value="${escape(value)}" maxlength="${field.maxLength ?? 2000}">`;
-  return `<fieldset><legend>${escape(field.question)}${field.required ? "（必答）" : "（可选）"}</legend>
-    <small>${escape(field.type === "file" ? "附件 · 选择模拟简历" : kindLabels[field.kind])} · ${current}</small>
-    ${draft ? `<div class="draft"><p>${escape(draft.text)}</p><small>依据 · ${draft.evidence.map(escape).join(" / ")}</small></div>` : ""}
-    <label for="${controlName}">本人答案</label>${control}
-    <label>处理方式 <select name="action-${key}"><option value="unchanged">维持当前状态</option>
-    <option value="answer">保存本人答案</option>
-    ${draft && !humanOnly(field) ? '<option value="draft">采用草稿</option>' : ""}
-    ${field.required ? "" : '<option value="skip">跳过本题</option>'}
-    ${answer ? '<option value="clear">清除当前答案</option>' : ""}</select></label></fieldset>`;
+  return `<fieldset><legend>${escape(field.question)}${t(field.required ? "（必答）" : "（可选）")}</legend>
+    <small>${escape(t(field.type === "file" ? "附件 · 选择模拟简历" : kindLabels[field.kind]))} · ${current}</small>
+    ${draft ? `<div class="draft"><p>${escape(draft.text)}</p><small>${t("依据 · ")}${draft.evidence.map(escape).join(" / ")}</small></div>` : ""}
+    <label for="${controlName}">${t("本人答案")}</label>${control}
+    <label>${t("处理方式 ")}<select name="action-${key}"><option value="unchanged">${t("维持当前状态")}</option>
+    <option value="answer">${t("保存本人答案")}</option>
+    ${draft && !humanOnly(field) ? `<option value="draft">${t("采用草稿")}</option>` : ""}
+    ${field.required ? "" : `<option value="skip">${t("跳过本题")}</option>`}
+    ${answer ? `<option value="clear">${t("清除当前答案")}</option>` : ""}</select></label></fieldset>`;
 }
 
-function renderDetail(application, draftEnabled, escape, error = "") {
+function renderDetail(application, draftEnabled, escape, t, error = "") {
   const path = `/applications/${application.id}`;
   const revision = `<input type="hidden" name="revision" value="${application.revision}">`;
   const pending = unanswered(application);
-  const heading = `<p>${escape(application.company)} · ${application.fields.length} 个字段 · ${pending.length} 项待答</p>
-    ${error ? `<p class="error" role="alert">${escape(error)}</p>` : ""}`;
+  const summary = t("{company} · {fields} 个字段 · {pending} 项待答", {
+    company: application.company,
+    fields: application.fields.length,
+    pending: pending.length,
+  });
+  const heading = `<p>${escape(summary)}</p>
+    ${error ? `<p class="error" role="alert">${escape(t(error))}</p>` : ""}`;
   if (application.confirmed)
     return layout(
       application.title,
       `${heading}
-    <p role="status">已人工确认（模拟）</p><a href="${path}/review">查看已确认答案</a>
-    <form action="${path}/reopen" method="post">${revision}<button>重新打开修改</button></form>`,
+    <p role="status">${t("已人工确认（模拟）")}</p><a href="${path}/review">${t("查看已确认答案")}</a>
+    <form action="${path}/reopen" method="post">${revision}<button>${t("重新打开修改")}</button></form>`,
       escape,
+      t,
+      path,
     );
 
   const draftMessage = {
@@ -87,47 +97,59 @@ function renderDetail(application, draftEnabled, escape, error = "") {
   return layout(
     application.title,
     `${heading}
-    ${draftMessage ? `<p role="status">${draftMessage}</p>` : ""}
+    ${draftMessage ? `<p role="status">${t(draftMessage)}</p>` : ""}
     <form action="${path}/draft" method="post">${revision}
-      <button>生成${draftEnabled ? " Dify 与本机" : "本机"}草稿</button></form>
+      <button>${t(draftEnabled ? "生成 Dify 草稿" : "生成草稿")}</button></form>
     <form action="${path}/save" method="post">${revision}
-      ${application.fields.map((field) => fieldEditor(field, application, escape)).join("")}
-      <button>保存处理结果</button></form>
-    ${pending.length ? "" : `<p><a href="${path}/review">逐份审阅本申请</a></p>`}`,
+      ${application.fields.map((field) => fieldEditor(field, application, escape, t)).join("")}
+      <button>${t("保存处理结果")}</button></form>
+    ${pending.length ? "" : `<p><a href="${path}/review">${t("逐份审阅本申请")}</a></p>`}`,
     escape,
+    t,
+    path,
   );
 }
 
-function renderReview(application, escape) {
+function renderReview(application, escape, t) {
   const path = `/applications/${application.id}`;
   const pending = unanswered(application);
   const answers = application.fields
     .map((field) => {
       const answer = application.answers[field.key];
-      const text = answer?.mode === "skip" ? "已跳过" : (answer?.value ?? "待答");
-      return `<dt>${escape(field.question)}</dt><dd>${escape(text)}${answer?.mode === "draft" ? "（已采用草稿）" : ""}</dd>`;
+      const text = answer?.mode === "skip" ? t("已跳过") : (answer?.value ?? t("待答"));
+      return `<dt>${escape(field.question)}</dt><dd>${escape(text)}${answer?.mode === "draft" ? t("（已采用草稿）") : ""}</dd>`;
     })
     .join("");
   return layout(
-    `审阅 · ${application.title}`,
+    t("审阅 · {title}", { title: application.title }),
     `<p>${escape(application.company)}</p><dl>${answers}</dl>
     ${
       application.confirmed
-        ? '<p role="status">已人工确认（模拟）</p>'
+        ? `<p role="status">${t("已人工确认（模拟）")}</p>`
         : pending.length
-          ? "<p>仍有待答项。请补全后再确认。</p>"
+          ? `<p>${t("仍有待答项。请补全后再确认。")}</p>`
           : `<form method="post" action="${path}/confirm">
         <input type="hidden" name="revision" value="${application.revision}">
         <input type="hidden" name="token" value="${reviewToken(application)}">
-        <label><input type="checkbox" name="reviewed" value="yes" required>我已逐项核对这份模拟申请的答案</label>
-        <button>确认本份模拟申请</button></form>`
+        <label><input type="checkbox" name="reviewed" value="yes" required>${t("我已逐项核对这份模拟申请的答案")}</label>
+        <button>${t("确认本份模拟申请")}</button></form>`
     }
-    <p><a href="${path}">返回本份申请</a></p>`,
+    <p><a href="${path}">${t("返回本份申请")}</a></p>`,
     escape,
+    t,
+    `${path}/review`,
   );
 }
 
-export function applicationRoutes({ db, workspace, readFixture, run, readForm, escape }) {
+export function applicationRoutes({
+  db,
+  workspace,
+  readFixture,
+  run,
+  readForm,
+  escape,
+  defaultLanguage = "en",
+}) {
   const store = createApplicationStore(db, workspace);
   const respond = (response, html, status = 200) =>
     response
@@ -144,13 +166,14 @@ export function applicationRoutes({ db, workspace, readFixture, run, readForm, e
       /^\/applications\/(analyst|research)(?:\/(draft|save|review|confirm|reopen))?$/u.exec(path);
     const id = route?.[1];
     const action = route?.[2];
+    const t = translator(languageOf(request, defaultLanguage));
     try {
       if (path === "/applications" && request.method === "GET") {
         const saved = new Map(store.list().map((item) => [item.id, item]));
         respond(
           response,
           layout(
-            "申请助手",
+            t("申请助手"),
             `<ul>${fixtureList
               .map((entry) => {
                 const application = saved.get(entry.id);
@@ -159,14 +182,15 @@ export function applicationRoutes({ db, workspace, readFixture, run, readForm, e
               application
                 ? `<p><a href="/applications/${entry.id}">${
                     application.confirmed
-                      ? "查看模拟确认"
-                      : `继续准备 · ${unanswered(application).length} 项待答`
+                      ? t("查看模拟确认")
+                      : t("继续准备 · {count} 项待答", { count: unanswered(application).length })
                   }</a></p>`
-                : `<form method="post" action="/applications/start"><button name="fixture" value="${entry.id}">读取模拟表单</button></form>`
+                : `<form method="post" action="/applications/start"><button name="fixture" value="${entry.id}">${t("读取模拟表单")}</button></form>`
             }</li>`;
               })
               .join("")}</ul>`,
             escape,
+            t,
           ),
         );
       } else if (path === "/applications/start" && request.method === "POST") {
@@ -181,8 +205,8 @@ export function applicationRoutes({ db, workspace, readFixture, run, readForm, e
         respond(
           response,
           action === "review"
-            ? renderReview(application, escape)
-            : renderDetail(application, Boolean(run), escape),
+            ? renderReview(application, escape, t)
+            : renderDetail(application, Boolean(run), escape, t),
         );
       } else if (
         id &&
@@ -226,8 +250,13 @@ export function applicationRoutes({ db, workspace, readFixture, run, readForm, e
       respond(
         response,
         application
-          ? renderDetail(application, Boolean(run), escape, message)
-          : layout("申请助手", `<p class="error" role="alert">${escape(message)}</p>`, escape),
+          ? renderDetail(application, Boolean(run), escape, t, message)
+          : layout(
+              t("申请助手"),
+              `<p class="error" role="alert">${escape(t(message))}</p>`,
+              escape,
+              t,
+            ),
         status,
       );
     }

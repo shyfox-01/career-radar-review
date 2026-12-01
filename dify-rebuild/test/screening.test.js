@@ -2,8 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
 import {
+  compressDescription,
   connectDify,
   createStore,
+  estimateTokens,
+  fitBatch,
+  promptTokens,
   screenBatch,
   simulateWorkflow,
   workflowInputs,
@@ -88,21 +92,59 @@ test("a Dify run whose model step fell back is reported, not counted as a clean 
   assert.equal(clean.modelUnanswered, 0);
 });
 
-test("a long resume shortens job descriptions so a full batch fits the context", () => {
+test("descriptions keep requirements and duties and drop boilerplate", () => {
+  const text = [
+    "About us: we are a leading regional retailer with 40 stores.",
+    "Benefits: annual leave, medical insurance and staff discounts.",
+    "Responsibilities: build weekly sales dashboards in Tableau.",
+    "Requirements: SQL and Python; a degree in statistics or a related field.",
+    "Interested applicants please send your resume to hr@example.test.",
+    "EA Licence No 12C3456, Registration No R1234567.",
+  ].join("\n");
+  const kept = compressDescription(text, 140);
+  assert.match(kept, /Responsibilities: build weekly sales dashboards/u);
+  assert.match(kept, /Requirements: SQL and Python/u);
+  assert.doesNotMatch(kept, /Benefits|hr@example|Licence|About us/u);
+  assert.equal(kept.length <= 140, true);
+  assert.equal(compressDescription(""), "");
+});
+
+test("a long or Chinese resume means fewer cards per call, not shorter descriptions", () => {
   const cards = Array.from({ length: 12 }, (_, index) => ({
     url: `https://jobs.test/${index}`,
     title: "Data Analyst",
     company: "Example",
-    description: "x".repeat(2000),
+    description: "Requirements: SQL, Python and dashboards. ".repeat(40),
     sourceId: "sg-mcf",
   }));
-  const inputs = workflowInputs({ ...demo, resume: "r".repeat(4000) }, cards, "normal");
+  assert.equal(fitBatch("Statistics student. SQL, Python.", cards), 12);
+  const chinese = "统计学本科，熟悉 SQL、Python 和 Tableau，做过销售看板和用户分析。".repeat(110);
+  const fewer = fitBatch(chinese, cards);
+  assert.equal(fewer >= 1 && fewer < 12, true);
+  const inputs = workflowInputs({ ...demo, resume: chinese }, cards.slice(0, fewer), "normal");
   const sent = JSON.parse(inputs.cards_json);
-  const total = inputs.resume.length + sent.reduce((sum, card) => sum + card.description.length, 0);
-  assert.equal(total <= 7000, true);
-  assert.equal(sent[0].description.length, 250);
-  const short = JSON.parse(workflowInputs(demo, cards.slice(0, 2), "normal").cards_json);
-  assert.equal(short[0].description.length, 700);
+  const tokens =
+    estimateTokens(inputs.resume) +
+    sent.reduce(
+      (sum, card) => sum + estimateTokens(card.title + card.company + card.description) + 20,
+      0,
+    );
+  assert.equal(tokens <= promptTokens, true);
+  assert.equal(sent[0].description.length > 600, true, "descriptions stay full length");
+});
+
+test("a fixed batch that cannot fit still shrinks descriptions to stay in the window", () => {
+  const cards = Array.from({ length: 12 }, (_, index) => ({
+    url: `https://jobs.test/${index}`,
+    title: "Data Analyst",
+    company: "Example",
+    description: "Requirements: SQL. ".repeat(100),
+    sourceId: "sg-mcf",
+  }));
+  const resume = "统计学本科，熟悉 SQL。".repeat(330);
+  const sent = JSON.parse(workflowInputs({ ...demo, resume }, cards, "normal").cards_json);
+  assert.equal(sent[0].description.length < 700, true);
+  assert.equal(sent[0].description.length >= 160, true);
 });
 
 test("Dify client sends the expected request and refuses failed runs", async () => {

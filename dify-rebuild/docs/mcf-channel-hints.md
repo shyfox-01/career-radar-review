@@ -1,0 +1,5 @@
+- Large employers posting directly (for example a bank, a hospital, a multinational): the job is usually on their own careers site or applicant tracking system (Workday, SingHealth careers). Start with web_search for company + title + "careers".
+- Small companies posting directly: their own site usually has no listing; the same job is usually on JobStreet. Check the ledger, then board_search on jobstreet.
+- Recruiters posting on behalf of an employer (hiringCompany set, or a recruiter name such as Persol, Adecco, Robert Walters, Sciente): in 22 measured listings none was found on the employer's site, and the recruiter's own site rarely carried the same job. Try the ledger and one board_search on jobstreet, then finish as mcf_only.
+- Indeed often refuses repeated searches; prefer jobstreet. Aggregator sites that copy listings are removed by the tools.
+- Titles that differ only in a code in brackets, such as (DMOAT) and (DMODT), are different jobs.

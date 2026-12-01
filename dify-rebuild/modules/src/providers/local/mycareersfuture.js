@@ -74,6 +74,11 @@ export function normalizeListing(record) {
     title,
     company,
     url,
+    // A recruiter posting on behalf of an employer names the employer here, unless hidden.
+    // Finding the same job elsewhere needs both names.
+    hiringCompany: record.metadata?.isHideHiringEmployerName
+      ? ""
+      : String(record.hiringCompany?.name ?? "").trim(),
     location: record.metadata?.isHideCompanyAddress ? "" : location(record.address),
     postedAt: record.metadata?.newPostingDate ?? null,
     expiresAt: record.metadata?.expiryDate ?? null,

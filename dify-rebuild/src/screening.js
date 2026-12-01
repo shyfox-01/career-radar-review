@@ -21,18 +21,75 @@ export function listJobs(db, workspace) {
     .map(({ card, status, reason }) => ({ ...JSON.parse(card), status, reason }));
 }
 
-// Resume plus descriptions stay under this many characters, so a full batch of 12 cards
-// with a 4,000-character resume still fits the model's context window.
-const promptBudget = 7000;
+// The model's window is 8,192 tokens (num_ctx in workflow/build.js). The resume plus the
+// batch's cards stay under this estimate, which leaves room for the prompt and the answer.
+export const promptTokens = 5500;
+const maxBatch = 12;
+const perCardChars = 700;
+
+// A conservative token estimate: CJK text runs about one token per character, other text
+// about one per 3.5 characters.
+export function estimateTokens(text = "") {
+  const cjk = (text.match(/[　-鿿가-힯＀-￯]/gu) ?? []).length;
+  return cjk + Math.ceil((text.length - cjk) / 3.5);
+}
+
+const boilerplate =
+  /\b(?:benefits?|perks|we offer|annual leave|medical (?:benefits|insurance|coverage)|insurance|bonus(?:es)?|ea licen[cs]e|licen[cs]e no|registration no|reg\.? no|pdpa|personal data|equal opportunit\w*|only shortlisted|regret that only|how to apply|interested (?:applicants|candidates)|send (?:your |an? )?(?:updated )?(?:resume|cv)|click (?:on )?apply|apply now|whatsapp)\b|https?:\/\/|www\.|\S+@\S+\.\w+|\bR\d{6,}\b|福利|五险一金|年假|有意者|投递简历|请发送|联系电话|微信/iu;
+const essential =
+  /\b(?:require\w*|qualif\w*|responsib\w*|dut(?:y|ies)|skills?|experience|degree|diploma|proficien\w*|knowledge|must|able to|familiar|you will|you'll)\b|任职|要求|职责|经验|学历|技能|熟悉|负责/iu;
+
+// Keep what the decision needs within `limit` characters: requirement and duty lines first,
+// then the rest in order; benefits, application instructions, licence numbers and links go.
+// Chosen lines keep their original order.
+export function compressDescription(text = "", limit = perCardChars) {
+  const segments = text
+    .split(/\n+|(?<=[.!?;。！？；])\s+/u)
+    .map((segment) => segment.replace(/\s+/gu, " ").trim())
+    .filter((segment) => segment && !boilerplate.test(segment));
+  const order = [
+    ...segments.flatMap((segment, index) => (essential.test(segment) ? [index] : [])),
+    ...segments.flatMap((segment, index) => (essential.test(segment) ? [] : [index])),
+  ];
+  const chosen = new Map();
+  let used = 0;
+  for (const index of order) {
+    const room = limit - used - (chosen.size ? 1 : 0);
+    if (room <= 0) break;
+    const segment = segments[index].slice(0, room);
+    chosen.set(index, segment);
+    used += segment.length + (chosen.size > 1 ? 1 : 0);
+  }
+  return [...chosen.entries()]
+    .sort(([left], [right]) => left - right)
+    .map(([, segment]) => segment)
+    .join("\n");
+}
+
+const cardTokens = ({ title = "", company = "", description = "" }, limit) =>
+  estimateTokens(`${title}${company}${compressDescription(description, limit)}`) + 20;
+
+// How many of these cards, in order, fit one call with this resume: at least one, at most 12.
+// A long or Chinese resume means fewer cards per call rather than shorter descriptions.
+export function fitBatch(resume, cards) {
+  let tokens = estimateTokens(resume);
+  let count = 0;
+  for (const card of cards.slice(0, maxBatch)) {
+    tokens += cardTokens(card, perCardChars);
+    if (count && tokens > promptTokens) break;
+    count += 1;
+  }
+  return Math.max(1, count);
+}
 
 export function workflowInputs(batch, cards, scenario) {
-  const perCard = Math.max(
-    160,
-    Math.min(
-      700,
-      Math.floor((promptBudget - (batch.resume ?? "").length) / Math.max(cards.length, 1)),
-    ),
-  );
+  // Callers size batches with fitBatch. If a batch still does not fit (a fixed demo or eval
+  // batch), descriptions shrink until it does, but never below 160 characters.
+  let perCard = perCardChars;
+  const total = (limit) =>
+    estimateTokens(batch.resume ?? "") +
+    cards.reduce((sum, card) => sum + cardTokens(card, limit), 0);
+  while (perCard > 160 && total(perCard) > promptTokens) perCard -= 20;
   const inputs = {
     schema_version: batch.schema_version,
     workspace_ref: batch.workspace_ref,
@@ -44,7 +101,7 @@ export function workflowInputs(batch, cards, scenario) {
         id: String(index + 1),
         title,
         company,
-        description: (description ?? "").slice(0, perCard),
+        description: compressDescription(description ?? "", perCard),
         card_only: Boolean(sourceId && sourceId !== "sg-mcf"),
         minimum_years: sourceId === "sg-mcf" ? (minimumYearsExperience ?? null) : null,
       })),
@@ -190,6 +247,7 @@ export function connectDify(base, key, fetcher = fetch) {
     if (!response.ok) throw new Error(`Dify HTTP ${response.status}`);
     const { data } = await response.json();
     if (data?.status !== "succeeded" || !data.outputs) throw new Error("Dify workflow failed");
-    return data.outputs;
+    // Token use rides along for measurement; callers read only the fields they know.
+    return { ...data.outputs, total_tokens: data.total_tokens ?? 0 };
   };
 }

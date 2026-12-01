@@ -1,3 +1,4 @@
+import { translator } from "./i18n.js";
 import JSZip from "jszip";
 
 const xml = (value) =>
@@ -61,7 +62,9 @@ function addSheet(zip, name, rows, links = []) {
     );
 }
 
-export function exportJobs(jobs, scan) {
+// lang "en" writes English sheet names, headers, statuses and reasons; job data stays as found.
+export function exportJobs(jobs, scan, lang = "zh") {
+  const t = translator(lang);
   const coverage = Array.isArray(scan) ? scan : [scan].filter(Boolean);
   const zip = new JSZip();
   zip.file(
@@ -73,6 +76,7 @@ export function exportJobs(jobs, scan) {
     <Override PartName="/xl/worksheets/jobs.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
     <Override PartName="/xl/worksheets/shortlist.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
     <Override PartName="/xl/worksheets/coverage.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+    <Override PartName="/xl/worksheets/mcfonly.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
   </Types>`,
   );
   zip.file("_rels/.rels", relations(relation("rId1", "officeDocument", "xl/workbook.xml")));
@@ -81,13 +85,14 @@ export function exportJobs(jobs, scan) {
     relations(
       relation("rId1", "worksheet", "worksheets/jobs.xml") +
         relation("rId2", "worksheet", "worksheets/coverage.xml") +
-        relation("rId3", "worksheet", "worksheets/shortlist.xml"),
+        relation("rId3", "worksheet", "worksheets/shortlist.xml") +
+        relation("rId4", "worksheet", "worksheets/mcfonly.xml"),
     ),
   );
   zip.file(
     "xl/workbook.xml",
     `<workbook xmlns="${sheetNs}" xmlns:r="${docRel}"><sheets>
-    <sheet name="投递清单" sheetId="3" r:id="rId3"/><sheet name="职位" sheetId="1" r:id="rId1"/><sheet name="搜索覆盖" sheetId="2" r:id="rId2"/>
+    <sheet name="${lang === "en" ? "Shortlist" : "投递清单"}" sheetId="3" r:id="rId3"/><sheet name="${lang === "en" ? "Jobs" : "职位"}" sheetId="1" r:id="rId1"/><sheet name="${lang === "en" ? "Coverage" : "搜索覆盖"}" sheetId="2" r:id="rId2"/><sheet name="${lang === "en" ? "MCF only" : "仅 MCF 可投"}" sheetId="4" r:id="rId4"/>
   </sheets></workbook>`,
   );
   for (const [name, entries] of [
@@ -110,24 +115,46 @@ export function exportJobs(jobs, scan) {
           "排名",
           "地区",
           "来源",
-        ],
+          "其他投递链接",
+        ].map((header) => t(header)),
         ...entries.map((job) => [
           job.title,
           job.company,
           job.location,
           job.url,
-          labels[job.status],
-          job.reason,
+          t(labels[job.status]),
+          t(job.reason),
           job.salary,
           job.employment,
           job.shortlist?.rank,
           job.market,
           job.source,
+          job.channel?.state === "found" ? job.channel.channel_url : "",
         ]),
       ],
       entries.map(({ url }) => url),
     );
   }
+  // MCF jobs with no confirmed way to apply outside MCF, for people who cannot use MCF.
+  const mcfOnly = jobs.filter(
+    (job) => job.sourceId === "sg-mcf" && ["mcf_only", "incomplete"].includes(job.channel?.state),
+  );
+  addSheet(
+    zip,
+    "mcfonly",
+    [
+      // addSheet links column D, so the posting goes there.
+      ["职位", "公司", "状态", "原帖", "筛选结果"].map((header) => t(header)),
+      ...mcfOnly.map((job) => [
+        job.title,
+        job.company,
+        t(job.channel.state === "mcf_only" ? "仅 MCF 可投" : "其他渠道未查完"),
+        job.url,
+        t(labels[job.status]),
+      ]),
+    ],
+    mcfOnly.map(({ url }) => url),
+  );
   addSheet(zip, "coverage", [
     [
       "岗位",
@@ -139,12 +166,12 @@ export function exportJobs(jobs, scan) {
       "地区",
       "停止原因",
       "登录状态",
-    ],
+    ].map((header) => t(header)),
     ...coverage.map((task) => {
       const evidence = JSON.parse(task.evidence ?? "{}");
       return [
         task.role,
-        scanLabels[task.status],
+        t(scanLabels[task.status]),
         task.pages,
         task.slots,
         task.next,

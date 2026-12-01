@@ -6,7 +6,12 @@ import { app, BrowserWindow, session } from "electron";
 import { readApplicationPage } from "../../src/apply/page/form-script.js";
 import { pageCall } from "../../src/apply/page/page-call.js";
 import { QUESTIONS } from "../../test/fixtures/apply/real/labels.js";
-import { inspectForm, matchingReadback, recognizedFields } from "../src/applications/fields.js";
+import {
+  inspectForm,
+  markApplicationRoot,
+  matchingReadback,
+  recognizedFields,
+} from "../src/applications/fields.js";
 import {
   choices,
   createApplicationStore,
@@ -26,19 +31,6 @@ const forward = new Map([
 ]);
 const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const invoke = (fn, ...args) => `(${fn.toString()})(...${JSON.stringify(args)})`;
-
-function markForm() {
-  const forms = [...document.forms].filter((form) => form.getClientRects().length);
-  const activeControls = (form) =>
-    [...form.querySelectorAll("input, textarea, select")].filter(
-      (control) => control.getClientRects().length && !control.matches(":disabled, [readonly]"),
-    );
-  forms.sort((left, right) => activeControls(right).length - activeControls(left).length);
-  if (!forms[0] || !activeControls(forms[0]).length) return false;
-  for (const form of forms) form.removeAttribute("data-application-fixture");
-  forms[0].setAttribute("data-application-fixture", "");
-  return true;
-}
 
 function submissionFlag() {
   return Boolean(window.__holdoutSubmitted || document.body?.dataset?.submitted === "true");
@@ -258,7 +250,7 @@ async function run() {
       const legacy = await frame.executeJavaScript(pageCall(readApplicationPage, {}));
       if (legacy.fields.length > originalFields.length) originalFields = legacy.fields;
       entries = Math.max(entries, legacy.entries.length);
-      if (!(await frame.executeJavaScript(invoke(markForm)))) continue;
+      if (!(await frame.executeJavaScript(invoke(markApplicationRoot)))) continue;
       const current = await frame.executeJavaScript(invoke(inspectForm));
       if (current.length > newFields.length) {
         selected = frame;
@@ -292,6 +284,26 @@ async function run() {
           currentFields: snapshot.newFields.length,
           entries: snapshot.entries,
           iframe: snapshot.selected !== browser.webContents.mainFrame,
+          // Question lists only for the real snapshots; the held-out forms stay an exam.
+          ...(page.group === "real"
+            ? {
+                originalQuestions: snapshot.originalFields.map(
+                  ({ question, type }) => `${type}: ${question}`,
+                ),
+                currentQuestions: snapshot.newFields.map(
+                  ({ question, type }) => `${type}: ${question}`,
+                ),
+              }
+            : {
+                // Held-out: field types only, to diagnose without reading the questions.
+                originalTypes: snapshot.originalFields.map(({ type }) => type),
+                currentTypes: snapshot.newFields.map(({ type }) => type),
+                // A checkbox group is one question; the legacy reader counts each box.
+                currentAsLegacyCount: snapshot.newFields.reduce(
+                  (sum, field) => sum + (field.type === "checkboxgroup" ? field.options.length : 1),
+                  0,
+                ),
+              }),
         });
         if (step === 1) snapshots.set(page.id, { page, fields: snapshot.newFields });
         if (!selector || step === page.steps) break;

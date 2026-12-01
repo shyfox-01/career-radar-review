@@ -101,7 +101,7 @@ export async function readPortal(source, scan, driver) {
 
 const pageSize = 12;
 export async function readMyCareersFuture(source, scan, search = createMyCareersFutureSearch()) {
-  if (!["citizen", "pr"].includes(scan.eligibility))
+  if (!["citizen", "pr", "other"].includes(scan.eligibility))
     return { status: "ineligible", reason: "applicant_not_eligible" };
   const page = Number(new URL(scan.next).searchParams.get("page") ?? 0);
   const result = await search.search({ query: scan.role, page, limit: pageSize });
